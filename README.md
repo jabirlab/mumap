@@ -1,5 +1,4 @@
-<h1>Mumbai Urban Microbiome Atlas Project</h1>
-<br>
-# Created by Jabir Hussain (KC Collge, Mumbai)
-<br>
-# Main Objective of this Project To Check Soil and Sediments AMR (Antimicrobial Resistance) of different locations across the Mumbai City.
+# Mumbai Urban Microbiome Atlas Project
+### Objective of this Project To Check Soil and Sediments AMR (Antimicrobial Resistance) of different locations across the Mumbai City.
+___
+#### By Jabir Hussain (KC Collge, Mumbai)
