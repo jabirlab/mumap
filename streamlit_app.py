@@ -1,7 +1,7 @@
 """
 MUMAP — Mumbai Urban Microbiome Atlas
 Streamlit Interactive Analytics Dashboard
-Special Honours Project · Jabir Hussain · KC College
+Science Honors Program · Jabir Hussain · KC College
 """
 
 import os
