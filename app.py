@@ -310,13 +310,13 @@ if current_page == "🏠 Home":
   {logo_img}
   <h1 style="margin:0; font-size:clamp(2rem,5vw,3.4rem); font-weight:900;
              letter-spacing:-0.02em; color:#e2e8f0; line-height:1.15;">
-    Mumbai Urban Microbiome Atlas
+    Mumbai Urban Microbiome Atlas Project
   </h1>
   <p style="margin:0.75rem 0 0.35rem; color:#64748b; font-size:1rem;">
     Antimicrobial Resistance Surveillance Platform
   </p>
   <p style="margin:0 0 1.8rem; font-size:0.78rem; color:#334155;">
-    Special Honours Project &nbsp;·&nbsp;
+    Science Honors Program &nbsp;·&nbsp;
     <strong style="color:#475569;">Jabir Hussain</strong> &nbsp;·&nbsp;
     KC College, Churchgate &nbsp;·&nbsp; BSc Microbiology &nbsp;·&nbsp; HSNC University
   </p>
