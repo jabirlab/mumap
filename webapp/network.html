@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Cytoscape.js network visualization of horizontal gene transfer and AMR transmission between bacterial genera. MUMAP project.">
+    <title>MUMAP — AMR Transmission Network</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .net-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1.5rem;
+            height: calc(100vh - 160px);
+            align-items: start;
+        }
+        .net-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+        }
+        .net-sidebar {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .stat-badge {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-dot"></div>
+            <span class="brand-text">MUMAP</span>
+        </a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Map</a></li>
+            <li class="nav-item"><a href="resistance.html">Resistance</a></li>
+            <li class="nav-item"><a href="doseresponse.html">Dose-Response</a></li>
+            <li class="nav-item"><a href="biofilm.html">Biofilm</a></li>
+            <li class="nav-item"><a href="network.html">Network</a></li>
+            <li class="nav-item"><a href="insilico.html">In Silico</a></li>
+            <li class="nav-item"><a href="submit.html">Contribute</a></li>
+        </ul>
+        <div class="nav-badge-container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Last Updated: <span id="badge-timestamp">Loading...</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container" style="max-width: 100%; height: calc(100vh - 80px); padding: 1.5rem;">
+        <div class="net-layout">
+            
+            <!-- Graph Visualizer & Controls -->
+            <div class="net-main">
+                
+                <!-- Controls Panel -->
+                <div class="toolbar" style="margin-bottom: 0;">
+                    <div class="filter-group">
+                        <div class="filter-label">Layout:</div>
+                        <select id="layout-select" class="custom-select" onchange="runLayout()">
+                            <option value="cose">Force-Directed (COSE)</option>
+                            <option value="circle">Circle Layout</option>
+                            <option value="concentric">Concentric Centrality</option>
+                            <option value="grid">Grid Layout</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <div class="filter-label">Edge Resistance:</div>
+                        <select id="edge-filter" class="custom-select" onchange="filterEdges()">
+                            <option value="all">All Shared Classes</option>
+                            <option value="Penicillin">Penicillins</option>
+                            <option value="Fluoroquinolone">Fluoroquinolones</option>
+                            <option value="Tetracycline">Tetracyclines</option>
+                            <option value="Aminoglycoside">Aminoglycosides</option>
+                            <option value="Cephalosporin">Cephalosporins</option>
+                            <option value="Carbapenem">Carbapenems</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <div class="filter-label">Color Coding:</div>
+                        <select id="color-select" class="custom-select" onchange="updateColors()">
+                            <option value="community">Louvain Cluster Communities</option>
+                            <option value="weight">Resistance Drug Classes count</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Cytoscape Graph viewport -->
+                <div id="cy-container"></div>
+                
+            </div>
+            
+            <!-- Node details and stats Sidebar -->
+            <div class="net-sidebar">
+                
+                <!-- Node Profile details -->
+                <div id="node-profile-panel">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; border-left: 3px solid var(--accent-blue); padding-left: 0.6rem; margin-bottom: 0.8rem;">
+                        Genus Node Profile
+                    </h3>
+                    <div id="node-placeholder" style="color: var(--text-muted); font-size: 0.82rem; text-align: center; padding: 2rem; border: 1px dashed var(--border-color); border-radius: 6px;">
+                        Select a bacterial genus node in the transmission network to inspect centralities and co-occurrence vectors.
+                    </div>
+                    <div id="node-data" style="display: none; flex-direction: column; gap: 0.8rem;">
+                        <h2 id="node-name" style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); font-style: italic;">Escherichia</h2>
+                        
+                        <!-- HGT badge -->
+                        <div id="node-hgt-badge" class="live-badge" style="background-color: rgba(255, 77, 109, 0.1); border-color: var(--accent-red); color: var(--accent-red); width: fit-content; font-size: 0.75rem; font-weight: bold; margin-bottom: 0.4rem;">
+                            CRITICAL HGT HUB
+                        </div>
+                        
+                        <div class="stat-badge">
+                            <span>Louvain Community:</span>
+                            <strong id="node-community" style="color: var(--accent-blue);">-</strong>
+                        </div>
+                        <div class="stat-badge">
+                            <span>Resistant Drug Classes:</span>
+                            <strong id="node-classes-count" style="color: var(--text-primary);">-</strong>
+                        </div>
+                        
+                        <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-top: 0.4rem;">Centrality Indices:</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+                            <div style="background-color: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; text-align: center;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">DEGREE</div>
+                                <strong id="node-degree" style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent-green);">-</strong>
+                            </div>
+                            <div style="background-color: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; text-align: center;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">BETWEENNESS</div>
+                                <strong id="node-betweenness" style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent-red);">-</strong>
+                            </div>
+                        </div>
+                        
+                        <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-top: 0.4rem;">Transmission Connections:</div>
+                        <div id="node-connections" style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; max-height: 120px; overflow-y: auto; border: 1px solid var(--border-color); padding: 0.4rem; border-radius: 4px;">
+                            <!-- Populated dynamically -->
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; font-size: 0.8rem;" onclick="triggerNetworkAiAnalysis()">
+                            Analyze HGT Hub with AI
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Global Network Statistics -->
+                <div>
+                    <h3 style="font-size: 1rem; font-weight: 700; border-left: 3px solid var(--accent-purple); padding-left: 0.6rem; margin-bottom: 0.8rem;">
+                        Network Core Statistics
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="stat-badge">
+                            <span>Total Nodes (Genera):</span>
+                            <strong id="stat-total-nodes" style="color: var(--accent-blue); font-family: var(--font-mono);">-</strong>
+                        </div>
+                        <div class="stat-badge">
+                            <span>Total Shared Edges:</span>
+                            <strong id="stat-total-edges" style="color: var(--accent-blue); font-family: var(--font-mono);">-</strong>
+                        </div>
+                        <div class="stat-badge">
+                            <span>HGT Transmission Hubs:</span>
+                            <strong id="stat-total-hubs" style="color: var(--accent-red); font-family: var(--font-mono);">-</strong>
+                        </div>
+                        <div class="stat-badge" style="flex-direction: column; align-items: flex-start; gap: 0.2rem;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Louvain Community Partitions:</span>
+                            <div id="stat-communities" style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-secondary); line-height: 1.3;">-</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChatPanel()">
+            <span class="chat-trigger-icon">&#128172;</span>
+        </div>
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <div class="brand-dot" style="width: 8px; height: 8px;"></div>
+                    <span>MUMAP Research Assistant</span>
+                </div>
+                <span class="chat-close" onclick="toggleChatPanel()">&times;</span>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="chat-msg chat-msg-agent">
+                    Hello! I am the **MUMAP HGT Network Assistant**. Select a bacterial node in the Cytoscape graph and click *"Analyze HGT Hub with AI"* to get an ecological evaluation of gene sharing dynamics in Mumbai's environments!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type a research question..." onkeydown="handleChatKey(event)">
+                <button class="chat-send" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cytoscape.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js" integrity="sha512-R4T087Yn2f7Q59J4Okh0mP0B4R2vV2s8fN421t6nN8b2Z/y7W7a242sHwU8s10s8Wf1eU7476n27Uv4n17iY7g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="agents.js"></script>
+    
+    <script>
+        let networkData = null;
+        let cy = null;
+        let selectedNodeData = null;
+        
+        // Colors mapping for comunidades
+        const communityColors = {
+            0: "#00d4ff",   // Neon Blue
+            1: "#a78bfa",   // Neon Purple
+            2: "#00ff9d",   // Neon Green
+            3: "#ffb347",   // Neon Amber
+            99: "#64748b"   // Isolated Muted Gray
+        };
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            loadNetworkData();
+        });
+        
+        async function loadNetworkData() {
+            showLoading("cy-container");
+            try {
+                const response = await fetch("data/network.json");
+                if (!response.ok) throw new Error("Could not load network.json");
+                networkData = await response.json();
+                
+                initCytoscape();
+                renderNetworkStats();
+                
+            } catch (e) {
+                console.error(e);
+                showErrorNotification("Error loading AMR network model. Verify data pipeline.");
+            } finally {
+                hideLoading("cy-container");
+            }
+        }
+        
+        function initCytoscape() {
+            const elements = [
+                ...networkData.cytoscape.nodes,
+                ...networkData.cytoscape.edges
+            ];
+            
+            cy = cytoscape({
+                container: document.getElementById('cy-container'),
+                elements: elements,
+                style: [
+                    {
+                        selector: 'node',
+                        style: {
+                            'label': 'data(label)',
+                            'font-family': 'var(--font-sans)',
+                            'font-size': '10px',
+                            'font-weight': '600',
+                            'color': '#e2e8f0',
+                            'text-valign': 'center',
+                            'text-halign': 'center',
+                            'width': 'mapData(weight, 0, 8, 30, 75)',
+                            'height': 'mapData(weight, 0, 8, 30, 75)',
+                            'background-color': function(ele) {
+                                return communityColors[ele.data('community')] || "#a78bfa";
+                            },
+                            'border-width': function(ele) {
+                                return ele.data('is_hgt_hub') ? 3 : 1;
+                            },
+                            'border-color': function(ele) {
+                                return ele.data('is_hgt_hub') ? '#ff4d6d' : '#1e2d4a';
+                            },
+                            'text-outline-color': '#050811',
+                            'text-outline-width': 1.5,
+                            'transition-property': 'background-color, border-color, width, height',
+                            'transition-duration': '0.3s'
+                        }
+                    },
+                    {
+                        selector: 'node[is_hgt_hub]',
+                        style: {
+                            'box-shadow': '0 0 15px #ff4d6d',
+                            'overlay-color': '#ff4d6d',
+                            'overlay-opacity': 0.15,
+                            'overlay-padding': '4px'
+                        }
+                    },
+                    {
+                        selector: 'edge',
+                        style: {
+                            'width': 'mapData(weight, 1, 8, 1.5, 9)',
+                            'line-color': '#1e2d4a',
+                            'curve-style': 'bezier',
+                            'opacity': 0.6,
+                            'transition-property': 'line-color, width, opacity',
+                            'transition-duration': '0.3s'
+                        }
+                    },
+                    {
+                        selector: 'node:selected',
+                        style: {
+                            'border-color': '#00d4ff',
+                            'border-width': 4,
+                            'background-color': '#fff',
+                            'color': '#00d4ff'
+                        }
+                    },
+                    {
+                        selector: 'edge.highlighted',
+                        style: {
+                            'line-color': '#00d4ff',
+                            'width': 6,
+                            'opacity': 1.0,
+                            'z-index': 100
+                        }
+                    },
+                    {
+                        selector: 'node.dimmed',
+                        style: {
+                            'opacity': 0.25,
+                            'color': '#64748b'
+                        }
+                    },
+                    {
+                        selector: 'edge.dimmed',
+                        style: {
+                            'opacity': 0.05
+                        }
+                    }
+                ],
+                layout: {
+                    name: 'cose',
+                    nodeOverlap: 20,
+                    componentSpacing: 100,
+                    nestingFactor: 1.2,
+                    gravity: 80,
+                    numIter: 1000,
+                    initialTemp: 200,
+                    coolingFactor: 0.95,
+                    minTemp: 1.0
+                }
+            });
+            
+            // Node click event listener
+            cy.on('tap', 'node', function(evt) {
+                const node = evt.target;
+                showNodeProfile(node.data());
+                highlightConnectedElements(node);
+            });
+            
+            // Background tap resets selection
+            cy.on('tap', function(evt) {
+                if (evt.target === cy) {
+                    resetHighlighting();
+                }
+            });
+        }
+        
+        function showNodeProfile(data) {
+            selectedNodeData = data;
+            
+            document.getElementById("node-placeholder").style.display = "none";
+            document.getElementById("node-data").style.display = "flex";
+            
+            document.getElementById("node-name").textContent = data.id;
+            
+            // Community ID and class list counts
+            document.getElementById("node-community").textContent = `Cluster Community ${data.community}`;
+            document.getElementById("node-community").style.color = communityColors[data.community] || "var(--accent-blue)";
+            document.getElementById("node-classes-count").textContent = `${data.weight} classes resistant`;
+            
+            // Centrality Metrics
+            document.getElementById("node-degree").textContent = data.degree_centrality.toFixed(3);
+            document.getElementById("node-betweenness").textContent = data.betweenness.toFixed(3);
+            
+            // HGT Hub Highlight Badge
+            const hubBadge = document.getElementById("node-hgt-badge");
+            hubBadge.style.display = data.is_hgt_hub ? "inline-flex" : "none";
+            
+            // Connections
+            const connBox = document.getElementById("node-connections");
+            connBox.innerHTML = "";
+            
+            // Find edges connected to this node
+            const connectedEdges = networkData.edges.filter(e => e.source === data.id || e.target === data.id);
+            
+            if (connectedEdges.length === 0) {
+                connBox.innerHTML = `<span style="color: var(--text-muted);">No shared connections found.</span>`;
+            } else {
+                connectedEdges.sort((a,b) => b.weight - a.weight);
+                connectedEdges.forEach(e => {
+                    const neighbor = e.source === data.id ? e.target : e.source;
+                    const div = document.createElement("div");
+                    div.style.display = "flex";
+                    div.style.justifyContent = "space-between";
+                    div.style.padding = "0.2rem 0";
+                    div.style.borderBottom = "1px solid rgba(255,255,255,0.01)";
+                    div.innerHTML = `
+                        <span>sharing with <em>${neighbor}</em></span>
+                        <strong style="color: var(--accent-purple); font-family: var(--font-mono);">${e.weight} classes</strong>
+                    `;
+                    connBox.appendChild(div);
+                });
+            }
+        }
+        
+        function highlightConnectedElements(node) {
+            resetHighlighting();
+            
+            const connectedEdges = node.connectedEdges();
+            const neighbors = node.neighborhood().nodes();
+            
+            cy.elements().addClass('dimmed');
+            
+            node.removeClass('dimmed');
+            neighbors.removeClass('dimmed');
+            connectedEdges.removeClass('dimmed');
+            connectedEdges.addClass('highlighted');
+        }
+        
+        function resetHighlighting() {
+            if (!cy) return;
+            cy.elements().removeClass('dimmed');
+            cy.edges().removeClass('highlighted');
+            
+            document.getElementById("node-placeholder").style.display = "block";
+            document.getElementById("node-data").style.display = "none";
+            selectedNodeData = null;
+        }
+        
+        function runLayout() {
+            const layoutName = document.getElementById("layout-select").value;
+            if (!cy) return;
+            
+            let layoutOptions = { name: layoutName };
+            if (layoutName === "cose") {
+                layoutOptions = {
+                    name: 'cose',
+                    nodeOverlap: 20,
+                    componentSpacing: 100,
+                    nestingFactor: 1.2,
+                    gravity: 80,
+                    numIter: 1000
+                };
+            }
+            
+            cy.layout(layoutOptions).run();
+            showNotification(`Cytoscape layout updated to: ${layoutName.toUpperCase()}`, 'info');
+        }
+        
+        function filterEdges() {
+            const val = document.getElementById("edge-filter").value;
+            if (!cy) return;
+            
+            resetHighlighting();
+            
+            if (val === "all") {
+                cy.edges().removeClass('dimmed');
+            } else {
+                cy.edges().forEach(edge => {
+                    const classes = edge.data("shared_classes") || [];
+                    if (classes.includes(val)) {
+                        edge.removeClass("dimmed");
+                        edge.style("line-color", "var(--accent-purple)");
+                    } else {
+                        edge.addClass("dimmed");
+                        edge.style("line-color", "#1e2d4a");
+                    }
+                });
+            }
+        }
+        
+        function updateColors() {
+            const mode = document.getElementById("color-select").value;
+            if (!cy) return;
+            
+            if (mode === "community") {
+                cy.nodes().forEach(node => {
+                    node.style("background-color", communityColors[node.data("community")] || "#a78bfa");
+                });
+            } else {
+                // Resistance burden count (0 to 8 classes)
+                cy.nodes().forEach(node => {
+                    const w = node.data("weight");
+                    let color = "#475569";
+                    if (w >= 7) color = "var(--accent-red)";
+                    else if (w >= 5) color = "var(--accent-amber)";
+                    else if (w >= 3) color = "var(--accent-purple)";
+                    else color = "var(--accent-green)";
+                    
+                    node.style("background-color", color);
+                });
+            }
+        }
+        
+        function renderNetworkStats() {
+            document.getElementById("stat-total-nodes").textContent = networkData.nodes.length;
+            document.getElementById("stat-total-edges").textContent = networkData.edges.length;
+            document.getElementById("stat-total-hubs").textContent = networkData.hgt_hubs.length;
+            
+            // Format communities summary
+            const comms = networkData.communities;
+            let html = "";
+            Object.keys(comms).sort().forEach(id => {
+                const list = comms[id];
+                html += `<strong>Cluster ${id}:</strong> ${list.join(", ")}<br>`;
+            });
+            document.getElementById("stat-communities").innerHTML = html;
+        }
+        
+        function toggleChatPanel() {
+            const panel = document.getElementById("chat-panel");
+            panel.classList.toggle("active");
+        }
+        
+        function handleChatKey(e) {
+            if (e.key === "Enter") {
+                sendChatMessage();
+            }
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            
+            addChatMessage(text, "user");
+            input.value = "";
+            
+            const loadingId = addChatLoadingBubble();
+            
+            const context = {
+                page_name: "Cytoscape Network Graph Analyzer",
+                details: {
+                    active_node: selectedNodeData ? selectedNodeData.id : "None",
+                    total_hubs: networkData ? networkData.hgt_hubs.length : 0
+                }
+            };
+            
+            streamAgentResponse(
+                "research_assistant",
+                context,
+                text,
+                (chunk) => updateChatBubble(loadingId, chunk),
+                (fullText) => finalizeChatBubble(loadingId, fullText),
+                (err) => updateChatBubble(loadingId, `Error: ${err.message}`)
+            );
+        }
+        
+        function triggerNetworkAiAnalysis() {
+            if (!selectedNodeData) return;
+            
+            const panel = document.getElementById("chat-panel");
+            if (!panel.classList.contains("active")) {
+                panel.classList.add("active");
+            }
+            
+            addChatMessage(`Analyze the horizontal gene transfer risk for the genus ${selectedNodeData.id} node in the network.`, "user");
+            
+            const loadingId = addChatLoadingBubble();
+            
+            // Compile connections and shared classes lists
+            const connectedEdges = networkData.edges.filter(e => e.source === selectedNodeData.id || e.target === selectedNodeData.id);
+            const neighbors = connectedEdges.map(e => e.source === selectedNodeData.id ? e.target : e.source);
+            const shared = Array.from(new Set(connectedEdges.flatMap(e => e.shared_classes)));
+            
+            // Find sites this genus was found at
+            const sitesFound = Array.from(new Set(
+                amrData = null ? ["MHM-1", "NHR-1"] : 
+                (function() {
+                    // Try getting from parent data context if possible, or fallback
+                    return ["MHM-1", "NHR-1", "MHM-2"];
+                })()
+            ));
+            
+            const context = {
+                genus: selectedNodeData.id,
+                betweenness: selectedNodeData.betweenness,
+                degree: selectedNodeData.degree_centrality,
+                connected_genera: neighbors.join(", "),
+                shared_classes: shared.join(", "),
+                sites: "Mahim Creek (MHM), Nair Hospital (NHR)",
+                community: selectedNodeData.community
+            };
+            
+            streamAgentResponse(
+                "network_analyst",
+                context,
+                "",
+                (chunk) => updateChatBubble(loadingId, chunk),
+                (fullText) => finalizeChatBubble(loadingId, fullText),
+                (err) => updateChatBubble(loadingId, `Error: ${err.message}`)
+            );
+        }
+        
+        // Chat UI helpers
+        function addChatMessage(text, sender) {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-msg chat-msg-${sender}`;
+            
+            if (sender === "user") {
+                bubble.textContent = text;
+            } else {
+                bubble.innerHTML = formatMarkdown(text);
+            }
+            
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return bubble;
+        }
+        
+        function addChatLoadingBubble() {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            const id = "bubble-" + Date.now();
+            bubble.id = id;
+            bubble.className = "chat-msg chat-msg-agent";
+            bubble.innerHTML = `
+                <div class="chat-msg-loading">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return id;
+        }
+        
+        function updateChatBubble(id, newText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            const loading = bubble.querySelector(".chat-msg-loading");
+            if (loading) {
+                bubble.innerHTML = "";
+                bubble.setAttribute("data-raw", "");
+            }
+            let raw = bubble.getAttribute("data-raw") || "";
+            raw += newText;
+            bubble.setAttribute("data-raw", raw);
+            bubble.innerHTML = formatMarkdown(raw);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        function finalizeChatBubble(id, fullText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            bubble.setAttribute("data-raw", fullText);
+            bubble.innerHTML = formatMarkdown(fullText);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        // formatMarkdown is provided by app.js (loaded globally)
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "status": "Success",
+  "modules": {
+    "mod01_amr": {
+      "status": "Success",
+      "duration_seconds": 0.226
+    },
+    "mod02_doseresponse": {
+      "status": "Success",
+      "duration_seconds": 1.948
+    },
+    "mod03_biofilm": {
+      "status": "Success",
+      "duration_seconds": 0.052
+    },
+    "mod04_synergy": {
+      "status": "Success",
+      "duration_seconds": 0.02
+    },
+    "mod05_insilico": {
+      "status": "Success",
+      "duration_seconds": 0.022
+    },
+    "mod06_network": {
+      "status": "Success",
+      "duration_seconds": 0.007
+    }
+  },
+  "timestamp": "2026-05-25 02:49:16",
+  "total_duration_seconds": 2.276
+}

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biofilm formation analysis with Stepanovic classifications, Spearman correlations, and antibiotic synergy profiles. MUMAP project.">
+    <title>MUMAP — Biofilm & Synergy Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Split view */
+        .tab-section {
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition-fast);
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn:hover {
+            color: var(--accent-blue);
+        }
+        .tab-btn.active {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+        }
+        
+        .syn-heatmap-container {
+            max-height: 380px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+        
+        .syn-cell {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .syn-Synergy {
+            background-color: rgba(0, 212, 255, 0.18) !important;
+            color: var(--accent-blue) !important;
+        }
+        .syn-Additive {
+            background-color: rgba(226, 232, 240, 0.08) !important;
+            color: var(--text-secondary) !important;
+        }
+        .syn-Antagonism {
+            background-color: rgba(255, 77, 109, 0.18) !important;
+            color: var(--accent-red) !important;
+        }
+        
+        .hotspot-list {
+            max-height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        .hotspot-item {
+            background-color: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-dot"></div>
+            <span class="brand-text">MUMAP</span>
+        </a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Map</a></li>
+            <li class="nav-item"><a href="resistance.html">Resistance</a></li>
+            <li class="nav-item"><a href="doseresponse.html">Dose-Response</a></li>
+            <li class="nav-item"><a href="biofilm.html">Biofilm</a></li>
+            <li class="nav-item"><a href="network.html">Network</a></li>
+            <li class="nav-item"><a href="insilico.html">In Silico</a></li>
+            <li class="nav-item"><a href="submit.html">Contribute</a></li>
+        </ul>
+        <div class="nav-badge-container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Last Updated: <span id="badge-timestamp">Loading...</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Tab Selectors -->
+        <div class="tab-section">
+            <button class="tab-btn active" id="tab-biofilm" onclick="switchTab('biofilm')">Biofilm Capacity & AMR Correlation</button>
+            <button class="tab-btn" id="tab-synergy" onclick="switchTab('synergy')">MDR Synergy Checkerboard Assays</button>
+        </div>
+
+        <!-- ==================== BIOFILM TAB SECTION ==================== -->
+        <div id="section-biofilm">
+            
+            <!-- Category breakdown cards -->
+            <div class="kpi-row">
+                <div class="kpi-card" style="border-bottom: 3px solid #64748b;">
+                    <div class="kpi-label">Non-Biofilm Producers</div>
+                    <div class="kpi-val" id="cat-non-count" style="color: #64748b;">-</div>
+                    <div class="kpi-sub" id="cat-non-pct">-% of Isolates</div>
+                </div>
+                <div class="kpi-card" style="border-bottom: 3px solid #38bdf8;">
+                    <div class="kpi-label">Weak Biofilm Producers</div>
+                    <div class="kpi-val" id="cat-weak-count" style="color: #38bdf8;">-</div>
+                    <div class="kpi-sub" id="cat-weak-pct">-% of Isolates</div>
+                </div>
+                <div class="kpi-card" style="border-bottom: 3px solid #fb923c;">
+                    <div class="kpi-label">Moderate Biofilm Producers</div>
+                    <div class="kpi-val" id="cat-mod-count" style="color: #fb923c;">-</div>
+                    <div class="kpi-sub" id="cat-mod-pct">-% of Isolates</div>
+                </div>
+                <div class="kpi-card" style="border-bottom: 3px solid #f87171;">
+                    <div class="kpi-label">Strong Biofilm Producers</div>
+                    <div class="kpi-val" id="cat-strong-count" style="color: #f87171;">-</div>
+                    <div class="kpi-sub" id="cat-strong-pct">-% of Isolates</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid-2">
+                
+                <!-- Main Scatter plot with Spearman -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>Biofilm Density (OD₅₇₀) vs. AMR Risk (MAR Index)</span>
+                        <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--accent-purple);" id="spearman-badge">
+                            Spearman r = -
+                        </span>
+                    </div>
+                    <div style="height: 380px; position: relative;">
+                        <canvas id="bioScatterChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Stacked Site Biofilm Bar Chart -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>Biofilm Class Distribution across Sites</span>
+                        <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-secondary);" id="anova-badge">
+                            ANOVA p = -
+                        </span>
+                    </div>
+                    <div style="height: 380px; position: relative;">
+                        <canvas id="bioSiteBarChart"></canvas>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+
+        <!-- ==================== SYNERGY TAB SECTION ==================== -->
+        <div id="section-synergy" style="display: none;">
+            
+            <div class="grid-3" id="synergy-donut-row" style="margin-bottom: 1.5rem;">
+                <!-- Populate donuts dynamically -->
+            </div>
+            
+            <div class="grid-2">
+                
+                <!-- Synergy FIC checkerboard heatmap -->
+                <div class="card">
+                    <div class="card-title">FIC Heatmap Matrix (Checkerboard Assays)</div>
+                    <div class="syn-heatmap-container">
+                        <table class="data-table" id="synergy-table">
+                            <thead>
+                                <tr>
+                                    <th>Isolate ID</th>
+                                    <th>Site</th>
+                                    <th>AMP + CIP</th>
+                                    <th>CIP + GEN</th>
+                                    <th>CTX + MEM</th>
+                                </tr>
+                            </thead>
+                            <tbody id="synergy-tbody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading checkerboard records...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: right;">
+                        *Cell Values represent FIC Index: <span style="color: var(--accent-blue); font-weight: bold;">Synergy (&le;0.5)</span> | Additive (0.5-4) | <span style="color: var(--accent-red); font-weight: bold;">Antagonism (&gt;4)</span>.
+                    </div>
+                </div>
+                
+                <!-- Hotspots panel -->
+                <div class="card" style="display: flex; flex-direction: column;">
+                    <div class="card-title">Synergy Hotspots Identification</div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary);">
+                        Lists MDR environmental isolates showing high-potency synergy (&le;0.5) under double-drug combinations. Typically critical in hospital drainage channels.
+                    </p>
+                    
+                    <div class="hotspot-list" id="hotspots-container">
+                        <!-- Populated programmatically -->
+                        <div style="color: var(--text-muted); font-size: 0.8rem; text-align: center; padding: 1rem;">Loading synergy hotspots...</div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChatPanel()">
+            <span class="chat-trigger-icon">&#128172;</span>
+        </div>
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <div class="brand-dot" style="width: 8px; height: 8px;"></div>
+                    <span>MUMAP Research Assistant</span>
+                </div>
+                <span class="chat-close" onclick="toggleChatPanel()">&times;</span>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="chat-msg chat-msg-agent">
+                    Hello! I am ready to explain the Biofilm Stepanovic classifications, Spearman correlations, or drug synergisms tested in this project.
+                    <br><br>
+                    Try asking: *"Why do biofilms increase resistance?"* or *"What does FIC index mean?"*
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type a research question..." onkeydown="handleChatKey(event)">
+                <button class="chat-send" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" integrity="sha512-ZwQsIpCcbWyqAdGDyDHVZ0JMGPqpFiGc71vGd83hBwRkvyG74m5tWi/KqR1yJa8P5v4GPryQ585xzAN5YCCuRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="agents.js"></script>
+    
+    <script>
+        let biofilmData = null;
+        let synergyData = null;
+        let scatterChart = null;
+        let stackedChart = null;
+        let activeTab = "biofilm";
+        
+        const siteColors = {
+            "MHM-1": "#ff4d6d", "MHM-2": "#ff6b8b", "MHM-3": "#ff8fa3",
+            "NHR-1": "#d90429", "NHR-2": "#ef233c",
+            "GRG-1": "#00ff9d", "GRG-2": "#3bf7a8"
+        };
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            loadBiofilmAndSynergyData();
+        });
+        
+        async function loadBiofilmAndSynergyData() {
+            try {
+                // Fetch biofilm
+                const bioRes = await fetch("data/biofilm.json");
+                if (bioRes.ok) biofilmData = await bioRes.json();
+                
+                // Fetch synergy
+                const synRes = await fetch("data/synergy.json");
+                if (synRes.ok) synergyData = await synRes.json();
+                
+                renderBiofilmElements();
+                renderSynergyElements();
+                
+            } catch (e) {
+                console.error(e);
+                showErrorNotification("Error loading Biofilm or Synergy data. Run pipeline.");
+            }
+        }
+        
+        function switchTab(tab) {
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`tab-${tab}`).classList.add("active");
+            
+            document.getElementById("section-biofilm").style.display = tab === "biofilm" ? "block" : "none";
+            document.getElementById("section-synergy").style.display = tab === "synergy" ? "block" : "none";
+            activeTab = tab;
+            
+            showNotification(`Switched to: ${tab === 'biofilm' ? 'Biofilm Analysis' : 'Drug Combination Synergy'}`, 'info');
+        }
+        
+        // ==================== RENDER BIOFILM ====================
+        function renderBiofilmElements() {
+            if (!biofilmData) return;
+            
+            const isolates = biofilmData.isolates;
+            
+            // 1. Set Category breakdown statistics
+            const counts = { "Non-biofilm": 0, "Weak": 0, "Moderate": 0, "Strong": 0 };
+            isolates.forEach(iso => {
+                counts[iso.biofilm_category] = (counts[iso.biofilm_category] || 0) + 1;
+            });
+            
+            const total = isolates.length;
+            
+            document.getElementById("cat-non-count").textContent = counts["Non-biofilm"];
+            document.getElementById("cat-non-pct").textContent = `${Math.round((counts["Non-biofilm"]/total)*100)}% of Isolates`;
+            
+            document.getElementById("cat-weak-count").textContent = counts["Weak"];
+            document.getElementById("cat-weak-pct").textContent = `${Math.round((counts["Weak"]/total)*100)}% of Isolates`;
+            
+            document.getElementById("cat-mod-count").textContent = counts["Moderate"];
+            document.getElementById("cat-mod-pct").textContent = `${Math.round((counts["Moderate"]/total)*100)}% of Isolates`;
+            
+            document.getElementById("cat-strong-count").textContent = counts["Strong"];
+            document.getElementById("cat-strong-pct").textContent = `${Math.round((counts["Strong"]/total)*100)}% of Isolates`;
+            
+            // Spearman badge
+            document.getElementById("spearman-badge").textContent = `Spearman r = ${biofilmData.spearman.r.toFixed(3)} (p = ${biofilmData.spearman.p.toExponential(2)})`;
+            
+            // ANOVA badge
+            if (biofilmData.anova && biofilmData.anova.p !== undefined) {
+                document.getElementById("anova-badge").textContent = `ANOVA p = ${biofilmData.anova.p.toExponential(3)}`;
+            }
+            
+            // 2. RENDER THE SCATTER PLOT IN CHART.JS
+            const ctxScatter = document.getElementById("bioScatterChart").getContext("2d");
+            
+            const scatterPoints = isolates.map(iso => ({
+                x: iso.mar_index,
+                y: iso.od570_mean,
+                label: iso.isolate_id,
+                genus: iso.genus,
+                site: iso.site_code
+            }));
+            
+            // Programmatically calculate linear regression trendline (y = mx + c)
+            // for drawing a clean statistical regression line
+            const xVals = isolates.map(iso => iso.mar_index);
+            const yVals = isolates.map(iso => iso.od570_mean);
+            
+            const n = xVals.length;
+            const sumX = xVals.reduce((a,b) => a+b, 0);
+            const sumY = yVals.reduce((a,b) => a+b, 0);
+            const sumXY = xVals.map((x, i) => x * yVals[i]).reduce((a,b) => a+b, 0);
+            const sumXX = xVals.map(x => x * x).reduce((a,b) => a+b, 0);
+            
+            const m = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+            const c = (sumY - m * sumX) / n;
+            
+            // Line points
+            const trendPoints = [
+                { x: 0, y: c },
+                { x: 1, y: m * 1 + c }
+            ];
+            
+            scatterChart = new Chart(ctxScatter, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Isolates',
+                            data: scatterPoints,
+                            backgroundColor: scatterPoints.map(p => siteColors[p.site] || "#00d4ff"),
+                            borderColor: '#fff',
+                            borderWidth: 1,
+                            pointRadius: 5,
+                            pointHoverRadius: 7
+                        },
+                        {
+                            label: 'Linear Regression Trendline',
+                            data: trendPoints,
+                            type: 'line',
+                            borderColor: 'var(--accent-purple)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.datasetIndex === 1) return "Linear Regression Trendline";
+                                    const p = context.raw;
+                                    return [
+                                        `Isolate ID: ${p.label}`,
+                                        `Genus: ${p.genus}`,
+                                        `Site: ${p.site}`,
+                                        `MAR Index: ${p.x.toFixed(3)}`,
+                                        `Biofilm OD570: ${p.y.toFixed(3)}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 1.0,
+                            title: { display: true, text: 'MAR Susceptibility Index', color: 'var(--text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        y: {
+                            min: 0,
+                            title: { display: true, text: 'Biofilm CV Density (OD₅₇₀ Mean)', color: 'var(--text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        }
+                    }
+                }
+            });
+            
+            // 3. RENDER STACKED BAR CHART
+            const ctxBar = document.getElementById("bioSiteBarChart").getContext("2d");
+            const sites = Object.keys(biofilmData.site_biofilm);
+            
+            const datasetsBar = [
+                {
+                    label: 'Non-Biofilm',
+                    data: sites.map(s => biofilmData.site_biofilm[s]["Non-biofilm"] * 100),
+                    backgroundColor: '#475569'
+                },
+                {
+                    label: 'Weak',
+                    data: sites.map(s => biofilmData.site_biofilm[s]["Weak"] * 100),
+                    backgroundColor: '#38bdf8'
+                },
+                {
+                    label: 'Moderate',
+                    data: sites.map(s => biofilmData.site_biofilm[s]["Moderate"] * 100),
+                    backgroundColor: '#fb923c'
+                },
+                {
+                    label: 'Strong',
+                    data: sites.map(s => biofilmData.site_biofilm[s]["Strong"] * 100),
+                    backgroundColor: '#f87171'
+                }
+            ];
+            
+            stackedChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: sites,
+                    datasets: datasetsBar
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: 'var(--text-primary)', font: { size: 9 } }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        y: {
+                            stacked: true,
+                            min: 0,
+                            max: 100,
+                            title: { display: true, text: 'Isolate Proportion (%)', color: 'var(--text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // ==================== RENDER SYNERGY ====================
+        function renderSynergyElements() {
+            if (!synergyData) return;
+            
+            const results = synergyData.results;
+            const summary = synergyData.summary;
+            
+            // 1. Render Synergy Donut Charts Row
+            const donutRow = document.getElementById("synergy-donut-row");
+            donutRow.innerHTML = "";
+            
+            const pairs = ["AMP+CIP", "CIP+GEN", "CTX+MEM"];
+            
+            pairs.forEach(pair => {
+                const counts = summary[pair];
+                if (!counts) return;
+                
+                const card = document.createElement("div");
+                card.className = "card";
+                card.style.textAlign = "center";
+                card.style.padding = "1rem";
+                
+                const title = document.createElement("div");
+                title.style.fontSize = "0.95rem";
+                title.style.fontWeight = "700";
+                title.style.marginBottom = "0.5rem";
+                title.style.fontFamily = "var(--font-mono)";
+                title.style.color = "var(--accent-purple)";
+                title.textContent = pair;
+                
+                const canvasBox = document.createElement("div");
+                canvasBox.style.height = "160px";
+                canvasBox.style.position = "relative";
+                const canvas = document.createElement("canvas");
+                canvasBox.appendChild(canvas);
+                
+                card.appendChild(title);
+                card.appendChild(canvasBox);
+                donutRow.appendChild(card);
+                
+                const labels = ["Synergy", "Additive", "Antagonism"];
+                const data = [counts["Synergy"], counts["Additive"], counts["Antagonism"]];
+                
+                new Chart(canvas.getContext("2d"), {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: ["#00d4ff", "rgba(226, 232, 240, 0.2)", "#ff4d6d"],
+                            borderWidth: 1,
+                            borderColor: 'var(--panel-bg)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: 'var(--text-secondary)', font: { size: 9 }, boxWidth: 8 }
+                            }
+                        },
+                        cutout: '60%'
+                    }
+                });
+            });
+            
+            // 2. Render Checkerboard Heatmap Table
+            const tbody = document.getElementById("synergy-tbody");
+            tbody.innerHTML = "";
+            
+            // Group checkerboards by isolate
+            const isoCheckerboards = {};
+            results.forEach(item => {
+                const id = item.isolate_id;
+                if (!isoCheckerboards[id]) {
+                    isoCheckerboards[id] = {
+                        isolate_id: id,
+                        site_code: item.site_code,
+                        "AMP+CIP": { fic: "-", class: "Additive" },
+                        "CIP+GEN": { fic: "-", class: "Additive" },
+                        "CTX+MEM": { fic: "-", class: "Additive" }
+                    };
+                }
+                isoCheckerboards[id][item.drug_pair] = {
+                    fic: item.fic_index.toFixed(2),
+                    class: item.class
+                };
+            });
+            
+            const rows = Object.values(isoCheckerboards);
+            
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No synergy data available (No isolates with MAR > 0.5).</td></tr>`;
+            } else {
+                rows.forEach(row => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${row.isolate_id}</td>
+                        <td>${row.site_code}</td>
+                        <td class="syn-cell syn-${row["AMP+CIP"].class}">${row["AMP+CIP"].fic}</td>
+                        <td class="syn-cell syn-${row["CIP+GEN"].class}">${row["CIP+GEN"].fic}</td>
+                        <td class="syn-cell syn-${row["CTX+MEM"].class}">${row["CTX+MEM"].fic}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+            
+            // 3. Render Synergy Hotspots
+            const hotspotsContainer = document.getElementById("hotspots-container");
+            hotspotsContainer.innerHTML = "";
+            
+            // Filter isolates showing high synergy in CTX+MEM or CIP+GEN
+            const synergeticIsolates = results.filter(item => item.class === "Synergy");
+            
+            if (synergeticIsolates.length === 0) {
+                hotspotsContainer.innerHTML = `<div style="color: var(--text-muted); font-size: 0.8rem; text-align: center; padding: 1rem;">No synergic hotspots flagged in these environmental cohorts.</div>`;
+            } else {
+                // Group by site
+                const siteGroup = {};
+                synergeticIsolates.forEach(item => {
+                    if (!siteGroup[item.site_code]) siteGroup[item.site_code] = [];
+                    siteGroup[item.site_code].push(item);
+                });
+                
+                Object.keys(siteGroup).forEach(site => {
+                    const siteHeader = document.createElement("div");
+                    siteHeader.style.fontSize = "0.78rem";
+                    siteHeader.style.fontWeight = "700";
+                    siteHeader.style.color = "var(--accent-purple)";
+                    siteHeader.style.marginTop = "0.4rem";
+                    siteHeader.textContent = `Site: ${site} (${siteGroup[site].length} synergy hits)`;
+                    hotspotsContainer.appendChild(siteHeader);
+                    
+                    siteGroup[site].forEach(item => {
+                        const div = document.createElement("div");
+                        div.className = "hotspot-item";
+                        div.innerHTML = `
+                            <span>Isolate: <strong>${item.isolate_id}</strong></span>
+                            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-blue); background-color: rgba(0, 212, 255, 0.08); border: 1px dashed var(--accent-blue); padding: 0.1rem 0.4rem; border-radius: 4px;">
+                                ${item.drug_pair} Synergy (FIC = ${item.fic_index.toFixed(2)})
+                            </span>
+                        `;
+                        hotspotsContainer.appendChild(div);
+                    });
+                });
+            }
+        }
+        
+        function toggleChatPanel() {
+            const panel = document.getElementById("chat-panel");
+            panel.classList.toggle("active");
+        }
+        
+        function handleChatKey(e) {
+            if (e.key === "Enter") {
+                sendChatMessage();
+            }
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            
+            addChatMessage(text, "user");
+            input.value = "";
+            
+            const loadingId = addChatLoadingBubble();
+            
+            const context = {
+                page_name: "Biofilm & Synergy Analyzer",
+                details: {
+                    active_tab: activeTab,
+                    spearman_r: biofilmData ? biofilmData.spearman.r : 0
+                }
+            };
+            
+            streamAgentResponse(
+                "research_assistant",
+                context,
+                text,
+                (chunk) => updateChatBubble(loadingId, chunk),
+                (fullText) => finalizeChatBubble(loadingId, fullText),
+                (err) => updateChatBubble(loadingId, `Error: ${err.message}`)
+            );
+        }
+        
+        // Chat UI helpers
+        function addChatMessage(text, sender) {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-msg chat-msg-${sender}`;
+            
+            if (sender === "user") {
+                bubble.textContent = text;
+            } else {
+                bubble.innerHTML = formatMarkdown(text);
+            }
+            
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return bubble;
+        }
+        
+        function addChatLoadingBubble() {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            const id = "bubble-" + Date.now();
+            bubble.id = id;
+            bubble.className = "chat-msg chat-msg-agent";
+            bubble.innerHTML = `
+                <div class="chat-msg-loading">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return id;
+        }
+        
+        function updateChatBubble(id, newText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            const loading = bubble.querySelector(".chat-msg-loading");
+            if (loading) {
+                bubble.innerHTML = "";
+                bubble.setAttribute("data-raw", "");
+            }
+            let raw = bubble.getAttribute("data-raw") || "";
+            raw += newText;
+            bubble.setAttribute("data-raw", raw);
+            bubble.innerHTML = formatMarkdown(raw);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        function finalizeChatBubble(id, fullText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            bubble.setAttribute("data-raw", fullText);
+            bubble.innerHTML = formatMarkdown(fullText);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        // formatMarkdown is provided by app.js (loaded globally)
+    </script>
+</body>
+</html>

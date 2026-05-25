@@ -1,0 +1,8 @@
+site_code,site_name,latitude,longitude,environment_type,collection_date,timepoint,collector,weather,notes
+MHM-1,Mahim Creek Sample 1,19.0413,72.8423,Urban sewage creek,2025-07-15,T1,Jabir Hussain,Overcast post-rain,"Strong sewage odour near main drain outlet, highly turbid water"
+MHM-2,Mahim Creek Sample 2,19.0415,72.8421,Urban sewage creek,2025-07-15,T1,Jabir Hussain,Overcast,"Mid-creek bank sediment, organic rich black mud"
+MHM-3,Mahim Creek Sample 3,19.041,72.8426,Urban sewage creek,2025-07-15,T1,Jabir Hussain,Overcast,"Upstream from main drain, floating debris present"
+NHR-1,Nair Hospital Sample 1,18.9601,72.82,Hospital effluent zone,2025-07-16,T1,Jabir Hussain,Cloudy,East side drain-adjacent soil near infectious disease ward outlet
+NHR-2,Nair Hospital Sample 2,18.9603,72.8198,Hospital effluent zone,2025-07-16,T1,Jabir Hussain,Cloudy,"West side perimeter soil, damp and shaded environment"
+GRG-1,Girgaon Beach Sample 1,18.956,72.8132,Coastal beach,2025-07-17,T1,Jabir Hussain,Rainy,"High tide line sand, high public recreational activity zone"
+GRG-2,Girgaon Beach Sample 2,18.9558,72.813,Coastal beach,2025-07-17,T1,Jabir Hussain,Rainy,"Low tide line sediment, organic debris washed up"

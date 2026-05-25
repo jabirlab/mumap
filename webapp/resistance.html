@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AMR resistance dashboard with S/I/R heatmaps, MAR index distributions, and Kruskal-Wallis statistical tests. MUMAP project.">
+    <title>MUMAP — AMR Resistance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-dot"></div>
+            <span class="brand-text">MUMAP</span>
+        </a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Map</a></li>
+            <li class="nav-item"><a href="resistance.html">Resistance</a></li>
+            <li class="nav-item"><a href="doseresponse.html">Dose-Response</a></li>
+            <li class="nav-item"><a href="biofilm.html">Biofilm</a></li>
+            <li class="nav-item"><a href="network.html">Network</a></li>
+            <li class="nav-item"><a href="insilico.html">In Silico</a></li>
+            <li class="nav-item"><a href="submit.html">Contribute</a></li>
+        </ul>
+        <div class="nav-badge-container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Last Updated: <span id="badge-timestamp">Loading...</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- KPI Row -->
+        <div class="kpi-row">
+            <div class="kpi-card kpi-blue">
+                <div class="kpi-label">Total Isolates</div>
+                <div class="kpi-val" id="kpi-total-isolates">-</div>
+                <div class="kpi-sub">Across 7 Sampling Sites</div>
+            </div>
+            <div class="kpi-card kpi-red" id="kpi-mean-mar-card">
+                <div class="kpi-label">Mean MAR Index</div>
+                <div class="kpi-val" id="kpi-mean-mar">-</div>
+                <div class="kpi-sub">Krumperman Limit > 0.2</div>
+            </div>
+            <div class="kpi-card kpi-amber">
+                <div class="kpi-label">Top Resistant Drug</div>
+                <div class="kpi-val" id="kpi-top-abx" style="font-size: 1.6rem; padding: 0.4rem 0;">-</div>
+                <div class="kpi-sub" id="kpi-top-abx-pct">-% Resistant</div>
+            </div>
+            <div class="kpi-card kpi-purple" style="cursor: pointer;" onclick="explainStat('Kruskal-Wallis')">
+                <div class="kpi-label">Kruskal-Wallis p-value</div>
+                <div class="kpi-val" id="kpi-kw-p" style="font-size: 1.8rem; padding: 0.3rem 0;">-</div>
+                <div class="kpi-sub" id="kpi-kw-badge">Click for AI Statistical Explanation</div>
+            </div>
+        </div>
+
+        <!-- Heatmap Table Section -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-title">
+                <span>Antibiotic Susceptibility S/I/R Heatmap</span>
+                <button class="btn btn-primary" onclick="exportHeatmapCSV()">Download Filtered CSV</button>
+            </div>
+            
+            <!-- Filters Toolbar -->
+            <div class="toolbar">
+                <div class="filter-group">
+                    <div class="filter-label">Site:</div>
+                    <select id="filter-site" class="custom-select" onchange="filterHeatmap()">
+                        <option value="all">All Sites</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <div class="filter-label">Genus:</div>
+                    <select id="filter-genus" class="custom-select" onchange="filterHeatmap()">
+                        <option value="all">All Genera</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <div class="filter-label">Susceptibility:</div>
+                    <select id="filter-sir" class="custom-select" onchange="filterHeatmap()">
+                        <option value="all">All Profiles</option>
+                        <option value="R">Resistant to at least 1</option>
+                        <option value="mdr">Multi-Drug Resistant (MAR > 0.5)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="text" id="search-isolate" class="custom-input" placeholder="Search Isolate ID..." oninput="filterHeatmap()">
+                </div>
+            </div>
+            
+            <!-- Table Box -->
+            <div class="table-container">
+                <table class="data-table" id="heatmap-table">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)">Isolate ID</th>
+                            <th onclick="sortTable(1)">Site</th>
+                            <th onclick="sortTable(2)">Genus</th>
+                            <th onclick="sortTable(3)">AMP</th>
+                            <th onclick="sortTable(4)">CIP</th>
+                            <th onclick="sortTable(5)">TET</th>
+                            <th onclick="sortTable(6)">GEN</th>
+                            <th onclick="sortTable(7)">CHL</th>
+                            <th onclick="sortTable(8)">CTX</th>
+                            <th onclick="sortTable(9)">SXT</th>
+                            <th onclick="sortTable(10)">MEM</th>
+                            <th onclick="sortTable(11)" style="color: var(--accent-blue);">MAR Index</th>
+                        </tr>
+                    </thead>
+                    <tbody id="heatmap-tbody">
+                        <tr>
+                            <td colspan="12" style="text-align: center; color: var(--text-muted);">Loading analytical data table...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: right;">
+                *Table Cells: <span style="color: var(--accent-red); font-weight: bold;">R</span> = Resistant | <span style="color: var(--accent-amber); font-weight: bold;">I</span> = Intermediate | <span style="color: var(--accent-green); font-weight: bold;">S</span> = Susceptible. Click headers to sort.
+            </div>
+        </div>
+
+        <!-- Charts grid -->
+        <div class="grid-2">
+            
+            <!-- Boxplot Representing MAR Distribution -->
+            <div class="card">
+                <div class="card-title">
+                    <span>MAR Index Distribution by Site</span>
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-secondary); cursor: pointer;" onclick="explainStat('Kruskal-Wallis')">
+                        Kruskal-Wallis p = <span id="boxplot-p-val">-</span>
+                    </span>
+                </div>
+                <div style="height: 380px; position: relative;">
+                    <canvas id="marBoxplotChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Resistance Frequency grouped bar chart -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Resistance Frequency per Antibiotic across Sites</span>
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-secondary); cursor: pointer;" onclick="explainStat('Chi-Square')">
+                        Chi-Square p-values
+                    </span>
+                </div>
+                <div style="height: 380px; position: relative;">
+                    <canvas id="resFreqChart"></canvas>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Genus compositional donut card -->
+        <div class="card">
+            <div class="card-title">Genus Composition Across Sites</div>
+            <div id="donuts-container" style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem; margin-top: 1rem;">
+                <!-- Populated programmatically -->
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChatPanel()">
+            <span class="chat-trigger-icon">&#128172;</span>
+        </div>
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <div class="brand-dot" style="width: 8px; height: 8px;"></div>
+                    <span>MUMAP Research Assistant</span>
+                </div>
+                <span class="chat-close" onclick="toggleChatPanel()">&times;</span>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="chat-msg chat-msg-agent">
+                    Hello! I am ready to explain the biostatistical tests and AMR resistance metrics on this dashboard.
+                    <br><br>
+                    Click any **p-value badge** or ask me directly: *"What does Kruskal-Wallis measure?"*
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type a research question..." onkeydown="handleChatKey(event)">
+                <button class="chat-send" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" integrity="sha512-ZwQsIpCcbWyqAdGDyDHVZ0JMGPqpFiGc71vGd83hBwRkvyG74m5tWi/KqR1yJa8P5v4GPryQ585xzAN5YCCuRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="agents.js"></script>
+    
+    <script>
+        let amrData = null;
+        let filteredIsolates = [];
+        let sortColIndex = -1;
+        let sortAsc = true;
+        
+        // Site colors mapped to maps
+        const siteColors = {
+            "MHM-1": "#ff4d6d",
+            "MHM-2": "#ff6b8b",
+            "MHM-3": "#ff8fa3",
+            "NHR-1": "#d90429",
+            "NHR-2": "#ef233c",
+            "GRG-1": "#00ff9d",
+            "GRG-2": "#3bf7a8"
+        };
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            loadDashboardData();
+        });
+        
+        async function loadDashboardData() {
+            showLoading("heatmap-table");
+            try {
+                const response = await fetch("data/amr_results.json");
+                if (!response.ok) throw new Error("Could not fetch amr_results.json");
+                amrData = await response.json();
+                filteredIsolates = [...amrData.isolates];
+                
+                // Populate filters dropdowns
+                populateFilterDropdowns();
+                
+                // Render elements
+                renderKpis();
+                renderHeatmapTable();
+                renderBoxplotChart();
+                renderResFreqChart();
+                renderGenusDonuts();
+                
+            } catch (e) {
+                console.error(e);
+                showErrorNotification("Error loading AMR dashboard. Ensure pipeline ran.");
+            } finally {
+                hideLoading("heatmap-table");
+            }
+        }
+        
+        function populateFilterDropdowns() {
+            const siteSelect = document.getElementById("filter-site");
+            const genusSelect = document.getElementById("filter-genus");
+            
+            // Sites
+            amrData.sites.forEach(s => {
+                const opt = document.createElement("option");
+                opt.value = s;
+                opt.textContent = amrData.site_stats[s].site_name;
+                siteSelect.appendChild(opt);
+            });
+            
+            // Genera
+            const genera = Array.from(new Set(amrData.isolates.map(iso => iso.genus))).sort();
+            genera.forEach(g => {
+                const opt = document.createElement("option");
+                opt.value = g;
+                opt.textContent = g;
+                genusSelect.appendChild(opt);
+            });
+        }
+        
+        function renderKpis() {
+            document.getElementById("kpi-total-isolates").textContent = amrData.isolates.length;
+            
+            // Calculate Mean MAR
+            const allMars = amrData.isolates.map(iso => iso.mar_index);
+            const meanMar = allMars.reduce((a,b) => a+b, 0) / allMars.length;
+            document.getElementById("kpi-mean-mar").textContent = meanMar.toFixed(3);
+            
+            const meanCard = document.getElementById("kpi-mean-mar-card");
+            meanCard.className = "kpi-card " + (meanMar >= 0.4 ? "kpi-red" : meanMar >= 0.2 ? "kpi-amber" : "kpi-green");
+            
+            // Find Highest Resistance Antibiotic
+            let topAbx = "";
+            let maxPct = 0;
+            const abxs = ["AMP", "CIP", "TET", "GEN", "CHL", "CTX", "SXT", "MEM"];
+            
+            abxs.forEach(abx => {
+                let rCount = 0;
+                amrData.isolates.forEach(iso => {
+                    if (iso.sir[abx] === "R") rCount++;
+                });
+                const pct = (rCount / amrData.isolates.length) * 100;
+                if (pct > maxPct) {
+                    maxPct = pct;
+                    topAbx = abx;
+                }
+            });
+            
+            const abxNames = {
+                "AMP": "Ampicillin", "CIP": "Ciprofloxacin", "TET": "Tetracycline", "GEN": "Gentamicin",
+                "CHL": "Chloramphenicol", "CTX": "Cefotaxime", "SXT": "Co-trimoxazole", "MEM": "Meropenem"
+            };
+            document.getElementById("kpi-top-abx").textContent = abxNames[topAbx] || topAbx;
+            document.getElementById("kpi-top-abx-pct").textContent = `${Math.round(maxPct)}% Resistant Overall`;
+            
+            // Kruskal-Wallis p-value
+            const kw = amrData.statistics.kruskal_wallis;
+            if (kw && kw.p !== undefined) {
+                document.getElementById("kpi-kw-p").textContent = kw.p.toExponential(3);
+                document.getElementById("boxplot-p-val").textContent = kw.p.toExponential(3);
+                
+                const badge = document.getElementById("kpi-kw-badge");
+                if (kw.p < 0.05) {
+                    badge.innerHTML = `<span style="background-color: var(--accent-red); color: #0a0f1e; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: bold;">Statistically Significant</span>`;
+                } else {
+                    badge.innerHTML = `<span style="background-color: var(--text-muted); color: #e2e8f0; padding: 0.1rem 0.4rem; border-radius: 4px;">Not Significant</span>`;
+                }
+            }
+        }
+        
+        function renderHeatmapTable() {
+            const tbody = document.getElementById("heatmap-tbody");
+            tbody.innerHTML = "";
+            
+            if (filteredIsolates.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--text-muted);">No isolates matching selected filters.</td></tr>`;
+                return;
+            }
+            
+            filteredIsolates.forEach(iso => {
+                const tr = document.createElement("tr");
+                
+                let marColor = "var(--accent-green)";
+                if (iso.mar_index >= 0.4) marColor = "var(--accent-red)";
+                else if (iso.mar_index >= 0.2) marColor = "var(--accent-amber)";
+                
+                tr.innerHTML = `
+                    <td>${iso.id}</td>
+                    <td>${iso.site}</td>
+                    <td><em>${iso.genus}</em></td>
+                    <td class="sir-cell sir-${iso.sir.AMP}">AMP</td>
+                    <td class="sir-cell sir-${iso.sir.CIP}">CIP</td>
+                    <td class="sir-cell sir-${iso.sir.TET}">TET</td>
+                    <td class="sir-cell sir-${iso.sir.GEN}">GEN</td>
+                    <td class="sir-cell sir-${iso.sir.CHL}">CHL</td>
+                    <td class="sir-cell sir-${iso.sir.CTX}">CTX</td>
+                    <td class="sir-cell sir-${iso.sir.SXT}">SXT</td>
+                    <td class="sir-cell sir-${iso.sir.MEM}">MEM</td>
+                    <td style="font-family: var(--font-mono); font-weight: 700; color: ${marColor};">${iso.mar_index.toFixed(3)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        
+        function filterHeatmap() {
+            const siteFilter = document.getElementById("filter-site").value;
+            const genusFilter = document.getElementById("filter-genus").value;
+            const sirFilter = document.getElementById("filter-sir").value;
+            const searchVal = document.getElementById("search-isolate").value.trim().toLowerCase();
+            
+            filteredIsolates = amrData.isolates.filter(iso => {
+                if (siteFilter !== "all" && iso.site !== siteFilter) return false;
+                if (genusFilter !== "all" && iso.genus !== genusFilter) return false;
+                if (searchVal && !iso.id.toLowerCase().includes(searchVal)) return false;
+                
+                if (sirFilter === "R") {
+                    // Check if resistant to at least one drug
+                    return Object.values(iso.sir).includes("R");
+                } else if (sirFilter === "mdr") {
+                    return iso.mar_index > 0.5;
+                }
+                
+                return true;
+            });
+            
+            // Reapply sort if any
+            if (sortColIndex !== -1) {
+                applySort();
+            }
+            
+            renderHeatmapTable();
+        }
+        
+        function sortTable(colIndex) {
+            if (sortColIndex === colIndex) {
+                sortAsc = !sortAsc;
+            } else {
+                sortColIndex = colIndex;
+                sortAsc = true;
+            }
+            
+            applySort();
+            renderHeatmapTable();
+        }
+        
+        function applySort() {
+            const abx_cols = ["AMP", "CIP", "TET", "GEN", "CHL", "CTX", "SXT", "MEM"];
+            
+            filteredIsolates.sort((a, b) => {
+                let valA, valB;
+                
+                if (sortColIndex === 0) { valA = a.id; valB = b.id; }
+                else if (sortColIndex === 1) { valA = a.site; valB = b.site; }
+                else if (sortColIndex === 2) { valA = a.genus; valB = b.genus; }
+                else if (sortColIndex >= 3 && sortColIndex <= 10) {
+                    const abx = abx_cols[sortColIndex - 3];
+                    valA = a.sir[abx];
+                    valB = b.sir[abx];
+                }
+                else if (sortColIndex === 11) { valA = a.mar_index; valB = b.mar_index; }
+                
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+        }
+        
+        function exportHeatmapCSV() {
+            const headers = ["Isolate ID", "Site Code", "Genus", "AMP", "CIP", "TET", "GEN", "CHL", "CTX", "SXT", "MEM", "MAR Index"];
+            const rows = filteredIsolates.map(iso => [
+                iso.id, iso.site, iso.genus,
+                iso.sir.AMP, iso.sir.CIP, iso.sir.TET, iso.sir.GEN, iso.sir.CHL, iso.sir.CTX, iso.sir.SXT, iso.sir.MEM,
+                iso.mar_index
+            ]);
+            downloadCSV(headers, rows, "MUMAP_Filtered_AMR_Profiles.csv");
+        }
+
+        // Render native quartile boxplots using Chart.js floating bars!
+        function renderBoxplotChart() {
+            const ctx = document.getElementById("marBoxplotChart").getContext("2d");
+            const sites = amrData.sites;
+            
+            // Calculate stats for boxplots: Q1, Q3, median, min, max
+            const datasets = [];
+            const labels = [];
+            
+            const iqrRanges = [];
+            const medianPoints = [];
+            const minPoints = [];
+            const maxPoints = [];
+            
+            sites.forEach(site => {
+                const siteIsos = amrData.isolates.filter(iso => iso.site === site);
+                const mars = siteIsos.map(iso => iso.mar_index).sort((a,b) => a-b);
+                
+                const min = mars[0];
+                const max = mars[mars.length - 1];
+                const q1 = quantile(mars, 0.25);
+                const q3 = quantile(mars, 0.75);
+                const median = quantile(mars, 0.50);
+                
+                labels.push(site);
+                iqrRanges.push([q1, q3]);
+                medianPoints.push(median);
+                minPoints.push(min);
+                maxPoints.push(max);
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Interquartile Range (IQR)',
+                            data: iqrRanges,
+                            backgroundColor: labels.map(l => siteColors[l] + "66"),
+                            borderColor: labels.map(l => siteColors[l]),
+                            borderWidth: 2,
+                            borderRadius: 4,
+                            barPercentage: 0.5,
+                        },
+                        {
+                            label: 'Median',
+                            type: 'scatter',
+                            data: medianPoints.map((val, idx) => ({ x: labels[idx], y: val })),
+                            pointStyle: 'rectRot',
+                            pointRadius: 8,
+                            pointBackgroundColor: '#00d4ff',
+                            pointBorderColor: '#fff',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const site = context.label;
+                                    const siteIsos = amrData.isolates.filter(iso => iso.site === site);
+                                    const mars = siteIsos.map(iso => iso.mar_index).sort((a,b) => a-b);
+                                    
+                                    const min = mars[0];
+                                    const max = mars[mars.length - 1];
+                                    const q1 = quantile(mars, 0.25);
+                                    const q3 = quantile(mars, 0.75);
+                                    const median = quantile(mars, 0.50);
+                                    
+                                    return [
+                                        `Site: ${site}`,
+                                        `Max: ${max.toFixed(3)}`,
+                                        `Q3: ${q3.toFixed(3)}`,
+                                        `Median: ${median.toFixed(3)}`,
+                                        `Q1: ${q1.toFixed(3)}`,
+                                        `Min: ${min.toFixed(3)}`,
+                                        `Total n: ${siteIsos.length}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 1.0,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'var(--text-secondary)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function quantile(arr, q) {
+            const pos = (arr.length - 1) * q;
+            const base = Math.floor(pos);
+            const rest = pos - base;
+            if (arr[base + 1] !== undefined) {
+                return arr[base] + rest * (arr[base + 1] - arr[base]);
+            } else {
+                return arr[base];
+            }
+        }
+        
+        function renderResFreqChart() {
+            const ctx = document.getElementById("resFreqChart").getContext("2d");
+            const sites = amrData.sites;
+            const resFreq = amrData.resistance_frequency;
+            const abx_cols = ["AMP", "CIP", "TET", "GEN", "CHL", "CTX", "SXT", "MEM"];
+            
+            // Build datasets: one dataset per site
+            const datasets = [];
+            sites.forEach(site => {
+                const data = abx_cols.map(abx => (resFreq[site][abx] || 0) * 100);
+                datasets.push({
+                    label: amrData.site_stats[site].site_name,
+                    data: data,
+                    backgroundColor: siteColors[site] + "aa",
+                    borderColor: siteColors[site],
+                    borderWidth: 1.5,
+                    borderRadius: 3,
+                });
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: abx_cols,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: 'var(--text-primary)', font: { size: 9 } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            title: { display: true, text: 'Resistance Frequency (% R)', color: 'var(--text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'var(--text-secondary)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderGenusDonuts() {
+            const container = document.getElementById("donuts-container");
+            container.innerHTML = "";
+            
+            const sites = amrData.sites;
+            const siteStats = amrData.site_stats;
+            
+            sites.forEach(site => {
+                const card = document.createElement("div");
+                card.style.width = "180px";
+                card.style.textAlign = "center";
+                card.style.backgroundColor = "rgba(255,255,255,0.01)";
+                card.style.border = "1px solid var(--border-color)";
+                card.style.borderRadius = "6px";
+                card.style.padding = "0.8rem";
+                
+                const title = document.createElement("div");
+                title.style.fontSize = "0.75rem";
+                title.style.fontWeight = "700";
+                title.style.marginBottom = "0.4rem";
+                title.style.color = "var(--text-primary)";
+                title.style.whiteSpace = "nowrap";
+                title.style.overflow = "hidden";
+                title.style.textOverflow = "ellipsis";
+                title.textContent = siteStats[site].site_name;
+                
+                const canvasBox = document.createElement("div");
+                canvasBox.style.height = "120px";
+                canvasBox.style.position = "relative";
+                const canvas = document.createElement("canvas");
+                canvasBox.appendChild(canvas);
+                
+                card.appendChild(title);
+                card.appendChild(canvasBox);
+                container.appendChild(card);
+                
+                // Calculate genus distribution for this site
+                const siteIsos = amrData.isolates.filter(iso => iso.site === site);
+                const genusCounts = {};
+                siteIsos.forEach(iso => {
+                    genusCounts[iso.genus] = (genusCounts[iso.genus] || 0) + 1;
+                });
+                
+                const labels = Object.keys(genusCounts);
+                const data = Object.values(genusCounts);
+                
+                // Color array
+                const colors = ["#00d4ff", "#a78bfa", "#ffb347", "#ff4d6d", "#00ff9d", "#f43f5e", "#10b981", "#8b5cf6"];
+                
+                new Chart(canvas.getContext("2d"), {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: colors.slice(0, labels.length),
+                            borderWidth: 1,
+                            borderColor: 'var(--panel-bg)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.label}: ${context.raw} isolates`;
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '65%'
+                    }
+                });
+            });
+        }
+        
+        function toggleChatPanel() {
+            const panel = document.getElementById("chat-panel");
+            panel.classList.toggle("active");
+        }
+        
+        function handleChatKey(e) {
+            if (e.key === "Enter") {
+                sendChatMessage();
+            }
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            
+            addChatMessage(text, "user");
+            input.value = "";
+            
+            const loadingId = addChatLoadingBubble();
+            
+            const context = {
+                page_name: "AMR Resistance Dashboard",
+                details: {
+                    overall_mar: document.getElementById("kpi-mean-mar").textContent,
+                    kw_p: document.getElementById("kpi-kw-p").textContent
+                }
+            };
+            
+            streamAgentResponse(
+                "research_assistant",
+                context,
+                text,
+                (chunk) => updateChatBubble(loadingId, chunk),
+                (fullText) => finalizeChatBubble(loadingId, fullText),
+                (err) => updateChatBubble(loadingId, `Error: ${err.message}`)
+            );
+        }
+        
+        function explainStat(testName) {
+            const panel = document.getElementById("chat-panel");
+            if (!panel.classList.contains("active")) {
+                panel.classList.add("active");
+            }
+            
+            addChatMessage(`Explain the statistical results for the ${testName} test shown on this page.`, "user");
+            const loadingId = addChatLoadingBubble();
+            
+            let statVal = "";
+            let pVal = "";
+            let groups = "";
+            let variable = "";
+            
+            if (testName === "Kruskal-Wallis") {
+                statVal = amrData.statistics.kruskal_wallis.H.toFixed(3);
+                pVal = amrData.statistics.kruskal_wallis.p.toExponential(3);
+                groups = "7 Sampling Sites in Mumbai";
+                variable = "Multiple Antibiotic Resistance (MAR) Index distributions";
+            } else {
+                // Chi-Square
+                statVal = amrData.statistics.chi_square.CIP.chi2.toFixed(3);
+                pVal = amrData.statistics.chi_square.CIP.p.toExponential(3);
+                groups = "Susceptibility S/I/R counts compared across the 7 sites";
+                variable = "Fluoroquinolone (CIP) resistance prevalence patterns";
+            }
+            
+            const context = {
+                test_name: testName,
+                statistic_value: statVal,
+                p_value: pVal,
+                groups: groups,
+                variable: variable
+            };
+            
+            streamAgentResponse(
+                "stats_explainer",
+                context,
+                "",
+                (chunk) => updateChatBubble(loadingId, chunk),
+                (fullText) => finalizeChatBubble(loadingId, fullText),
+                (err) => updateChatBubble(loadingId, `Error: ${err.message}`)
+            );
+        }
+        
+        // Chat UI bubbles helpers
+        function addChatMessage(text, sender) {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-msg chat-msg-${sender}`;
+            
+            if (sender === "user") {
+                bubble.textContent = text;
+            } else {
+                bubble.innerHTML = formatMarkdown(text);
+            }
+            
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return bubble;
+        }
+        
+        function addChatLoadingBubble() {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            const id = "bubble-" + Date.now();
+            bubble.id = id;
+            bubble.className = "chat-msg chat-msg-agent";
+            bubble.innerHTML = `
+                <div class="chat-msg-loading">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return id;
+        }
+        
+        function updateChatBubble(id, newText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            const loading = bubble.querySelector(".chat-msg-loading");
+            if (loading) {
+                bubble.innerHTML = "";
+                bubble.setAttribute("data-raw", "");
+            }
+            let raw = bubble.getAttribute("data-raw") || "";
+            raw += newText;
+            bubble.setAttribute("data-raw", raw);
+            bubble.innerHTML = formatMarkdown(raw);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        function finalizeChatBubble(id, fullText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            bubble.setAttribute("data-raw", fullText);
+            bubble.innerHTML = formatMarkdown(fullText);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        // formatMarkdown is provided by app.js (loaded globally)
+    </script>
+</body>
+</html>
