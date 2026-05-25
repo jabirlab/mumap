@@ -1,0 +1,1203 @@
+{
+  "metadata": {
+    "title": "MUMAP Biofilm Analysis and AMR Correlation",
+    "last_updated": "2026-05-25 02:49:18"
+  },
+  "isolates": [
+    {
+      "isolate_id": "MHM-1-001",
+      "site_code": "MHM-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.513,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-1-002",
+      "site_code": "MHM-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.493,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-1-003",
+      "site_code": "MHM-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.31,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-1-004",
+      "site_code": "MHM-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.5,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-1-005",
+      "site_code": "MHM-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.483,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-1-006",
+      "site_code": "MHM-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.573,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-1-007",
+      "site_code": "MHM-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.41,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-1-008",
+      "site_code": "MHM-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.34,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-1-009",
+      "site_code": "MHM-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.463,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-1-010",
+      "site_code": "MHM-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.207,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "MHM-1-011",
+      "site_code": "MHM-1",
+      "genus": "Klebsiella",
+      "od570_mean": 0.603,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-1-012",
+      "site_code": "MHM-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.553,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-1-013",
+      "site_code": "MHM-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.413,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-1-014",
+      "site_code": "MHM-1",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.32,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-1-015",
+      "site_code": "MHM-1",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.423,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-1-016",
+      "site_code": "MHM-1",
+      "genus": "Klebsiella",
+      "od570_mean": 0.363,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-1-017",
+      "site_code": "MHM-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.4,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-1-018",
+      "site_code": "MHM-1",
+      "genus": "Klebsiella",
+      "od570_mean": 0.377,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-1-019",
+      "site_code": "MHM-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.573,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-1-020",
+      "site_code": "MHM-1",
+      "genus": "Klebsiella",
+      "od570_mean": 0.417,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-2-001",
+      "site_code": "MHM-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.487,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-2-002",
+      "site_code": "MHM-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.293,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-2-003",
+      "site_code": "MHM-2",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.327,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-2-004",
+      "site_code": "MHM-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.593,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-2-005",
+      "site_code": "MHM-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.503,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-2-006",
+      "site_code": "MHM-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.383,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-2-007",
+      "site_code": "MHM-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.487,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-2-008",
+      "site_code": "MHM-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.557,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-2-009",
+      "site_code": "MHM-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.41,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-2-010",
+      "site_code": "MHM-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.213,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "MHM-2-011",
+      "site_code": "MHM-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.317,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-2-012",
+      "site_code": "MHM-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.407,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-2-013",
+      "site_code": "MHM-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.22,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "MHM-2-014",
+      "site_code": "MHM-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.297,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-2-015",
+      "site_code": "MHM-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.657,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "MHM-2-016",
+      "site_code": "MHM-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.53,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-2-017",
+      "site_code": "MHM-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.513,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-2-018",
+      "site_code": "MHM-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.497,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-2-019",
+      "site_code": "MHM-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.323,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-2-020",
+      "site_code": "MHM-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.417,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-001",
+      "site_code": "MHM-3",
+      "genus": "Klebsiella",
+      "od570_mean": 0.54,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-3-002",
+      "site_code": "MHM-3",
+      "genus": "Enterobacter",
+      "od570_mean": 0.467,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-3-003",
+      "site_code": "MHM-3",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.463,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-3-004",
+      "site_code": "MHM-3",
+      "genus": "Salmonella",
+      "od570_mean": 0.48,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-3-005",
+      "site_code": "MHM-3",
+      "genus": "Enterobacter",
+      "od570_mean": 0.21,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "MHM-3-006",
+      "site_code": "MHM-3",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.367,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-007",
+      "site_code": "MHM-3",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.413,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-008",
+      "site_code": "MHM-3",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.493,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "MHM-3-009",
+      "site_code": "MHM-3",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.307,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-3-010",
+      "site_code": "MHM-3",
+      "genus": "Citrobacter",
+      "od570_mean": 0.28,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-3-011",
+      "site_code": "MHM-3",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.213,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "MHM-3-012",
+      "site_code": "MHM-3",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.397,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-013",
+      "site_code": "MHM-3",
+      "genus": "Enterobacter",
+      "od570_mean": 0.38,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-014",
+      "site_code": "MHM-3",
+      "genus": "Enterobacter",
+      "od570_mean": 0.317,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-3-015",
+      "site_code": "MHM-3",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.343,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "MHM-3-016",
+      "site_code": "MHM-3",
+      "genus": "Enterobacter",
+      "od570_mean": 0.393,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-017",
+      "site_code": "MHM-3",
+      "genus": "Citrobacter",
+      "od570_mean": 0.557,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "MHM-3-018",
+      "site_code": "MHM-3",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.243,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "MHM-3-019",
+      "site_code": "MHM-3",
+      "genus": "Klebsiella",
+      "od570_mean": 0.377,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "MHM-3-020",
+      "site_code": "MHM-3",
+      "genus": "Enterobacter",
+      "od570_mean": 0.477,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-1-001",
+      "site_code": "NHR-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.387,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "NHR-1-002",
+      "site_code": "NHR-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.503,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-1-003",
+      "site_code": "NHR-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.673,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-1-004",
+      "site_code": "NHR-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.357,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "NHR-1-005",
+      "site_code": "NHR-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.577,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-006",
+      "site_code": "NHR-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.603,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-007",
+      "site_code": "NHR-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.673,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-1-008",
+      "site_code": "NHR-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.6,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-009",
+      "site_code": "NHR-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.377,
+      "biofilm_category": "Strong",
+      "mar_index": 0.5
+    },
+    {
+      "isolate_id": "NHR-1-010",
+      "site_code": "NHR-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.603,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-011",
+      "site_code": "NHR-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.673,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-1-012",
+      "site_code": "NHR-1",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.65,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-1-013",
+      "site_code": "NHR-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.47,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-1-014",
+      "site_code": "NHR-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.667,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-1-015",
+      "site_code": "NHR-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.59,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-016",
+      "site_code": "NHR-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.597,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-017",
+      "site_code": "NHR-1",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.61,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-018",
+      "site_code": "NHR-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.547,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-019",
+      "site_code": "NHR-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.557,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-1-020",
+      "site_code": "NHR-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.503,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-001",
+      "site_code": "NHR-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.667,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-2-002",
+      "site_code": "NHR-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.713,
+      "biofilm_category": "Strong",
+      "mar_index": 1.0
+    },
+    {
+      "isolate_id": "NHR-2-003",
+      "site_code": "NHR-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.473,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-004",
+      "site_code": "NHR-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.467,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-005",
+      "site_code": "NHR-2",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.663,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-2-006",
+      "site_code": "NHR-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.28,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "NHR-2-007",
+      "site_code": "NHR-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.67,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-2-008",
+      "site_code": "NHR-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.69,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-2-009",
+      "site_code": "NHR-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.563,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-2-010",
+      "site_code": "NHR-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.477,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-011",
+      "site_code": "NHR-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.467,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-012",
+      "site_code": "NHR-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.5,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-013",
+      "site_code": "NHR-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.57,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-2-014",
+      "site_code": "NHR-2",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.487,
+      "biofilm_category": "Strong",
+      "mar_index": 0.625
+    },
+    {
+      "isolate_id": "NHR-2-015",
+      "site_code": "NHR-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.577,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-2-016",
+      "site_code": "NHR-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.647,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-2-017",
+      "site_code": "NHR-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.653,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "NHR-2-018",
+      "site_code": "NHR-2",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.613,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-2-019",
+      "site_code": "NHR-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.557,
+      "biofilm_category": "Strong",
+      "mar_index": 0.75
+    },
+    {
+      "isolate_id": "NHR-2-020",
+      "site_code": "NHR-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.66,
+      "biofilm_category": "Strong",
+      "mar_index": 0.875
+    },
+    {
+      "isolate_id": "GRG-1-001",
+      "site_code": "GRG-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.1,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-002",
+      "site_code": "GRG-1",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.313,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "GRG-1-003",
+      "site_code": "GRG-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.263,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-1-004",
+      "site_code": "GRG-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.123,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-005",
+      "site_code": "GRG-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.157,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-006",
+      "site_code": "GRG-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.217,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-1-007",
+      "site_code": "GRG-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.14,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-008",
+      "site_code": "GRG-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.17,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-009",
+      "site_code": "GRG-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.24,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-1-010",
+      "site_code": "GRG-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.147,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-011",
+      "site_code": "GRG-1",
+      "genus": "Salmonella",
+      "od570_mean": 0.207,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-1-012",
+      "site_code": "GRG-1",
+      "genus": "Klebsiella",
+      "od570_mean": 0.14,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-013",
+      "site_code": "GRG-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.15,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-014",
+      "site_code": "GRG-1",
+      "genus": "Citrobacter",
+      "od570_mean": 0.323,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "GRG-1-015",
+      "site_code": "GRG-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.117,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-016",
+      "site_code": "GRG-1",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.037,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-1-017",
+      "site_code": "GRG-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.163,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-1-018",
+      "site_code": "GRG-1",
+      "genus": "Escherichia",
+      "od570_mean": 0.247,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-1-019",
+      "site_code": "GRG-1",
+      "genus": "Klebsiella",
+      "od570_mean": 0.057,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-1-020",
+      "site_code": "GRG-1",
+      "genus": "Enterobacter",
+      "od570_mean": 0.13,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-001",
+      "site_code": "GRG-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.037,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-2-002",
+      "site_code": "GRG-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.187,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-2-003",
+      "site_code": "GRG-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.24,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-2-004",
+      "site_code": "GRG-2",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.153,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-005",
+      "site_code": "GRG-2",
+      "genus": "Citrobacter",
+      "od570_mean": 0.037,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-2-006",
+      "site_code": "GRG-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.213,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-2-007",
+      "site_code": "GRG-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.23,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-2-008",
+      "site_code": "GRG-2",
+      "genus": "Klebsiella",
+      "od570_mean": 0.16,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-009",
+      "site_code": "GRG-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.05,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-2-010",
+      "site_code": "GRG-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.327,
+      "biofilm_category": "Strong",
+      "mar_index": 0.375
+    },
+    {
+      "isolate_id": "GRG-2-011",
+      "site_code": "GRG-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.217,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-2-012",
+      "site_code": "GRG-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.127,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-013",
+      "site_code": "GRG-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.213,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.25
+    },
+    {
+      "isolate_id": "GRG-2-014",
+      "site_code": "GRG-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.117,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-015",
+      "site_code": "GRG-2",
+      "genus": "Escherichia",
+      "od570_mean": 0.173,
+      "biofilm_category": "Moderate",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-016",
+      "site_code": "GRG-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.143,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-017",
+      "site_code": "GRG-2",
+      "genus": "Pseudomonas",
+      "od570_mean": 0.05,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-2-018",
+      "site_code": "GRG-2",
+      "genus": "Enterobacter",
+      "od570_mean": 0.133,
+      "biofilm_category": "Weak",
+      "mar_index": 0.125
+    },
+    {
+      "isolate_id": "GRG-2-019",
+      "site_code": "GRG-2",
+      "genus": "Salmonella",
+      "od570_mean": 0.033,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    },
+    {
+      "isolate_id": "GRG-2-020",
+      "site_code": "GRG-2",
+      "genus": "Acinetobacter",
+      "od570_mean": 0.053,
+      "biofilm_category": "Non-biofilm",
+      "mar_index": 0.0
+    }
+  ],
+  "spearman": {
+    "r": 0.9907233290355657,
+    "p": 1.6482158159548573e-121
+  },
+  "normality": {
+    "shapiro_wilk_W": 0.9605415414420712,
+    "p": 0.00046726109193121016,
+    "is_normal": false
+  },
+  "anova": {
+    "F": 56.894799937040794,
+    "p": 2.278269363298555e-34
+  },
+  "site_biofilm": {
+    "MHM-1": {
+      "Strong": 0.85,
+      "Moderate": 0.15,
+      "Weak": 0.0,
+      "Non-biofilm": 0.0
+    },
+    "MHM-2": {
+      "Strong": 0.75,
+      "Moderate": 0.25,
+      "Weak": 0.0,
+      "Non-biofilm": 0.0
+    },
+    "MHM-3": {
+      "Strong": 0.7,
+      "Moderate": 0.3,
+      "Weak": 0.0,
+      "Non-biofilm": 0.0
+    },
+    "NHR-1": {
+      "Strong": 1.0,
+      "Moderate": 0.0,
+      "Weak": 0.0,
+      "Non-biofilm": 0.0
+    },
+    "NHR-2": {
+      "Strong": 0.95,
+      "Moderate": 0.05,
+      "Weak": 0.0,
+      "Non-biofilm": 0.0
+    },
+    "GRG-1": {
+      "Strong": 0.05,
+      "Moderate": 0.4,
+      "Weak": 0.45,
+      "Non-biofilm": 0.1
+    },
+    "GRG-2": {
+      "Strong": 0.05,
+      "Moderate": 0.35,
+      "Weak": 0.3,
+      "Non-biofilm": 0.3
+    }
+  },
+  "crosstab": {
+    "Non-biofilm": {
+      "Low Risk": 8,
+      "High Risk": 0
+    },
+    "Weak": {
+      "Low Risk": 15,
+      "High Risk": 0
+    },
+    "Moderate": {
+      "Low Risk": 3,
+      "High Risk": 27
+    },
+    "Strong": {
+      "Low Risk": 0,
+      "High Risk": 87
+    }
+  }
+}

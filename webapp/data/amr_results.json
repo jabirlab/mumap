@@ -1,0 +1,2696 @@
+{
+  "metadata": {
+    "title": "MUMAP Antibiotic Resistance Profiles",
+    "last_updated": "2026-05-25 02:49:16"
+  },
+  "sites": [
+    "MHM-1",
+    "MHM-2",
+    "MHM-3",
+    "NHR-1",
+    "NHR-2",
+    "GRG-1",
+    "GRG-2"
+  ],
+  "isolates": [
+    {
+      "id": "MHM-1-001",
+      "site": "MHM-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-1-002",
+      "site": "MHM-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-1-003",
+      "site": "MHM-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "I",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-1-004",
+      "site": "MHM-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-1-005",
+      "site": "MHM-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-1-006",
+      "site": "MHM-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-1-007",
+      "site": "MHM-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-1-008",
+      "site": "MHM-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-1-009",
+      "site": "MHM-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-1-010",
+      "site": "MHM-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "I",
+        "TET": "S",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "MHM-1-011",
+      "site": "MHM-1",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-1-012",
+      "site": "MHM-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-1-013",
+      "site": "MHM-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-1-014",
+      "site": "MHM-1",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-1-015",
+      "site": "MHM-1",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "I",
+        "MEM": "I"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-1-016",
+      "site": "MHM-1",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "I",
+        "TET": "I",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-1-017",
+      "site": "MHM-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-1-018",
+      "site": "MHM-1",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-1-019",
+      "site": "MHM-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-1-020",
+      "site": "MHM-1",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-2-001",
+      "site": "MHM-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-2-002",
+      "site": "MHM-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "R"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-2-003",
+      "site": "MHM-2",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "I",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-2-004",
+      "site": "MHM-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-2-005",
+      "site": "MHM-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-2-006",
+      "site": "MHM-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-2-007",
+      "site": "MHM-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-2-008",
+      "site": "MHM-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-2-009",
+      "site": "MHM-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-2-010",
+      "site": "MHM-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "MHM-2-011",
+      "site": "MHM-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-2-012",
+      "site": "MHM-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "I",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-2-013",
+      "site": "MHM-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "MHM-2-014",
+      "site": "MHM-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-2-015",
+      "site": "MHM-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "MHM-2-016",
+      "site": "MHM-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-2-017",
+      "site": "MHM-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-2-018",
+      "site": "MHM-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-2-019",
+      "site": "MHM-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-2-020",
+      "site": "MHM-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-001",
+      "site": "MHM-3",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-3-002",
+      "site": "MHM-3",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "I",
+        "MEM": "I"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-3-003",
+      "site": "MHM-3",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-3-004",
+      "site": "MHM-3",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-3-005",
+      "site": "MHM-3",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "MHM-3-006",
+      "site": "MHM-3",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-007",
+      "site": "MHM-3",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-008",
+      "site": "MHM-3",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "MHM-3-009",
+      "site": "MHM-3",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-3-010",
+      "site": "MHM-3",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-3-011",
+      "site": "MHM-3",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "MHM-3-012",
+      "site": "MHM-3",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "R"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-013",
+      "site": "MHM-3",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-014",
+      "site": "MHM-3",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-3-015",
+      "site": "MHM-3",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "MHM-3-016",
+      "site": "MHM-3",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-017",
+      "site": "MHM-3",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "MHM-3-018",
+      "site": "MHM-3",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "MHM-3-019",
+      "site": "MHM-3",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "MHM-3-020",
+      "site": "MHM-3",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-1-001",
+      "site": "NHR-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "NHR-1-002",
+      "site": "NHR-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-1-003",
+      "site": "NHR-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-1-004",
+      "site": "NHR-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "NHR-1-005",
+      "site": "NHR-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-006",
+      "site": "NHR-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-007",
+      "site": "NHR-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-1-008",
+      "site": "NHR-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-009",
+      "site": "NHR-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.5
+    },
+    {
+      "id": "NHR-1-010",
+      "site": "NHR-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-011",
+      "site": "NHR-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-1-012",
+      "site": "NHR-1",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-1-013",
+      "site": "NHR-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-1-014",
+      "site": "NHR-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-1-015",
+      "site": "NHR-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-016",
+      "site": "NHR-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-017",
+      "site": "NHR-1",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-018",
+      "site": "NHR-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "I",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-019",
+      "site": "NHR-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-1-020",
+      "site": "NHR-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-001",
+      "site": "NHR-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-2-002",
+      "site": "NHR-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 1.0
+    },
+    {
+      "id": "NHR-2-003",
+      "site": "NHR-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-004",
+      "site": "NHR-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "I"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-005",
+      "site": "NHR-2",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-2-006",
+      "site": "NHR-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "I",
+        "TET": "S",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "NHR-2-007",
+      "site": "NHR-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-2-008",
+      "site": "NHR-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-2-009",
+      "site": "NHR-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-2-010",
+      "site": "NHR-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-011",
+      "site": "NHR-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "R"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-012",
+      "site": "NHR-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-013",
+      "site": "NHR-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-2-014",
+      "site": "NHR-2",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.625
+    },
+    {
+      "id": "NHR-2-015",
+      "site": "NHR-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-2-016",
+      "site": "NHR-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-2-017",
+      "site": "NHR-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "NHR-2-018",
+      "site": "NHR-2",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "R",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-2-019",
+      "site": "NHR-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "I",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.75
+    },
+    {
+      "id": "NHR-2-020",
+      "site": "NHR-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "R",
+        "MEM": "R"
+      },
+      "mar_index": 0.875
+    },
+    {
+      "id": "GRG-1-001",
+      "site": "GRG-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-002",
+      "site": "GRG-1",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "I",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "GRG-1-003",
+      "site": "GRG-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-1-004",
+      "site": "GRG-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-005",
+      "site": "GRG-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "I",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-006",
+      "site": "GRG-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-1-007",
+      "site": "GRG-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-008",
+      "site": "GRG-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-009",
+      "site": "GRG-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-1-010",
+      "site": "GRG-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-011",
+      "site": "GRG-1",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-1-012",
+      "site": "GRG-1",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-013",
+      "site": "GRG-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-014",
+      "site": "GRG-1",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "I",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "GRG-1-015",
+      "site": "GRG-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "R",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-016",
+      "site": "GRG-1",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-1-017",
+      "site": "GRG-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-1-018",
+      "site": "GRG-1",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "R",
+        "CTX": "R",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-1-019",
+      "site": "GRG-1",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-1-020",
+      "site": "GRG-1",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-001",
+      "site": "GRG-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-2-002",
+      "site": "GRG-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "R",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-2-003",
+      "site": "GRG-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "R",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-2-004",
+      "site": "GRG-2",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-005",
+      "site": "GRG-2",
+      "genus": "Citrobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "I",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-2-006",
+      "site": "GRG-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-2-007",
+      "site": "GRG-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-2-008",
+      "site": "GRG-2",
+      "genus": "Klebsiella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "I",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-009",
+      "site": "GRG-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-2-010",
+      "site": "GRG-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "I",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.375
+    },
+    {
+      "id": "GRG-2-011",
+      "site": "GRG-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-2-012",
+      "site": "GRG-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "I",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-013",
+      "site": "GRG-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "R",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.25
+    },
+    {
+      "id": "GRG-2-014",
+      "site": "GRG-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-015",
+      "site": "GRG-2",
+      "genus": "Escherichia",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "I",
+        "SXT": "R",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-016",
+      "site": "GRG-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "R",
+        "CIP": "I",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-017",
+      "site": "GRG-2",
+      "genus": "Pseudomonas",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "I",
+        "CHL": "I",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-2-018",
+      "site": "GRG-2",
+      "genus": "Enterobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "I",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "R",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.125
+    },
+    {
+      "id": "GRG-2-019",
+      "site": "GRG-2",
+      "genus": "Salmonella",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "I",
+        "SXT": "S",
+        "MEM": "S"
+      },
+      "mar_index": 0.0
+    },
+    {
+      "id": "GRG-2-020",
+      "site": "GRG-2",
+      "genus": "Acinetobacter",
+      "gram": "Gram-negative",
+      "sir": {
+        "AMP": "S",
+        "CIP": "S",
+        "TET": "S",
+        "GEN": "S",
+        "CHL": "S",
+        "CTX": "S",
+        "SXT": "S",
+        "MEM": "I"
+      },
+      "mar_index": 0.0
+    }
+  ],
+  "site_stats": {
+    "MHM-1": {
+      "site_name": "Mahim Creek Sample 1",
+      "latitude": 19.0413,
+      "longitude": 72.8423,
+      "environment_type": "Urban sewage creek",
+      "collection_date": "2025-07-15",
+      "weather": "Overcast post-rain",
+      "notes": "Strong sewage odour near main drain outlet, highly turbid water",
+      "mean_mar": 0.55,
+      "median_mar": 0.5,
+      "std_mar": 0.13919410907075053,
+      "n_isolates": 20
+    },
+    "MHM-2": {
+      "site_name": "Mahim Creek Sample 2",
+      "latitude": 19.0415,
+      "longitude": 72.8421,
+      "environment_type": "Urban sewage creek",
+      "collection_date": "2025-07-15",
+      "weather": "Overcast",
+      "notes": "Mid-creek bank sediment, organic rich black mud",
+      "mean_mar": 0.53125,
+      "median_mar": 0.5,
+      "std_mar": 0.17173289580042608,
+      "n_isolates": 20
+    },
+    "MHM-3": {
+      "site_name": "Mahim Creek Sample 3",
+      "latitude": 19.041,
+      "longitude": 72.8426,
+      "environment_type": "Urban sewage creek",
+      "collection_date": "2025-07-15",
+      "weather": "Overcast",
+      "notes": "Upstream from main drain, floating debris present",
+      "mean_mar": 0.49375,
+      "median_mar": 0.5,
+      "std_mar": 0.15039011769394958,
+      "n_isolates": 20
+    },
+    "NHR-1": {
+      "site_name": "Nair Hospital Sample 1",
+      "latitude": 18.9601,
+      "longitude": 72.82,
+      "environment_type": "Hospital effluent zone",
+      "collection_date": "2025-07-16",
+      "weather": "Cloudy",
+      "notes": "East side drain-adjacent soil near infectious disease ward outlet",
+      "mean_mar": 0.71875,
+      "median_mar": 0.75,
+      "std_mar": 0.13621559198564606,
+      "n_isolates": 20
+    },
+    "NHR-2": {
+      "site_name": "Nair Hospital Sample 2",
+      "latitude": 18.9603,
+      "longitude": 72.8198,
+      "environment_type": "Hospital effluent zone",
+      "collection_date": "2025-07-16",
+      "weather": "Cloudy",
+      "notes": "West side perimeter soil, damp and shaded environment",
+      "mean_mar": 0.75,
+      "median_mar": 0.75,
+      "std_mar": 0.14252192813739226,
+      "n_isolates": 20
+    },
+    "GRG-1": {
+      "site_name": "Girgaon Beach Sample 1",
+      "latitude": 18.956,
+      "longitude": 72.8132,
+      "environment_type": "Coastal beach",
+      "collection_date": "2025-07-17",
+      "weather": "Rainy",
+      "notes": "High tide line sand, high public recreational activity zone",
+      "mean_mar": 0.16875,
+      "median_mar": 0.125,
+      "std_mar": 0.09901862198596786,
+      "n_isolates": 20
+    },
+    "GRG-2": {
+      "site_name": "Girgaon Beach Sample 2",
+      "latitude": 18.9558,
+      "longitude": 72.813,
+      "environment_type": "Coastal beach",
+      "collection_date": "2025-07-17",
+      "weather": "Rainy",
+      "notes": "Low tide line sediment, organic debris washed up",
+      "mean_mar": 0.1375,
+      "median_mar": 0.125,
+      "std_mar": 0.11110243021644486,
+      "n_isolates": 20
+    }
+  },
+  "resistance_frequency": {
+    "MHM-1": {
+      "AMP": 0.8,
+      "CIP": 0.55,
+      "TET": 0.75,
+      "GEN": 0.5,
+      "CHL": 0.55,
+      "CTX": 0.6,
+      "SXT": 0.55,
+      "MEM": 0.1
+    },
+    "MHM-2": {
+      "AMP": 0.85,
+      "CIP": 0.6,
+      "TET": 0.6,
+      "GEN": 0.2,
+      "CHL": 0.55,
+      "CTX": 0.7,
+      "SXT": 0.65,
+      "MEM": 0.1
+    },
+    "MHM-3": {
+      "AMP": 0.75,
+      "CIP": 0.7,
+      "TET": 0.7,
+      "GEN": 0.3,
+      "CHL": 0.55,
+      "CTX": 0.4,
+      "SXT": 0.4,
+      "MEM": 0.15
+    },
+    "NHR-1": {
+      "AMP": 0.9,
+      "CIP": 0.95,
+      "TET": 0.85,
+      "GEN": 0.65,
+      "CHL": 0.4,
+      "CTX": 0.75,
+      "SXT": 0.85,
+      "MEM": 0.4
+    },
+    "NHR-2": {
+      "AMP": 0.95,
+      "CIP": 0.85,
+      "TET": 0.7,
+      "GEN": 0.65,
+      "CHL": 0.65,
+      "CTX": 0.85,
+      "SXT": 0.7,
+      "MEM": 0.65
+    },
+    "GRG-1": {
+      "AMP": 0.4,
+      "CIP": 0.15,
+      "TET": 0.35,
+      "GEN": 0.05,
+      "CHL": 0.15,
+      "CTX": 0.1,
+      "SXT": 0.15,
+      "MEM": 0.0
+    },
+    "GRG-2": {
+      "AMP": 0.4,
+      "CIP": 0.0,
+      "TET": 0.25,
+      "GEN": 0.05,
+      "CHL": 0.15,
+      "CTX": 0.05,
+      "SXT": 0.2,
+      "MEM": 0.0
+    }
+  },
+  "statistics": {
+    "kruskal_wallis": {
+      "H": 98.7326727897023,
+      "p": 4.61205423874336e-19
+    },
+    "mann_whitney": {
+      "MHM-1_vs_MHM-2": {
+        "U": 215.0,
+        "p": 0.6874365920332954
+      },
+      "MHM-1_vs_MHM-3": {
+        "U": 240.0,
+        "p": 0.27066870197604564
+      },
+      "MHM-1_vs_NHR-1": {
+        "U": 80.0,
+        "p": 0.0008773751629547531
+      },
+      "MHM-1_vs_NHR-2": {
+        "U": 66.5,
+        "p": 0.00023483820051447144
+      },
+      "MHM-1_vs_GRG-1": {
+        "U": 392.5,
+        "p": 1.2631535288234385e-07
+      },
+      "MHM-1_vs_GRG-2": {
+        "U": 394.5,
+        "p": 1.1048753496809262e-07
+      },
+      "MHM-2_vs_MHM-3": {
+        "U": 222.5,
+        "p": 0.5423457569688104
+      },
+      "MHM-2_vs_NHR-1": {
+        "U": 82.0,
+        "p": 0.0011467020181600558
+      },
+      "MHM-2_vs_NHR-2": {
+        "U": 70.5,
+        "p": 0.00036700426437172556
+      },
+      "MHM-2_vs_GRG-1": {
+        "U": 386.0,
+        "p": 3.2824404146746237e-07
+      },
+      "MHM-2_vs_GRG-2": {
+        "U": 389.5,
+        "p": 2.3160005355562375e-07
+      },
+      "MHM-3_vs_NHR-1": {
+        "U": 57.5,
+        "p": 8.803881517460565e-05
+      },
+      "MHM-3_vs_NHR-2": {
+        "U": 47.0,
+        "p": 2.6347181895335843e-05
+      },
+      "MHM-3_vs_GRG-1": {
+        "U": 382.5,
+        "p": 5.2433276684799e-07
+      },
+      "MHM-3_vs_GRG-2": {
+        "U": 386.0,
+        "p": 3.642822204279154e-07
+      },
+      "NHR-1_vs_NHR-2": {
+        "U": 177.5,
+        "p": 0.5347578239435027
+      },
+      "NHR-1_vs_GRG-1": {
+        "U": 399.0,
+        "p": 4.489090879113042e-08
+      },
+      "NHR-1_vs_GRG-2": {
+        "U": 399.5,
+        "p": 4.953088407049601e-08
+      },
+      "NHR-2_vs_GRG-1": {
+        "U": 399.0,
+        "p": 4.7236414866012825e-08
+      },
+      "NHR-2_vs_GRG-2": {
+        "U": 399.5,
+        "p": 5.207255002391136e-08
+      },
+      "GRG-1_vs_GRG-2": {
+        "U": 229.5,
+        "p": 0.4030810851473635
+      }
+    },
+    "chi_square": {
+      "AMP": {
+        "chi2": 44.734610417563495,
+        "p": 1.1441457116383697e-05,
+        "dof": 12
+      },
+      "CIP": {
+        "chi2": 75.1367785980789,
+        "p": 3.4617943745768896e-11,
+        "dof": 12
+      },
+      "TET": {
+        "chi2": 36.840190816935,
+        "p": 0.00023713145491538324,
+        "dof": 12
+      },
+      "GEN": {
+        "chi2": 41.289906103286384,
+        "p": 4.3824183011016775e-05,
+        "dof": 12
+      },
+      "CHL": {
+        "chi2": 32.9,
+        "p": 0.0010034122579159392,
+        "dof": 12
+      },
+      "CTX": {
+        "chi2": 51.06391066761701,
+        "p": 9.076164004507851e-07,
+        "dof": 12
+      },
+      "SXT": {
+        "chi2": 42.300000000000004,
+        "p": 2.964746324156547e-05,
+        "dof": 12
+      },
+      "MEM": {
+        "chi2": 48.83096926713948,
+        "p": 2.238931908935238e-06,
+        "dof": 12
+      }
+    }
+  }
+}

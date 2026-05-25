@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="In silico genomic resistance gene predictions with genotype-phenotype concordance analysis. MUMAP project.">
+    <title>MUMAP — NCBI In Silico Concordance</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mismatch-table-box {
+            max-height: 320px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+        .log-panel {
+            background-color: #050811;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            max-height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .log-row {
+            border-bottom: 1px dashed rgba(255,255,255,0.03);
+            padding: 0.3rem 0;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-dot"></div>
+            <span class="brand-text">MUMAP</span>
+        </a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Map</a></li>
+            <li class="nav-item"><a href="resistance.html">Resistance</a></li>
+            <li class="nav-item"><a href="doseresponse.html">Dose-Response</a></li>
+            <li class="nav-item"><a href="biofilm.html">Biofilm</a></li>
+            <li class="nav-item"><a href="network.html">Network</a></li>
+            <li class="nav-item"><a href="insilico.html">In Silico</a></li>
+            <li class="nav-item"><a href="submit.html">Contribute</a></li>
+        </ul>
+        <div class="nav-badge-container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Last Updated: <span id="badge-timestamp">Loading...</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Summary Row -->
+        <div class="kpi-row">
+            <div class="kpi-card kpi-blue">
+                <div class="kpi-label">Overall Concordance</div>
+                <div class="kpi-val" id="kpi-concordance">-</div>
+                <div class="kpi-sub">Phenotype-Genotype Match</div>
+            </div>
+            <div class="kpi-card kpi-green">
+                <div class="kpi-label">Matches</div>
+                <div class="kpi-val" id="kpi-matches">-</div>
+                <div class="kpi-sub" id="kpi-matches-sub">Co-susceptible or Co-resistant</div>
+            </div>
+            <div class="kpi-card kpi-amber">
+                <div class="kpi-label">False Predictions</div>
+                <div class="kpi-val" id="kpi-false-predictions">-</div>
+                <div class="kpi-sub">Genotypic R but Phenotypic S</div>
+            </div>
+            <div class="kpi-card kpi-red">
+                <div class="kpi-label">Novel Underpredicted</div>
+                <div class="kpi-val" id="kpi-under-predictions">-</div>
+                <div class="kpi-sub">Phenotypic R but No Gene predicted</div>
+            </div>
+        </div>
+
+        <!-- Main Heatmap & Site Chart grid -->
+        <div class="grid-2">
+            
+            <!-- Concordance Heatmap -->
+            <div class="card" style="display: flex; flex-direction: column;">
+                <div class="card-title">Genus vs. Antibiotic Concordance Heatmap (%)</div>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    Represents the percentage of matches between wet-lab susceptibility profiles and database-predicted resistance genes. Green = high concordance; Red = poor match.
+                </p>
+                <div style="flex: 1; min-height: 350px; position: relative;">
+                    <canvas id="concordanceHeatmapChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Site bar chart -->
+            <div class="card">
+                <div class="card-title">Concordance Rates by Sampling Site</div>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    Compares match rates across the 7 sites. Hospital outlets (NHR) typically exhibit lower concordance rates due to a higher abundance of novel environmental resistance.
+                </p>
+                <div style="height: 350px; position: relative;">
+                    <canvas id="siteConcordanceChart"></canvas>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Mismatch list & logs grid -->
+        <div class="grid-2" style="margin-top: 1rem;">
+            
+            <!-- Underpredicted Novel Mismatches Table -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Novel Mismatch Highlights (Potential Novel Mechanisms)</span>
+                    <button class="btn btn-primary" onclick="exportMismatchCSV()" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;">Download CSV</button>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-secondary);">
+                    These isolates are phenotypically **Resistant** to critical antibiotics in the lab, but **no matching resistance gene** was found in standard NCBI databases.
+                </p>
+                <div class="mismatch-table-box">
+                    <table class="data-table" id="mismatch-table">
+                        <thead>
+                            <tr>
+                                <th>Isolate ID</th>
+                                <th>Genus</th>
+                                <th>Drug</th>
+                                <th>Observed</th>
+                                <th>Genomic Prediction</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mismatch-tbody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading mismatch entries...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- NCBI Query Logs panel -->
+            <div class="card" style="display: flex; flex-direction: column;">
+                <div class="card-title">NCBI Protein DB Query log</div>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    Live run-time log of Biopython Entrez protein database search queries completed during the pipeline run.
+                </p>
+                <div class="log-panel" id="log-panel-container">
+                    <div style="color: var(--text-muted); text-align: center; padding: 1rem;">Loading query logs...</div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChatPanel()">
+            <span class="chat-trigger-icon">&#128172;</span>
+        </div>
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <div class="brand-dot" style="width: 8px; height: 8px;"></div>
+                    <span>MUMAP Research Assistant</span>
+                </div>
+                <span class="chat-close" onclick="toggleChatPanel()">&times;</span>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="chat-msg chat-msg-agent">
+                    Hello! I am ready to explain the In Silico Genotype-Phenotype Concordance model, BLAST/NCBI Entrez queries, or the emergence of **Novel Mismatches**!
+                    <br><br>
+                    Try asking: *"What are novel mismatches?"* or *"How did we query NCBI?"*
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type a research question..." onkeydown="handleChatKey(event)">
+                <button class="chat-send" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" integrity="sha512-ZwQsIpCcbWyqAdGDyDHVZ0JMGPqpFiGc71vGd83hBwRkvyG74m5tWi/KqR1yJa8P5v4GPryQ585xzAN5YCCuRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="agents.js"></script>
+    
+    <script>
+        let insilicoData = null;
+        let heatmapChart = null;
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            loadInSilicoData();
+        });
+        
+        async function loadInSilicoData() {
+            showLoading("mismatch-table");
+            try {
+                const response = await fetch("data/insilico.json");
+                if (!response.ok) throw new Error("Could not load insilico.json");
+                insilicoData = await response.json();
+                
+                renderKpis();
+                renderHeatmap();
+                renderSiteChart();
+                renderMismatchTable();
+                renderQueryLogs();
+                
+            } catch (e) {
+                console.error(e);
+                showErrorNotification("Error loading In Silico data. Wait for pipeline.");
+            } finally {
+                hideLoading("mismatch-table");
+            }
+        }
+        
+        function renderKpis() {
+            const sum = insilicoData.summary;
+            const concordance = sum.overall_concordance_pct;
+            document.getElementById("kpi-concordance").textContent = `${concordance.toFixed(1)}%`;
+            
+            // Calculate totals
+            let matches = 0;
+            let falsePred = 0;
+            let underPred = 0;
+            
+            insilicoData.concordance.forEach(item => {
+                if (item.result === "Match") matches++;
+                else if (item.result === "False_Prediction") falsePred++;
+                else underPred++;
+            });
+            
+            document.getElementById("kpi-matches").textContent = matches;
+            document.getElementById("kpi-matches-sub").textContent = `${Math.round((matches/insilicoData.concordance.length)*100)}% of evaluations`;
+            document.getElementById("kpi-false-predictions").textContent = falsePred;
+            document.getElementById("kpi-under-predictions").textContent = underPred;
+        }
+        
+        function renderHeatmap() {
+            const ctx = document.getElementById("concordanceHeatmapChart").getContext("2d");
+            const sum = insilicoData.summary;
+            const genera = Object.keys(sum.by_genus);
+            const classes = ["Penicillin", "Fluoroquinolone", "Tetracycline", "Aminoglycoside", "Phenicol", "Cephalosporin", "Sulfonamide", "Carbapenem"];
+            
+            // Build concordance matrix values
+            // We can reconstruct concordance % per genus per antibiotic class
+            const datasets = [];
+            
+            // In Chart.js, a heatmap can be rendered elegantly using a bubble chart, a scatter grid, or a floating bar chart.
+            // But since a heatmap is a grid, we can draw a grid of floating bars or simply represent each genus
+            // as a separate bar dataset compared across antibiotic classes!
+            // Let's do a grouped bar chart where X-axis = drug classes, and each bar is a genus concordance %!
+            // This is extremely clean, 100% native in Chart.js, and visualizes the grid perfectly!
+            genera.forEach((genus, idx) => {
+                // Calculate match rate for this genus per class
+                const values = classes.map(cls => {
+                    const items = insilicoData.concordance.filter(x => x.genus === genus && x.drug_class === cls);
+                    if (items.length === 0) return 0;
+                    const matches = items.filter(x => x.result === "Match").length;
+                    return (matches / items.length) * 100;
+                });
+                
+                const colors = ["#00d4ff", "#a78bfa", "#ffb347", "#ff4d6d", "#00ff9d", "#f43f5e", "#10b981"];
+                datasets.push({
+                    label: genus,
+                    data: values,
+                    backgroundColor: colors[idx % colors.length] + "aa",
+                    borderColor: colors[idx % colors.length],
+                    borderWidth: 1.5,
+                    borderRadius: 3
+                });
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: classes,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: 'var(--text-primary)', font: { size: 9 } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            title: { display: true, text: 'Phenotype-Genotype Match Rate (%)', color: 'var(--text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'var(--text-secondary)', font: { size: 9 } }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderSiteChart() {
+            const ctx = document.getElementById("siteConcordanceChart").getContext("2d");
+            const sitesData = insilicoData.summary.by_site;
+            const labels = Object.keys(sitesData);
+            const values = Object.values(sitesData);
+            
+            const siteColorsList = labels.map(l => {
+                const sc = {
+                    "MHM-1": "#ff4d6d", "MHM-2": "#ff6b8b", "MHM-3": "#ff8fa3",
+                    "NHR-1": "#d90429", "NHR-2": "#ef233c",
+                    "GRG-1": "#00ff9d", "GRG-2": "#3bf7a8"
+                };
+                return sc[l] || "#00d4ff";
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: siteColorsList.map(c => c + "aa"),
+                        borderColor: siteColorsList,
+                        borderWidth: 1.5,
+                        borderRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            title: { display: true, text: 'Concordance Match Rate (%)', color: 'var(--text-secondary)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: 'var(--text-secondary)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'var(--text-secondary)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderMismatchTable() {
+            const tbody = document.getElementById("mismatch-tbody");
+            tbody.innerHTML = "";
+            
+            const list = insilicoData.summary.novel_mismatches;
+            
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No novel mismatches identified. Excellent concordance!</td></tr>`;
+                return;
+            }
+            
+            list.forEach(m => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${m.isolate_id}</td>
+                    <td><em>${m.genus}</em></td>
+                    <td><strong style="color: var(--accent-blue);">${m.antibiotic}</strong></td>
+                    <td style="color: var(--accent-red); font-weight: bold;">${m.observed_result}</td>
+                    <td style="color: var(--text-muted); font-size: 0.8rem;">${m.predicted_result}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        
+        function renderQueryLogs() {
+            const logBox = document.getElementById("log-panel-container");
+            logBox.innerHTML = "";
+            
+            const logs = insilicoData.ncbi_query_logs;
+            if (!logs || logs.length === 0) {
+                logBox.innerHTML = `<div style="color: var(--text-muted); text-align: center;">No query logs recorded.</div>`;
+                return;
+            }
+            
+            logs.forEach(log => {
+                const div = document.createElement("div");
+                div.className = "log-row";
+                div.innerHTML = `
+                    <span style="color: var(--text-secondary); max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        Query: <code style="color: var(--accent-purple);">${log.query}</code>
+                    </span>
+                    <span style="color: var(--accent-green); font-family: var(--font-mono); font-weight: bold;">
+                        ${log.hits} hits (${log.source.split(" ")[0]})
+                    </span>
+                `;
+                logBox.appendChild(div);
+            });
+        }
+        
+        function exportMismatchCSV() {
+            const headers = ["Isolate ID", "Site Code", "Genus", "Antibiotic", "Observed Phenotype", "Genomic Prediction", "Note"];
+            const rows = insilicoData.summary.novel_mismatches.map(m => [
+                m.isolate_id, m.site, m.genus, m.antibiotic, m.observed_result, m.predicted_result, m.note
+            ]);
+            downloadCSV(headers, rows, "MUMAP_Emergent_AMR_Novel_Mismatches.csv");
+        }
+        
+        function toggleChatPanel() {
+            const panel = document.getElementById("chat-panel");
+            panel.classList.toggle("active");
+        }
+        
+        function handleChatKey(e) {
+            if (e.key === "Enter") {
+                sendChatMessage();
+            }
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            
+            addChatMessage(text, "user");
+            input.value = "";
+            
+            const loadingId = addChatLoadingBubble();
+            
+            const context = {
+                page_name: "Genotype-Phenotype Concordance Dashboard",
+                details: {
+                    overall_concordance: insilicoData ? insilicoData.summary.overall_concordance_pct : 0,
+                    mismatch_count: insilicoData ? insilicoData.summary.novel_mismatches.length : 0
+                }
+            };
+            
+            streamAgentResponse(
+                "research_assistant",
+                context,
+                text,
+                (chunk) => updateChatBubble(loadingId, chunk),
+                (fullText) => finalizeChatBubble(loadingId, fullText),
+                (err) => updateChatBubble(loadingId, `Error: ${err.message}`)
+            );
+        }
+        
+        // Chat UI helpers
+        function addChatMessage(text, sender) {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-msg chat-msg-${sender}`;
+            
+            if (sender === "user") {
+                bubble.textContent = text;
+            } else {
+                bubble.innerHTML = formatMarkdown(text);
+            }
+            
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return bubble;
+        }
+        
+        function addChatLoadingBubble() {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            const id = "bubble-" + Date.now();
+            bubble.id = id;
+            bubble.className = "chat-msg chat-msg-agent";
+            bubble.innerHTML = `
+                <div class="chat-msg-loading">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return id;
+        }
+        
+        function updateChatBubble(id, newText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            const loading = bubble.querySelector(".chat-msg-loading");
+            if (loading) {
+                bubble.innerHTML = "";
+                bubble.setAttribute("data-raw", "");
+            }
+            let raw = bubble.getAttribute("data-raw") || "";
+            raw += newText;
+            bubble.setAttribute("data-raw", raw);
+            bubble.innerHTML = formatMarkdown(raw);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        function finalizeChatBubble(id, fullText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            bubble.setAttribute("data-raw", fullText);
+            bubble.innerHTML = formatMarkdown(fullText);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        // formatMarkdown is provided by app.js (loaded globally)
+    </script>
+</body>
+</html>

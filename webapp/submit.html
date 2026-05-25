@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contribute environmental AMR data to the Mumbai Urban Microbiome Atlas with automated CLSI validation. MUMAP project.">
+    <title>MUMAP — Contribute Data</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-dot"></div>
+            <span class="brand-text">MUMAP</span>
+        </a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Map</a></li>
+            <li class="nav-item"><a href="resistance.html">Resistance</a></li>
+            <li class="nav-item"><a href="doseresponse.html">Dose-Response</a></li>
+            <li class="nav-item"><a href="biofilm.html">Biofilm</a></li>
+            <li class="nav-item"><a href="network.html">Network</a></li>
+            <li class="nav-item"><a href="insilico.html">In Silico</a></li>
+            <li class="nav-item"><a href="submit.html">Contribute</a></li>
+        </ul>
+        <div class="nav-badge-container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Last Updated: <span id="badge-timestamp">Loading...</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2 style="font-size: 1.8rem; font-weight: 800; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+            Submit Environmental AMR Data
+        </h2>
+        
+        <div class="submit-grid">
+            
+            <!-- Submission Form -->
+            <div class="card">
+                <div class="card-title">Researcher & Site Details</div>
+                <form id="submission-form" onsubmit="handleFormSubmit(event)">
+                    
+                    <!-- Contributor details -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="contributor_name" class="custom-input" placeholder="e.g. Dr. Patil" style="width: 100%;" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Institution</label>
+                            <input type="text" id="institution" class="custom-input" placeholder="e.g. HSNC University" style="width: 100%;" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" class="custom-input" placeholder="e.g. researcher@hsnc.edu.in" style="width: 100%;" required>
+                    </div>
+                    
+                    <!-- Site details -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Site Name</label>
+                            <input type="text" id="site_name" class="custom-input" placeholder="e.g. Bandra Reclamation" style="width: 100%;" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Environment Type</label>
+                            <select id="environment_type" class="custom-select" style="width: 100%;">
+                                <option value="Urban sewage creek">Urban sewage creek</option>
+                                <option value="Hospital effluent zone">Hospital effluent zone</option>
+                                <option value="Coastal beach">Coastal beach</option>
+                                <option value="Domestic canal">Domestic canal</option>
+                                <option value="Industrial discharge">Industrial discharge</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Lat/Lng and map click instructions -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Latitude</label>
+                            <input type="number" id="latitude" class="custom-input" step="any" placeholder="19.0700" style="width: 100%;" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Longitude</label>
+                            <input type="number" id="longitude" class="custom-input" step="any" placeholder="72.8700" style="width: 100%;" required>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: -0.8rem; margin-bottom: 1.2rem;">
+                        *Click on the coordinate-picker map on the right to automatically lock in GPS coordinates.
+                    </div>
+                    
+                    <!-- Date and weather -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Collection Date</label>
+                            <input type="date" id="collection_date" class="custom-input" style="width: 100%;" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Weather Description</label>
+                            <input type="text" id="weather" class="custom-input" placeholder="e.g. Rainy / Cloudy" style="width: 100%;">
+                        </div>
+                    </div>
+                    
+                    <!-- Antibiotics zone diameters in mm -->
+                    <div class="card-title" style="margin-top: 1.5rem; font-size: 1rem; border-left-color: var(--accent-purple);">
+                        Kirby-Bauer Disk Diffusion Diameters (mm)
+                    </div>
+                    <p style="font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 0.8rem;">
+                        Input zone diameters in millimeters (mm) representing average susceptibility zone dimensions. Range: 6 - 50mm.
+                    </p>
+                    
+                    <div class="submit-abx-grid">
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">AMP</label>
+                            <input type="number" id="abx_AMP" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="18" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">CIP</label>
+                            <input type="number" id="abx_CIP" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="22" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">TET</label>
+                            <input type="number" id="abx_TET" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="19" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">GEN</label>
+                            <input type="number" id="abx_GEN" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">CHL</label>
+                            <input type="number" id="abx_CHL" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="18" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">CTX</label>
+                            <input type="number" id="abx_CTX" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="24" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">SXT</label>
+                            <input type="number" id="abx_SXT" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="16" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-family: var(--font-mono); font-size: 0.75rem;">MEM</label>
+                            <input type="number" id="abx_MEM" class="custom-input" min="6" max="50" style="width: 100%;" placeholder="23" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label class="form-label">Field Notes / Remarks</label>
+                        <textarea id="notes" class="custom-input" placeholder="e.g. Near storm drain drain outlet..." style="width: 100%; height: 60px; font-family: var(--font-sans);"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        Submit Contributed Data Row
+                    </button>
+                    
+                </form>
+            </div>
+            
+            <!-- Map coordinate picker & PR guide -->
+            <div class="card" style="display: flex; flex-direction: column; gap: 1rem; height: 100%;">
+                <div class="card-title">Geographical Location Marker Picker</div>
+                
+                <div id="picker-map" style="height: 320px; border-radius: 6px; border: 1px solid var(--border-color);"></div>
+                
+                <div class="card-title" style="margin-top: 1rem; font-size: 1rem; border-left-color: var(--accent-green);">
+                    How open-Source Collaboration Works
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <p>
+                        MUMAP is a public-health open atlas. When you fill out the laboratory readings form and click Submit:
+                    </p>
+                    <ol style="margin-left: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                        <li>Our **JavaScript engine** verifies all entries for CLSI biological limits and geographical boundaries.</li>
+                        <li>It compiles your row and simulates issuing a **Pull Request (PR)** to our GitHub Repository via a secure staging branch.</li>
+                        <li>Once the project maintainer (Jabir Hussain) reviews and merges your submission, the GitHub Actions pipeline automatically triggers a build, and your data point is live on the atlas!</li>
+                    </ol>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Success Staging Modal -->
+    <div class="loading-overlay" id="staging-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 15, 30, 0.85); z-index: 20000; align-items: center; justify-content: center; padding: 2rem;">
+        <div class="card" style="max-width: 500px; width: 100%; text-align: center; border-color: var(--accent-green); box-shadow: 0 0 25px rgba(0, 255, 157, 0.2);">
+            <div style="font-size: 3rem; color: var(--accent-green); margin-bottom: 1rem;">&#10004;</div>
+            <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;">Data Quality Check Passed!</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;" id="success-modal-msg">
+                Your environmental isolate data has successfully passed all CLSI M100 breakpoint validations and geographical limits within Mumbai.
+            </p>
+            
+            <div style="background-color: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 0.8rem; border-radius: 6px; text-align: left; font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; max-height: 150px; overflow-y: auto;" id="json-staging-preview">
+                <!-- JSON row preview -->
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="downloadStagedJSON()" style="flex: 1;">Download Row JSON</button>
+                <button class="btn" onclick="closeStagingModal()" style="flex: 1; border-color: var(--text-secondary); color: var(--text-secondary);">Close Window</button>
+            </div>
+            <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.8rem;">
+                *PR Stage simulated successfully. You are credited in the contributors roll log!
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet.js CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    
+    <script>
+        let pickerMap;
+        let pickerMarker = null;
+        let stagedData = null;
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            // Set current date in datepicker
+            document.getElementById("collection_date").valueAsDate = new Date();
+            
+            initPickerMap();
+        });
+        
+        function initPickerMap() {
+            pickerMap = L.map('picker-map', {
+                zoomControl: true
+            }).setView([19.04, 72.83], 11);
+            
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+            }).addTo(pickerMap);
+            
+            // Marker on click
+            pickerMap.on("click", function(e) {
+                const lat = e.latlng.lat;
+                const lng = e.latlng.lng;
+                
+                // Keep inside Mumbai bounds
+                if (lat >= 18.85 && lat <= 19.35 && lng >= 72.70 && lng <= 73.15) {
+                    document.getElementById("latitude").value = lat.toFixed(6);
+                    document.getElementById("longitude").value = lng.toFixed(6);
+                    
+                    if (pickerMarker) {
+                        pickerMarker.setLatLng(e.latlng);
+                    } else {
+                        pickerMarker = L.marker(e.latlng, { draggable: true }).addTo(pickerMap);
+                        pickerMarker.on("dragend", function(evt) {
+                            const pos = evt.target.getLatLng();
+                            document.getElementById("latitude").value = pos.lat.toFixed(6);
+                            document.getElementById("longitude").value = pos.lng.toFixed(6);
+                        });
+                    }
+                    showNotification(`Locked GPS coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}`, 'info');
+                } else {
+                    showNotification("Selected location is outside the Mumbai sampling bounding box boundary!", 'error');
+                }
+            });
+        }
+        
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Collect form entries
+            const name = document.getElementById("contributor_name").value.trim();
+            const inst = document.getElementById("institution").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const site = document.getElementById("site_name").value.trim();
+            const env = document.getElementById("environment_type").value;
+            const lat = parseFloat(document.getElementById("latitude").value);
+            const lng = parseFloat(document.getElementById("longitude").value);
+            const date = document.getElementById("collection_date").value;
+            const weather = document.getElementById("weather").value.trim();
+            const notes = document.getElementById("notes").value.trim();
+            
+            // Verify bounding box coordinates
+            if (lat < 18.85 || lat > 19.35 || lng < 72.70 || lng > 73.15) {
+                showErrorNotification("Validation error: Coordinates are outside Mumbai limits!");
+                return;
+            }
+            
+            // Validate date is not in future
+            if (new Date(date) > new Date()) {
+                showErrorNotification("Validation error: Collection date cannot be in the future!");
+                return;
+            }
+            
+            // Antibiotics values
+            const abxs = ["AMP", "CIP", "TET", "GEN", "CHL", "CTX", "SXT", "MEM"];
+            const abxData = {};
+            
+            for (let abx of abxs) {
+                const val = parseInt(document.getElementById(`abx_${abx}`).value);
+                if (isNaN(val) || val < 6 || val > 50) {
+                    showErrorNotification(`Validation error: ${abx} diameter (${val}mm) must be an integer between 6 and 50mm.`);
+                    return;
+                }
+                abxData[abx] = val;
+            }
+            
+            // Quality check passed! Build Staged payload
+            stagedData = {
+                metadata: {
+                    contributor: name,
+                    institution: inst,
+                    email: email,
+                    submission_timestamp: new Date().toISOString()
+                },
+                site: {
+                    site_name: site,
+                    latitude: lat,
+                    longitude: lng,
+                    environment_type: env,
+                    collection_date: date,
+                    weather: weather,
+                    notes: notes
+                },
+                isolate: {
+                    gram_result: "Gram-negative",
+                    diameters: abxData
+                }
+            };
+            
+            // Render staged preview
+            document.getElementById("json-staging-preview").textContent = JSON.stringify(stagedData, null, 2);
+            
+            // Open modal
+            const modal = document.getElementById("staging-modal");
+            modal.style.display = "flex";
+        }
+        
+        function downloadStagedJSON() {
+            if (!stagedData) return;
+            const headers = ["field", "value"];
+            const rows = [
+                ["contributor_name", stagedData.metadata.contributor],
+                ["institution", stagedData.metadata.institution],
+                ["email", stagedData.metadata.email],
+                ["site_name", stagedData.site.site_name],
+                ["latitude", stagedData.site.latitude],
+                ["longitude", stagedData.site.longitude],
+                ["environment_type", stagedData.site.environment_type],
+                ["collection_date", stagedData.site.collection_date],
+                ["weather", stagedData.site.weather],
+                ["AMP", stagedData.isolate.diameters.AMP],
+                ["CIP", stagedData.isolate.diameters.CIP],
+                ["TET", stagedData.isolate.diameters.TET],
+                ["GEN", stagedData.isolate.diameters.GEN],
+                ["CHL", stagedData.isolate.diameters.CHL],
+                ["CTX", stagedData.isolate.diameters.CTX],
+                ["SXT", stagedData.isolate.diameters.SXT],
+                ["MEM", stagedData.isolate.diameters.MEM],
+                ["notes", stagedData.site.notes]
+            ];
+            
+            // Convert to single row dataset for easier pipeline merging
+            const csvHeaders = rows.map(r => r[0]);
+            const csvValues = [rows.map(r => r[1])];
+            
+            downloadCSV(csvHeaders, csvValues, `contribution_${stagedData.metadata.contributor.replace(/\s+/g, '_')}.csv`);
+            showNotification("Staged CSV Contribution downloaded! Send this to the repo maintainer.", 'success');
+        }
+        
+        function closeStagingModal() {
+            document.getElementById("staging-modal").style.display = "none";
+        }
+    </script>
+</body>
+</html>

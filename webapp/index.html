@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive map of antibiotic resistance hotspots across 7 Mumbai sampling sites. MUMAP — Mumbai Urban Microbiome Atlas Project.">
+    <title>MUMAP — Mumbai Urban Microbiome Atlas</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Popup bar chart styles */
+        .popup-bar-container {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .popup-bar-row {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            gap: 0.4rem;
+        }
+        .popup-bar-lbl {
+            width: 32px;
+            color: var(--text-secondary);
+        }
+        .popup-bar-track {
+            flex: 1;
+            height: 8px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .popup-bar-fill {
+            height: 100%;
+            background-color: var(--accent-blue);
+            box-shadow: 0 0 8px var(--accent-blue);
+        }
+        .popup-bar-val {
+            width: 30px;
+            text-align: right;
+            color: var(--text-primary);
+        }
+        .genre-badge {
+            background-color: rgba(167, 139, 250, 0.1);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-dot"></div>
+            <span class="brand-text">MUMAP</span>
+        </a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Map</a></li>
+            <li class="nav-item"><a href="resistance.html">Resistance</a></li>
+            <li class="nav-item"><a href="doseresponse.html">Dose-Response</a></li>
+            <li class="nav-item"><a href="biofilm.html">Biofilm</a></li>
+            <li class="nav-item"><a href="network.html">Network</a></li>
+            <li class="nav-item"><a href="insilico.html">In Silico</a></li>
+            <li class="nav-item"><a href="submit.html">Contribute</a></li>
+        </ul>
+        <div class="nav-badge-container">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Last Updated: <span id="badge-timestamp">Loading...</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Frame -->
+    <div class="container" style="max-width: 100%; height: calc(100vh - 80px); padding: 1.5rem;">
+        <div class="map-layout">
+            
+            <!-- Sidebar Panel -->
+            <div class="map-sidebar">
+                <div>
+                    <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.2rem;">Mumbai AMR Atlas</h2>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Special Honours Project by Jabir Hussain</p>
+                </div>
+                
+                <!-- Settings Panel for API Key -->
+                <div class="settings-panel" style="padding: 0.8rem; margin-bottom: 0;">
+                    <div style="font-size: 0.8rem; font-weight: 600; color: var(--accent-purple);">Anthropic AI Core Config</div>
+                    <div class="key-input-container">
+                        <input type="password" id="api-key-input" class="custom-input" placeholder="Paste Anthropic API Key..." style="flex: 1; padding: 0.4rem 0.6rem; font-size: 0.75rem;">
+                        <button onclick="updateKey()" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;">Save</button>
+                    </div>
+                </div>
+                
+                <!-- Metric Toggles -->
+                <div>
+                    <div class="filter-label" style="margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">AMR Metric Overlay</div>
+                    <select id="layer-select" class="custom-select" style="width: 100%;" onchange="updateMapLayers()">
+                        <option value="mar_index">Overall MAR Risk Index</option>
+                        <option value="CIP">Ciprofloxacin (Fluoroquinolone)</option>
+                        <option value="MEM">Meropenem (Carbapenem Hubs)</option>
+                        <option value="CTX">Cefotaxime (3rd-gen Ceph)</option>
+                        <option value="AMP">Ampicillin (Penicillin)</option>
+                    </select>
+                </div>
+                
+                <!-- Site List container -->
+                <div>
+                    <div class="filter-label" style="margin-bottom: 0.6rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">Sampling Sites (7)</div>
+                    <div id="site-list" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                        <!-- Populate programmatically -->
+                        <div style="color: var(--text-muted); font-size: 0.8rem; text-align: center; padding: 1rem;">Loading sampling sites...</div>
+                    </div>
+                </div>
+                
+                <!-- Legend -->
+                <div class="legend-panel">
+                    <div style="font-weight: 600; margin-bottom: 0.3rem;">MAR Index Risk Scale</div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--accent-green); box-shadow: 0 0 6px var(--accent-green);"></div>
+                        <span>Low Risk (MAR < 0.2)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--accent-amber); box-shadow: 0 0 6px var(--accent-amber);"></div>
+                        <span>Moderate Risk (0.2 &le; MAR < 0.4)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--accent-red); box-shadow: 0 0 6px var(--accent-red);"></div>
+                        <span>High Risk (MAR &ge; 0.4)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Container -->
+            <div class="map-main">
+                <div id="map-container"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChatPanel()">
+            <span class="chat-trigger-icon">&#128172;</span> <!-- Message bubble -->
+        </div>
+        
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <div class="brand-dot" style="width: 8px; height: 8px;"></div>
+                    <span>MUMAP Research Assistant</span>
+                </div>
+                <span class="chat-close" onclick="toggleChatPanel()">&times;</span>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="chat-msg chat-msg-agent">
+                    Hello! I am the **MUMAP Research Assistant**. I can help you interpret the AMR map, analyze dose-response curves, explain statistical tests, or search for horizontal gene transfer network hubs! 
+                    <br><br>
+                    Try asking me: *"What is the MAR index?"* or *"Explain biofilm categories."*
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type a research question..." onkeydown="handleChatKey(event)">
+                <button class="chat-send" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet.js CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Shared App and Agents scripts -->
+    <script src="app.js"></script>
+    <script src="agents.js"></script>
+    
+    <!-- Page script -->
+    <script>
+        let map;
+        let siteMarkers = [];
+        let amrData = null;
+        let activeLayer = "mar_index";
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            // Load key input
+            const savedKey = getApiKey();
+            if (savedKey) {
+                document.getElementById("api-key-input").value = savedKey;
+            }
+            
+            initMap();
+            loadMapData();
+        });
+        
+        function updateKey() {
+            const key = document.getElementById("api-key-input").value;
+            saveApiKey(key);
+            showNotification('API Config Saved successfully!', 'success');
+        }
+        
+        function initMap() {
+            // Center on Mumbai (lat 19.07, lng 72.87, zoom 12)
+            map = L.map('map-container', {
+                zoomControl: false
+            }).setView([19.04, 72.83], 12);
+            
+            // Add zoom control at bottom left
+            L.control.zoom({ position: 'bottomleft' }).addTo(map);
+            
+            // Use premium CartoDB Dark Matter tiles
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 20
+            }).addTo(map);
+        }
+        
+        async function loadMapData() {
+            showLoading("map-container");
+            try {
+                const response = await fetch("data/amr_results.json");
+                if (!response.ok) throw new Error("Could not fetch amr_results.json");
+                amrData = await response.json();
+                
+                renderMapElements();
+                renderSidebarList();
+            } catch (e) {
+                console.error("Failed to load map data", e);
+                showErrorNotification("Error loading AMR data. Verify data pipeline execution.");
+            } finally {
+                hideLoading("map-container");
+            }
+        }
+        
+        function renderMapElements() {
+            // Clear existing markers
+            siteMarkers.forEach(m => map.removeLayer(m));
+            siteMarkers = [];
+            
+            const sites = amrData.sites;
+            const siteStats = amrData.site_stats;
+            const resFreq = amrData.resistance_frequency;
+            
+            sites.forEach(code => {
+                const stats = siteStats[code];
+                if (!stats) return;
+                
+                // Color based on active overlay metric
+                let metricValue = 0;
+                let markerColor = "var(--accent-green)";
+                
+                if (activeLayer === "mar_index") {
+                    metricValue = stats.mean_mar;
+                    if (metricValue >= 0.4) markerColor = "#ff4d6d";
+                    else if (metricValue >= 0.2) markerColor = "#ffb347";
+                    else markerColor = "#00ff9d";
+                } else {
+                    // It is a specific antibiotic resistance % (0.0 to 1.0)
+                    metricValue = resFreq[code][activeLayer] || 0.0;
+                    if (metricValue >= 0.6) markerColor = "#ff4d6d";
+                    else if (metricValue >= 0.3) markerColor = "#ffb347";
+                    else markerColor = "#00ff9d";
+                }
+                
+                // Radius proportional to number of isolates at that site
+                const radius = 8 + (stats.n_isolates * 0.4);
+                
+                const marker = L.circleMarker([stats.latitude, stats.longitude], {
+                    radius: radius,
+                    fillColor: markerColor,
+                    color: markerColor,
+                    weight: 2,
+                    opacity: 0.85,
+                    fillOpacity: 0.35,
+                    className: 'glowing-marker'
+                }).addTo(map);
+                
+                // Pulsing ring on hover
+                marker.on("mouseover", function(e) {
+                    this.setStyle({ fillOpacity: 0.65, weight: 3 });
+                });
+                
+                marker.on("mouseout", function(e) {
+                    this.setStyle({ fillOpacity: 0.35, weight: 2 });
+                });
+                
+                // Generate popup contents
+                // Identify top 3 genera at this site
+                const siteIsolates = amrData.isolates.filter(iso => iso.site === code);
+                const genusCounts = {};
+                siteIsolates.forEach(iso => {
+                    genusCounts[iso.genus] = (genusCounts[iso.genus] || 0) + 1;
+                });
+                const sortedGenera = Object.keys(genusCounts).sort((a,b) => genusCounts[b] - genusCounts[a]);
+                const top3Genera = sortedGenera.slice(0, 3).map(g => `<span class="genre-badge">${g} (${genusCounts[g]})</span>`).join(" ");
+                
+                // Create mini bar chart rows for the popup
+                let barHtml = "";
+                const drugs = ["AMP", "CIP", "CTX", "MEM"];
+                drugs.forEach(d => {
+                    const rate = Math.round((resFreq[code][d] || 0) * 100);
+                    let color = "var(--accent-green)";
+                    if (rate >= 60) color = "var(--accent-red)";
+                    else if (rate >= 30) color = "var(--accent-amber)";
+                    
+                    barHtml += `
+                        <div class="popup-bar-row">
+                            <span class="popup-bar-lbl">${d}</span>
+                            <div class="popup-bar-track">
+                                <div class="popup-bar-fill" style="width: ${rate}%; background-color: ${color}; box-shadow: 0 0 6px ${color};"></div>
+                            </div>
+                            <span class="popup-bar-val">${rate}%</span>
+                        </div>
+                    `;
+                });
+                
+                const popupContent = `
+                    <div class="map-popup-header">
+                        <div class="map-popup-title">${stats.site_name}</div>
+                        <div class="map-popup-meta">${stats.environment_type} | GPS: ${stats.latitude.toFixed(4)}, ${stats.longitude.toFixed(4)}</div>
+                    </div>
+                    <div class="map-popup-body">
+                        <div class="popup-kpi-row">
+                            <span style="font-size: 0.8rem; color: var(--text-secondary);">Isolates Processed:</span>
+                            <span class="popup-kpi-num" style="color: var(--accent-blue);">${stats.n_isolates}</span>
+                        </div>
+                        <div class="popup-kpi-row">
+                            <span style="font-size: 0.8rem; color: var(--text-secondary);">Mean MAR Index:</span>
+                            <span class="popup-kpi-num" style="color: ${stats.mean_mar >= 0.4 ? 'var(--accent-red)' : stats.mean_mar >= 0.2 ? 'var(--accent-amber)' : 'var(--accent-green)'};">${stats.mean_mar.toFixed(3)}</span>
+                        </div>
+                        
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.4rem; font-weight: 600;">Top 3 Pathogen Genera:</div>
+                        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.2rem;">
+                            ${top3Genera || '<span style="color: var(--text-muted); font-size: 0.75rem;">None</span>'}
+                        </div>
+                        
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 600;">Antibiotic Resistance %:</div>
+                        <div class="popup-bar-container">
+                            ${barHtml}
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 0.8rem; font-size: 0.8rem; padding: 0.4rem;" onclick="triggerSiteAiAssessment('${code}')">
+                            Assess Site Risk with AI
+                        </button>
+                    </div>
+                `;
+                
+                marker.bindPopup(popupContent);
+                siteMarkers.push(marker);
+                
+                // Double link reference inside marker data
+                marker.siteCode = code;
+            });
+        }
+        
+        function renderSidebarList() {
+            const listContainer = document.getElementById("site-list");
+            listContainer.innerHTML = "";
+            
+            const sites = amrData.sites;
+            const siteStats = amrData.site_stats;
+            
+            sites.forEach(code => {
+                const stats = siteStats[code];
+                if (!stats) return;
+                
+                const item = document.createElement("div");
+                item.className = "site-list-item";
+                
+                // Color representing the site's MAR index
+                let color = "var(--accent-green)";
+                if (stats.mean_mar >= 0.4) color = "var(--accent-red)";
+                else if (stats.mean_mar >= 0.2) color = "var(--accent-amber)";
+                
+                item.innerHTML = `
+                    <div class="site-list-header">
+                        <span>${stats.site_name}</span>
+                        <span style="font-family: var(--font-mono); color: ${color}; font-weight: 700;">${stats.mean_mar.toFixed(3)}</span>
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.1rem;">${stats.environment_type} (n=${stats.n_isolates})</div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: ${stats.mean_mar * 100}%; background-color: ${color}; box-shadow: 0 0 6px ${color};"></div>
+                    </div>
+                `;
+                
+                item.onclick = () => {
+                    // Find marker
+                    const marker = siteMarkers.find(m => m.siteCode === code);
+                    if (marker) {
+                        map.setView(marker.getLatLng(), 14);
+                        marker.openPopup();
+                    }
+                };
+                
+                listContainer.appendChild(item);
+            });
+        }
+        
+        function updateMapLayers() {
+            activeLayer = document.getElementById("layer-select").value;
+            renderMapElements();
+            showNotification(`Overlay updated to: ${document.getElementById("layer-select").options[document.getElementById("layer-select").selectedIndex].text}`, 'info');
+        }
+        
+        function toggleChatPanel() {
+            const panel = document.getElementById("chat-panel");
+            panel.classList.toggle("active");
+        }
+        
+        function handleChatKey(e) {
+            if (e.key === "Enter") {
+                sendChatMessage();
+            }
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            
+            // Add user message
+            addChatMessage(text, "user");
+            input.value = "";
+            
+            // Create loading agent bubble
+            const loadingId = addChatLoadingBubble();
+            
+            // Collect page context
+            const context = {
+                page_name: "Mumbai AMR Map Viewer",
+                details: {
+                    total_sites: amrData ? amrData.sites.length : 7,
+                    sites_mean_mar: amrData ? Object.keys(amrData.site_stats).map(k => `${k}: ${amrData.site_stats[k].mean_mar.toFixed(3)}`) : []
+                }
+            };
+            
+            streamAgentResponse(
+                "research_assistant",
+                context,
+                text,
+                (chunk) => {
+                    updateChatBubble(loadingId, chunk);
+                },
+                (fullText) => {
+                    finalizeChatBubble(loadingId, fullText);
+                },
+                (err) => {
+                    updateChatBubble(loadingId, `<span style="color: var(--accent-red);">Failed to communicate with AI core: ${err.message}</span>`);
+                }
+            );
+        }
+        
+        function triggerSiteAiAssessment(siteCode) {
+            const stats = amrData.site_stats[siteCode];
+            const freqs = amrData.resistance_frequency[siteCode];
+            
+            // Calculate top genera
+            const siteIsolates = amrData.isolates.filter(iso => iso.site === siteCode);
+            const genusCounts = {};
+            siteIsolates.forEach(iso => {
+                genusCounts[iso.genus] = (genusCounts[iso.genus] || 0) + 1;
+            });
+            const topGenera = Object.keys(genusCounts).sort((a,b) => genusCounts[b] - genusCounts[a]).slice(0, 3).join(", ");
+            
+            // Form context payload
+            const context = {
+                site_name: stats.site_name,
+                mar_index: stats.mean_mar.toFixed(3),
+                AMP: Math.round((freqs.AMP || 0) * 100),
+                CIP: Math.round((freqs.CIP || 0) * 100),
+                TET: Math.round((freqs.TET || 0) * 100),
+                GEN: Math.round((freqs.GEN || 0) * 100),
+                CHL: Math.round((freqs.CHL || 0) * 100),
+                CTX: Math.round((freqs.CTX || 0) * 100),
+                SXT: Math.round((freqs.SXT || 0) * 100),
+                MEM: Math.round((freqs.MEM || 0) * 100),
+                top_genera: topGenera
+            };
+            
+            // Open chatbot panel
+            const panel = document.getElementById("chat-panel");
+            if (!panel.classList.contains("active")) {
+                panel.classList.add("active");
+            }
+            
+            addChatMessage(`Please perform an AMR Risk Assessment for sampling site ${stats.site_name} (${siteCode}).`, "user");
+            
+            const loadingId = addChatLoadingBubble();
+            
+            streamAgentResponse(
+                "risk_assessor",
+                context,
+                "",
+                (chunk) => {
+                    updateChatBubble(loadingId, chunk);
+                },
+                (fullText) => {
+                    finalizeChatBubble(loadingId, fullText);
+                },
+                (err) => {
+                    updateChatBubble(loadingId, `<span style="color: var(--accent-red);">Failed to communicate with Risk Assessor core: ${err.message}</span>`);
+                }
+            );
+        }
+        
+        // Chat UI helpers
+        function addChatMessage(text, sender) {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-msg chat-msg-${sender}`;
+            
+            // Treat user messages as plain text, agent responses as Markdown rendered HTML
+            if (sender === "user") {
+                bubble.textContent = text;
+            } else {
+                bubble.innerHTML = formatMarkdown(text);
+            }
+            
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return bubble;
+        }
+        
+        function addChatLoadingBubble() {
+            const history = document.getElementById("chat-history");
+            const bubble = document.createElement("div");
+            const id = "bubble-" + Date.now();
+            bubble.id = id;
+            bubble.className = "chat-msg chat-msg-agent";
+            bubble.innerHTML = `
+                <div class="chat-msg-loading">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+            return id;
+        }
+        
+        function updateChatBubble(id, newText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            
+            // Remove loading indicator if first chunk
+            const loading = bubble.querySelector(".chat-msg-loading");
+            if (loading) {
+                bubble.innerHTML = "";
+                bubble.setAttribute("data-raw", "");
+            }
+            
+            let raw = bubble.getAttribute("data-raw") || "";
+            raw += newText;
+            bubble.setAttribute("data-raw", raw);
+            
+            bubble.innerHTML = formatMarkdown(raw);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        function finalizeChatBubble(id, fullText) {
+            const bubble = document.getElementById(id);
+            if (!bubble) return;
+            
+            bubble.setAttribute("data-raw", fullText);
+            bubble.innerHTML = formatMarkdown(fullText);
+            const history = document.getElementById("chat-history");
+            history.scrollTop = history.scrollHeight;
+        }
+        
+        // Very basic custom markdown compiler for beautiful agent rendering
+        function formatMarkdown(text) {
+            let html = text;
+            
+            // Clean up basic headers
+            html = html.replace(/^### (.*$)/gim, '<h4 style="margin: 0.8rem 0 0.4rem 0; font-size: 0.95rem; font-weight: 700; color: var(--accent-blue);">$1</h4>');
+            html = html.replace(/^## (.*$)/gim, '<h3 style="margin: 1rem 0 0.5rem 0; font-size: 1.1rem; font-weight: 700; color: var(--accent-blue);">$1</h3>');
+            html = html.replace(/^# (.*$)/gim, '<h2 style="margin: 1.2rem 0 0.6rem 0; font-size: 1.2rem; font-weight: 800; border-bottom: 1px solid var(--border-color); padding-bottom: 0.2rem;">$1</h2>');
+            
+            // Bold
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong style="color: var(--text-primary);">$1</strong>');
+            
+            // Lists
+            html = html.replace(/^\s*-\s+(.*$)/gim, '<li style="margin-left: 1.2rem; margin-bottom: 0.2rem; list-style-type: square;">$1</li>');
+            
+            // Inline code
+            html = html.replace(/`(.*?)`/g, '<code style="font-family: var(--font-mono); background-color: rgba(255,255,255,0.06); padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.8rem; color: var(--accent-blue);">$1</code>');
+            
+            // Linebreaks
+            html = html.replace(/\n/g, '<br>');
+            
+            return html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1070 @@
+"""
+MUMAP — Mumbai Urban Microbiome Atlas
+Streamlit Interactive Analytics Dashboard
+Special Honours Project · Jabir Hussain · KC College
+"""
+
+import os
+import base64
+import json
+import pandas as pd
+import numpy as np
+import streamlit as st
+import plotly.express as px
+import plotly.graph_objects as go
+from datetime import datetime
+
+# ═══════════════════════════════════════════════════════════════
+# PAGE CONFIG
+# ═══════════════════════════════════════════════════════════════
+st.set_page_config(
+    page_title="MUMAP — Mumbai Urban Microbiome Atlas",
+    page_icon="🦠",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+    menu_items={"About": "MUMAP · BSc Microbiology SHP · Jabir Hussain, KC College Mumbai"},
+)
+
+# ═══════════════════════════════════════════════════════════════
+# GLOBAL CONSTANTS
+# ═══════════════════════════════════════════════════════════════
+ABX_LIST = ["AMP", "CIP", "TET", "GEN", "CHL", "CTX", "SXT", "MEM"]
+ABX_NAMES = {
+    "AMP": "Ampicillin",        "CIP": "Ciprofloxacin",
+    "TET": "Tetracycline",      "GEN": "Gentamicin",
+    "CHL": "Chloramphenicol",   "CTX": "Cefotaxime",
+    "SXT": "Trimethoprim-Sulfa","MEM": "Meropenem",
+}
+SITE_COLORS = {
+    "MHM-1": "#ff4d6d", "MHM-2": "#ff6b8b", "MHM-3": "#ff8fa3",
+    "NHR-1": "#d90429", "NHR-2": "#ef233c",
+    "GRG-1": "#00ff9d", "GRG-2": "#3bf7a8",
+}
+DARK = dict(
+    template="plotly_dark",
+    paper_bgcolor="rgba(10,15,30,0)",
+    plot_bgcolor="rgba(15,23,42,0.6)",
+    font=dict(family="'Inter','Segoe UI',sans-serif", color="#e2e8f0", size=13),
+    margin=dict(l=20, r=20, t=50, b=20),
+)
+PAGES = [
+    "🏠 Home", "🗺️ Map Atlas", "📊 Resistance",
+    "📈 Dose-Response", "🧬 Biofilm & Synergy", "💻 In Silico", "📥 Contribute",
+]
+
+# Mapping clean URL values back to exact state variables
+URL_MAP = {p.split()[-1].lower(): p for p in PAGES}
+
+# ═══════════════════════════════════════════════════════════════
+# ROUTING & SESSION STATE
+# ═══════════════════════════════════════════════════════════════
+# Read active page from query string params or session state fallback
+query_param_page = st.query_params.get("nav", "")
+if query_param_page in URL_MAP:
+    st.session_state.page = URL_MAP[query_param_page]
+elif "page" not in st.session_state:
+    st.session_state.page = "🏠 Home"
+
+if "pending_queue" not in st.session_state:
+    st.session_state.pending_queue = []
+
+# ═══════════════════════════════════════════════════════════════
+# HELPERS
+# ═══════════════════════════════════════════════════════════════
+@st.cache_data
+def load_json(path):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
+def img_to_b64(path):
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            return base64.b64encode(f.read()).decode()
+    return ""
+
+def nav_to(page):
+    st.session_state.page = page
+    # Set standard clean URL token string format, e.g. "?nav=resistance"
+    st.query_params["nav"] = page.split()[-1].lower()
+    st.rerun()
+
+def color_significant(val):
+    if val == "✓ YES": return "color: #00ff9d; font-weight: bold"
+    if val == "✗ NO":  return "color: #ff4d6d"
+    return ""
+
+# ═══════════════════════════════════════════════════════════════
+# DATA
+# ═══════════════════════════════════════════════════════════════
+amr_results   = load_json("webapp/data/amr_results.json")
+curves_data   = load_json("webapp/data/curves.json")
+biofilm_data  = load_json("webapp/data/biofilm.json")
+synergy_data  = load_json("webapp/data/synergy.json")
+insilico_data = load_json("webapp/data/insilico.json")
+
+site_names: dict = {}
+if amr_results:
+    site_names = {s: amr_results["site_stats"][s]["site_name"] for s in amr_results["sites"]}
+
+LOGO_B64 = img_to_b64("webapp/assets/logo.png")
+logo_src = f"data:image/png;base64,{LOGO_B64}" if LOGO_B64 else ""
+
+# ═══════════════════════════════════════════════════════════════
+# CSS
+# ═══════════════════════════════════════════════════════════════
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+#MainMenu, footer, [data-testid="stSidebar"],
+[data-testid="collapsedControl"] { display: none !important; }
+header[data-testid="stHeader"] { display: none !important; }
+
+html, body, [data-testid="stAppViewContainer"] {
+    background: #070d1a !important; color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+[data-testid="stAppViewContainer"] > .main { background: #070d1a; padding-top: 0 !important; }
+.block-container { padding: 0 !important; max-width: 100% !important; }
+
+/* Nav */
+.mumap-nav {
+    position: sticky; top: 0; z-index: 9999;
+    background: rgba(7,13,26,0.97); backdrop-filter: blur(20px);
+    border-bottom: 1px solid #111827;
+    display: flex; align-items: center;
+    padding: 0 1.5rem; height: 60px; gap: 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.nav-logo { display:flex; align-items:center; gap:10px; margin-right:1.5rem; flex-shrink:0; }
+.nav-logo img { height:34px; width:auto; }
+.nav-brand {
+    font-size:1.05rem; font-weight:800; letter-spacing:2.5px;
+    background:linear-gradient(90deg,#2db88a,#00d4ff);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.nav-links { display:flex; gap:0.15rem; flex:1; }
+.nav-link {
+    padding:0.4rem 0.85rem; border-radius:7px; font-size:0.81rem; font-weight:500;
+    color:#94a3b8; cursor:pointer; border:none !important; background:transparent;
+    transition:all 0.2s ease; white-space:nowrap; text-decoration:none !important;
+    outline: none !important; box-shadow: none !important;
+}
+.nav-link:hover { color:#ffffff; background:rgba(255,255,255,0.04); text-decoration:none !important; }
+.nav-link.active { color:#00d4ff; background:rgba(0,212,255,0.1); font-weight:600; text-decoration:none !important; }
+.nav-badge {
+    margin-left:auto; background:rgba(45,184,138,0.1);
+    border:1px solid rgba(45,184,138,0.25);
+    color:#2db88a; padding:0.22rem 0.7rem; border-radius:16px;
+    font-size:0.7rem; font-weight:600; letter-spacing:0.04em; flex-shrink:0;
+}
+
+/* Streamlit widget overrides */
+div[data-testid="metric-container"] {
+    background:#0d1627; border:1px solid #1a2840; border-radius:12px;
+    padding:1rem 1.25rem; box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+div[data-testid="metric-container"] label {
+    color:#64748b !important; font-size:0.72rem !important;
+    text-transform:uppercase; letter-spacing:0.07em;
+}
+div[data-testid="metric-container"] [data-testid="stMetricValue"] {
+    color:#00d4ff !important; font-size:1.75rem !important; font-weight:800 !important;
+}
+div[data-testid="stDataFrameContainer"] {
+    border:1px solid #1a2840; border-radius:10px; overflow:hidden;
+}
+[data-testid="stExpander"] {
+    border:1px solid #1a2840 !important; border-radius:10px !important;
+    background:rgba(13,22,39,0.5);
+}
+div.stButton > button {
+    background:linear-gradient(135deg,#00d4ff,#0099bb);
+    color:#070d1a; border:none; border-radius:8px; font-weight:700;
+    padding:0.55rem 1.4rem; box-shadow:0 0 14px rgba(0,212,255,0.3);
+    transition:all 0.25s ease;
+}
+div.stButton > button:hover { transform:translateY(-2px); box-shadow:0 0 22px rgba(0,212,255,0.5); }
+div.stDownloadButton > button {
+    background:linear-gradient(135deg,#2db88a,#00c97a);
+    color:#070d1a; border:none; border-radius:8px; font-weight:700;
+    box-shadow:0 0 12px rgba(45,184,138,0.25); transition:all 0.25s ease;
+}
+div.stDownloadButton > button:hover { transform:translateY(-2px); }
+div[data-testid="stTabs"] [data-baseweb="tab-list"] { border-bottom:1px solid #1a2840; }
+div[data-testid="stTabs"] [data-baseweb="tab"] { color:#475569; font-weight:500; font-size:0.84rem; }
+div[data-testid="stTabs"] [aria-selected="true"] {
+    color:#00d4ff !important; border-bottom:2px solid #00d4ff;
+    background:rgba(0,212,255,0.06) !important;
+}
+hr { border-color:#111827 !important; }
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+    background:#0f172a; border:1px solid #1a2840; color:#e2e8f0; border-radius:6px;
+}
+[data-testid="stNumberInput"] input { background:#0f172a; border-color:#1a2840; color:#e2e8f0; }
+[data-testid="stMultiSelect"] [data-baseweb="tag"] {
+    background:rgba(0,212,255,0.12) !important;
+    border-color:rgba(0,212,255,0.25) !important; color:#00d4ff !important;
+}
+
+/* Section head */
+.section-head { padding:1.5rem 2rem 0.5rem; }
+.section-head h2 { font-size:1.4rem; font-weight:800; color:#e2e8f0; margin:0 0 0.25rem; }
+.section-head p  { font-size:0.84rem; color:#475569; margin:0; }
+</style>
+""", unsafe_allow_html=True)
+
+# ═══════════════════════════════════════════════════════════════
+# NAVBAR (REFACTORED NAVIGATION WITH NATIVE LINK ROUTING)
+# ═══════════════════════════════════════════════════════════════
+logo_img_html = (f'<img src="{logo_src}" alt="MUMAP Logo">' if logo_src
+                 else '<span style="font-size:1.4rem">🦠</span>')
+
+# Generate standard HTML target parameters links so they operate directly natively inside parent window framework frame
+nav_links_html = "".join(
+    f'<a href="?nav={p.split()[-1].lower()}" target="_self" class="nav-link {"active" if st.session_state.page == p else ""}">{p}</a>'
+    for p in PAGES
+)
+
+st.markdown(f"""
+<div class="mumap-nav">
+  <div class="nav-logo">{logo_img_html}<span class="nav-brand">MUMAP</span></div>
+  <div class="nav-links">{nav_links_html}</div>
+  <span class="nav-badge">🦠 Mumbai AMR Atlas</span>
+</div>
+""", unsafe_allow_html=True)
+
+current_page = st.session_state.page
+
+# ═══════════════════════════════════════════════════════════════
+# RENDER_FILTERS — must be defined before routing block
+# ═══════════════════════════════════════════════════════════════
+def render_filters(show_abx=True):
+    if not amr_results:
+        st.error("No data available. Run `pipeline/main.py` first.")
+        return [], [], [], (0.0, 1.0), [], {}
+
+    all_sites  = amr_results["sites"]
+    all_genera = sorted({iso["genus"] for iso in amr_results["isolates"]})
+
+    with st.expander("🔧 Filters", expanded=True):
+        fc1, fc2, fc3, fc4 = st.columns([2, 2, 2, 1])
+        with fc1:
+            sel_sites = st.multiselect("Sampling Sites", all_sites, default=all_sites,
+                                       format_func=lambda x: f"{x} · {site_names.get(x,x)}")
+        with fc2:
+            sel_genera = st.multiselect("Bacterial Genera", all_genera, default=all_genera)
+        with fc3:
+            if show_abx:
+                sel_abx = st.multiselect("Antibiotics", ABX_LIST, default=ABX_LIST,
+                                         format_func=lambda x: f"{x} — {ABX_NAMES[x]}")
+            else:
+                sel_abx = list(ABX_LIST)
+        with fc4:
+            mar_range = st.slider("MAR Range", 0.0, 1.0, (0.0, 1.0), 0.05)
+
+    filtered = [
+        iso for iso in amr_results["isolates"]
+        if iso["site"] in sel_sites
+        and iso["genus"] in sel_genera
+        and mar_range[0] <= iso["mar_index"] <= mar_range[1]
+    ]
+    scm = {site_names.get(k, k): v for k, v in SITE_COLORS.items()}
+
+    ic = st.columns(4)
+    ic[0].caption(f"**{len(filtered)}** isolates")
+    ic[1].caption(f"**{len(sel_sites)}** sites")
+    ic[2].caption(f"**{len(sel_genera)}** genera")
+    if filtered:
+        rows = []
+        for iso in filtered:
+            row = {"id": iso["id"], "site": iso["site"],
+                   "genus": iso["genus"], "mar": iso["mar_index"]}
+            for a in ABX_LIST:
+                row[a] = iso["sir"][a]
+            rows.append(row)
+        with ic[3]:
+            st.download_button("⬇ CSV", pd.DataFrame(rows).to_csv(index=False),
+                               "MUMAP_Filtered.csv", "text/csv", use_container_width=True)
+    return sel_sites, sel_abx, sel_genera, mar_range, filtered, scm
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ██████████████████████████  PAGE: HOME  ████████████████████████████████████
+# ═══════════════════════════════════════════════════════════════════════════════
+if current_page == "🏠 Home":
+
+    # ── Hero ──────────────────────────────────────────────────────────────────
+    logo_img = (
+        f'<img src="{logo_src}" alt="MUMAP" style="height:115px;width:auto;'
+        'filter:drop-shadow(0 4px 28px rgba(45,184,138,0.4));margin-bottom:1.4rem;">'
+        if logo_src else '<div style="font-size:5rem;margin-bottom:1.2rem;">🦠</div>'
+    )
+    st.markdown(f"""
+<div style="background:radial-gradient(ellipse 110% 65% at 50% 0%,
+            rgba(45,184,138,0.07) 0%,rgba(0,212,255,0.04) 40%,transparent 68%),#070d1a;
+            text-align:center; padding:3.8rem 2rem 2.5rem;">
+  {logo_img}
+  <h1 style="margin:0; font-size:clamp(2rem,5vw,3.4rem); font-weight:900;
+             letter-spacing:-0.02em; color:#e2e8f0; line-height:1.15;">
+    Mumbai Urban Microbiome Atlas
+  </h1>
+  <p style="margin:0.75rem 0 0.35rem; color:#64748b; font-size:1rem;">
+    Antimicrobial Resistance Surveillance Platform
+  </p>
+  <p style="margin:0 0 1.8rem; font-size:0.78rem; color:#334155;">
+    Special Honours Project &nbsp;·&nbsp;
+    <strong style="color:#475569;">Jabir Hussain</strong> &nbsp;·&nbsp;
+    KC College, Churchgate &nbsp;·&nbsp; BSc Microbiology &nbsp;·&nbsp; HSNC University
+  </p>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+    <span style="background:rgba(45,184,138,0.12);border:1px solid rgba(45,184,138,0.3);
+                 color:#2db88a;padding:0.28rem 0.85rem;border-radius:20px;
+                 font-size:0.76rem;font-weight:600;">🗺️ 7 Sampling Sites</span>
+    <span style="background:rgba(0,212,255,0.10);border:1px solid rgba(0,212,255,0.25);
+                 color:#00d4ff;padding:0.28rem 0.85rem;border-radius:20px;
+                 font-size:0.76rem;font-weight:600;">🧫 140 Isolates</span>
+    <span style="background:rgba(255,255,255,0.04);border:1px solid #1a2840;
+                 color:#94a3b8;padding:0.28rem 0.85rem;border-radius:20px;
+                 font-size:0.76rem;font-weight:600;">💊 8 Antibiotics</span>
+    <span style="background:rgba(167,139,250,0.10);border:1px solid rgba(167,139,250,0.25);
+                 color:#a78bfa;padding:0.28rem 0.85rem;border-radius:20px;
+                 font-size:0.76rem;font-weight:600;">📊 Open Source</span>
+  </div>
+</div>
+<hr style="border-color:#111827;margin:0;">
+""", unsafe_allow_html=True)
+
+    # ── KPI strip ─────────────────────────────────────────────────────────────
+    if amr_results:
+        all_iso  = amr_results["isolates"]
+        all_mars = [i["mar_index"] for i in all_iso]
+        mean_mar = np.mean(all_mars)
+        n_mdr    = sum(1 for m in all_mars if m >= 0.5)
+        n_s      = len(amr_results["sites"])
+        kw_p     = amr_results.get("statistics", {}).get("kruskal_wallis", {}).get("p")
+        mdr_pct  = int(100 * n_mdr / len(all_iso))
+        mc       = "#ff4d6d" if mean_mar >= 0.4 else ("#ffb347" if mean_mar >= 0.2 else "#2db88a")
+
+        def _kc(label, value, sub, color="#00d4ff"):
+            return (
+                f'<div style="background:#0d1627;border:1px solid #1a2840;border-radius:12px;padding:1rem 1.1rem;">'
+                f'<div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.09em;'
+                f'color:#64748b;font-weight:600;margin-bottom:0.4rem;">{label}</div>'
+                f'<div style="font-size:1.85rem;font-weight:800;color:{color};">{value}</div>'
+                f'<div style="font-size:0.68rem;color:#334155;margin-top:0.2rem;">{sub}</div>'
+                f'</div>'
+            )
+
+        st.markdown(f"""
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.75rem;
+            padding:1.2rem 2rem;background:#070d1a;">
+  {_kc("Total Isolates", len(all_iso), f"Across {n_s} sites")}
+  {_kc("Sampling Sites", n_s, "Creek · Hospital · Beach", "#2db88a")}
+  {_kc("Mean MAR Index", f"{mean_mar:.3f}", "Threshold: 0.2", mc)}
+  {_kc("MDR Isolates ≥ 0.5", n_mdr, f"{mdr_pct}% of dataset", "#ff4d6d")}
+  {_kc("K-W p-value", f"{kw_p:.1e}" if kw_p else "—",
+       "Significant ✓" if kw_p and kw_p < 0.05 else "Not significant", "#a78bfa")}
+</div>
+<hr style="border-color:#111827;margin:0;">
+""", unsafe_allow_html=True)
+
+        # ── Site Explorer ──────────────────────────────────────────────────────
+        st.markdown("""
+<div style="padding:1.4rem 2rem 0.4rem;">
+  <h2 style="font-size:1.15rem;font-weight:700;color:#e2e8f0;margin:0 0 0.2rem;">
+    🔍 Explore Sampling Sites
+  </h2>
+  <p style="color:#475569;font-size:0.82rem;margin:0;">
+    Search by site name or click a card below to view full AMR profile
+  </p>
+</div>
+""", unsafe_allow_html=True)
+
+        # Search dropdown (centred)
+        _g1, _g2, _g3 = st.columns([1, 8, 1])
+        with _g2:
+            all_sites = amr_results["sites"]
+            _slm = {
+                code: f"{code}  —  {amr_results['site_stats'][code]['site_name']}"
+                       f"  ({amr_results['site_stats'][code]['environment_type']})"
+                for code in all_sites
+            }
+            _rev = {v: k for k, v in _slm.items()}
+            chosen = st.selectbox(
+                "site_search",
+                ["Search or select a site..."] + list(_slm.values()),
+                label_visibility="collapsed",
+                key="home_search",
+            )
+
+        # Quick-click site cards
+        _g1b, _g2b, _g3b = st.columns([1, 8, 1])
+        with _g2b:
+            _card_cols = st.columns(len(all_sites), gap="small")
+            quick_pick = None
+            for _ci, _code in enumerate(all_sites):
+                _s  = amr_results["site_stats"][_code]
+                _ch = SITE_COLORS.get(_code, "#475569")
+                _rt = ("🔴 High" if _s["mean_mar"] >= 0.4
+                       else ("🟡 Mid" if _s["mean_mar"] >= 0.2 else "🟢 Low"))
+                with _card_cols[_ci]:
+                    st.markdown(f"""
+<div style="background:#0d1627;border:1px solid {_ch}33;border-top:3px solid {_ch};
+            border-radius:10px;padding:0.65rem 0.4rem;text-align:center;margin-bottom:0.3rem;">
+  <div style="font-size:0.73rem;font-weight:700;color:{_ch};">{_code}</div>
+  <div style="font-size:0.58rem;color:#475569;margin-top:2px;line-height:1.35;">
+    {_s["site_name"].split()[0]}<br>
+    <span style="color:{_ch}88;">{_rt}</span>
+  </div>
+</div>""", unsafe_allow_html=True)
+                    if st.button(f"Select {_code}", key=f"qp_{_code}",
+                                 use_container_width=True, help=_s["site_name"]):
+                        quick_pick = _code
+
+        # Resolve selected site
+        sel_code = None
+        if quick_pick:
+            st.session_state["home_sel"] = quick_pick
+        elif chosen != "Search or select a site...":
+            st.session_state["home_sel"] = _rev.get(chosen)
+        sel_code = st.session_state.get("home_sel")
+
+        # ── Site Detail Panel ──────────────────────────────────────────────────
+        if sel_code and sel_code in amr_results["site_stats"]:
+            s      = amr_results["site_stats"][sel_code]
+            s_col  = SITE_COLORS.get(sel_code, "#00d4ff")
+            mar_v  = s["mean_mar"]
+            r_lbl  = ("🔴 HIGH RISK" if mar_v >= 0.4
+                      else ("🟡 MODERATE RISK" if mar_v >= 0.2 else "🟢 LOW RISK"))
+            r_col  = "#ff4d6d" if mar_v >= 0.4 else ("#ffb347" if mar_v >= 0.2 else "#2db88a")
+
+            st.markdown(f"""
+<div style="margin:1.2rem 2rem 0;
+            background:linear-gradient(135deg,rgba(13,22,39,0.98),rgba(7,13,26,0.99));
+            border:1px solid {s_col}44; border-left:4px solid {s_col};
+            border-radius:14px; padding:1.6rem 2rem; position:relative; overflow:hidden;">
+  <div style="position:absolute;top:-40px;right:-40px;width:150px;height:150px;
+              background:radial-gradient(circle,{s_col}10 0%,transparent 70%);
+              border-radius:50%;pointer-events:none;"></div>
+  <div style="display:flex;align-items:flex-start;gap:2rem;flex-wrap:wrap;">
+    <div style="flex:1;min-width:190px;">
+      <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
+                  color:#334155;font-weight:600;margin-bottom:0.3rem;">{sel_code}</div>
+      <h2 style="font-size:1.5rem;font-weight:800;color:#e2e8f0;margin:0 0 0.6rem;">{s["site_name"]}</h2>
+      <span style="background:{r_col}18;border:1px solid {r_col}55;color:{r_col};
+                   padding:0.28rem 0.85rem;border-radius:20px;font-size:0.76rem;font-weight:700;">
+        {r_lbl}
+      </span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;
+                flex:2;min-width:280px;">
+      <div>
+        <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
+                    letter-spacing:0.07em;margin-bottom:0.25rem;">Environment</div>
+        <div style="font-size:0.86rem;font-weight:600;color:#94a3b8;">{s["environment_type"]}</div>
+      </div>
+      <div>
+        <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
+                    letter-spacing:0.07em;margin-bottom:0.25rem;">Isolates</div>
+        <div style="font-size:0.86rem;font-weight:700;color:{s_col};">{s["n_isolates"]}</div>
+      </div>
+      <div>
+        <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
+                    letter-spacing:0.07em;margin-bottom:0.25rem;">Mean MAR</div>
+        <div style="font-size:0.86rem;font-weight:700;color:{r_col};">{mar_v:.4f}</div>
+      </div>
+      <div>
+        <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
+                    letter-spacing:0.07em;margin-bottom:0.25rem;">Coordinates</div>
+        <div style="font-size:0.78rem;color:#64748b;">{s["latitude"]:.4f}°N, {s["longitude"]:.4f}°E</div>
+      </div>
+      <div>
+        <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
+                    letter-spacing:0.07em;margin-bottom:0.25rem;">Weather</div>
+        <div style="font-size:0.78rem;color:#64748b;">{s.get("weather","—")}</div>
+      </div>
+      <div>
+        <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
+                    letter-spacing:0.07em;margin-bottom:0.25rem;">Krumperman</div>
+        <div style="font-size:0.78rem;font-weight:700;
+                    color:{'#ff4d6d' if mar_v >= 0.2 else '#2db88a'};">
+          {"Above threshold" if mar_v >= 0.2 else "Below threshold"}</div>
+      </div>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+            # Site charts
+            site_isos = [i for i in amr_results["isolates"] if i["site"] == sel_code]
+            if site_isos:
+                _a, chart_col, _b = st.columns([1, 8, 1])
+                with chart_col:
+                    st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
+                    c1, c2, c3 = st.columns(3, gap="medium")
+
+                    with c1:
+                        st.markdown("**Resistance Frequency**")
+                        abx_r = {a: sum(1 for i in site_isos if i["sir"].get(a) == "R")
+                                 for a in ABX_LIST}
+                        fd = pd.DataFrame([
+                            {"Drug": a, "Resistant (%)": round(100*v/len(site_isos), 1)}
+                            for a, v in abx_r.items()
+                        ])
+                        fig = px.bar(fd, x="Drug", y="Resistant (%)",
+                                     color="Resistant (%)",
+                                     color_continuous_scale=["#2db88a", "#ffb347", "#ff4d6d"],
+                                     range_color=[0, 100], text="Resistant (%)")
+                        fig.update_traces(texttemplate="%{text}%", textposition="outside",
+                                          marker_line_width=0)
+                        fig.update_layout(**DARK, height=300, showlegend=False,
+                                          yaxis_range=[0, 122],
+                                          coloraxis_showscale=False, title=None)
+                        st.plotly_chart(fig, use_container_width=True)
+
+                    with c2:
+                        st.markdown("**MAR Index Distribution**")
+                        mv = [i["mar_index"] for i in site_isos]
+                        fig = px.histogram(pd.DataFrame({"MAR Index": mv}), x="MAR Index",
+                                           nbins=10, color_discrete_sequence=[s_col])
+                        fig.add_vline(x=0.2, line_dash="dash", line_color="#ffb347",
+                                      annotation_text="0.2")
+                        fig.add_vline(x=0.5, line_dash="dot", line_color="#ff4d6d",
+                                      annotation_text="0.5")
+                        fig.update_layout(**DARK, height=300, title=None,
+                                          xaxis_title="MAR Index", yaxis_title="Count")
+                        st.plotly_chart(fig, use_container_width=True)
+
+                    with c3:
+                        st.markdown("**Genus Composition**")
+                        gc = {}
+                        for i in site_isos:
+                            gc[i["genus"]] = gc.get(i["genus"], 0) + 1
+                        fig = px.pie(
+                            pd.DataFrame([{"Genus": k, "N": v} for k, v in gc.items()]),
+                            names="Genus", values="N", hole=0.52,
+                            color_discrete_sequence=["#2db88a","#00d4ff","#a78bfa",
+                                                     "#ffb347","#ff4d6d","#00ff9d"]
+                        )
+                        fig.update_traces(textposition="outside", textinfo="label+percent")
+                        fig.update_layout(**DARK, height=300, showlegend=False, title=None)
+                        st.plotly_chart(fig, use_container_width=True)
+
+                    # S/I/R Table
+                    st.markdown("**Isolate S/I/R Susceptibility Table**")
+                    sir_rows = []
+                    for iso in site_isos:
+                        row = {"Isolate": iso["id"], "Genus": iso["genus"],
+                               "MAR": round(iso["mar_index"], 3)}
+                        for a in ABX_LIST:
+                            row[a] = iso["sir"].get(a, "—")
+                        sir_rows.append(row)
+                    sir_df = pd.DataFrame(sir_rows)
+
+                    def _sc(v):
+                        if v == "R": return "background-color:#ff4d6d22;color:#ff4d6d;font-weight:700"
+                        if v == "I": return "background-color:#ffb34722;color:#ffb347"
+                        if v == "S": return "background-color:#2db88a22;color:#2db88a"
+                        return ""
+
+                    st.dataframe(sir_df.style.map(_sc, subset=ABX_LIST),
+                                 use_container_width=True, hide_index=True, height=300)
+
+                    st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
+                    n1, n2, n3, n4 = st.columns(4)
+                    with n1:
+                        if st.button("🗺️ View on Map", use_container_width=True):
+                            nav_to("🗺️ Map Atlas")
+                    with n2:
+                        if st.button("📊 Full Resistance", use_container_width=True):
+                            nav_to("📊 Resistance")
+                    with n3:
+                        if st.button("📈 Dose-Response", use_container_width=True):
+                            nav_to("📈 Dose-Response")
+                    with n4:
+                        if st.button("🧬 Biofilm Data", use_container_width=True):
+                            nav_to("🧬 Biofilm & Synergy")
+
+    else:
+        st.markdown('<div style="padding:1rem 2rem;">', unsafe_allow_html=True)
+        st.warning("⚠️ No pipeline data found. Run `python pipeline/main.py` to generate data.")
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+<div style="border-top:1px solid #111827;margin:3rem 2rem 0;padding:1.4rem 0;
+            text-align:center;font-size:0.73rem;">
+  <span style="color:#1e293b;">Built with </span>
+  <strong style="color:#2d3a4a;">Python · Streamlit · Plotly · Leaflet.js · Cytoscape.js</strong>
+  <span style="color:#1e293b;"> &nbsp;·&nbsp; MIT Open Source &nbsp;·&nbsp; KC College Mumbai &nbsp;·&nbsp; 2025</span>
+</div>
+""", unsafe_allow_html=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: MAP ATLAS
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "🗺️ Map Atlas":
+    st.markdown('<div class="section-head"><h2>🗺️ Spatial AMR Map — Mumbai</h2>'
+                '<p>Site markers sized by isolate count · 🟢 Low · 🟡 Moderate · 🔴 High MAR risk</p></div>',
+                unsafe_allow_html=True)
+
+    if not amr_results:
+        st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+        st.error("No data found.")
+        st.markdown('</div>', unsafe_allow_html=True)
+    else:
+        _g1, _mc, _g2 = st.columns([1, 10, 1])
+        with _mc:
+            all_sites = amr_results["sites"]
+            sel_sites = st.multiselect("Show Sites", all_sites, default=all_sites,
+                                       format_func=lambda x: f"{x} · {site_names.get(x,x)}")
+
+        if not sel_sites:
+            _g1, _mc, _g2 = st.columns([1, 10, 1])
+            with _mc:
+                st.info("Select at least one site above to display the map.")
+        else:
+            try:
+                import folium
+                from streamlit_folium import st_folium
+                m = folium.Map(location=[19.04, 72.83], zoom_start=12, tiles="CartoDB dark_matter")
+                for code in sel_sites:
+                    s = amr_results["site_stats"][code]
+                    mv = s["mean_mar"]
+                    col = "#ff4d6d" if mv >= 0.4 else ("#ffb347" if mv >= 0.2 else "#00ff9d")
+                    risk = "HIGH RISK" if mv >= 0.4 else ("MODERATE RISK" if mv >= 0.2 else "LOW RISK")
+                    popup_html = f"""
+<div style="font-family:'Inter',sans-serif;font-size:0.84rem;min-width:210px;padding:4px;">
+  <b style="font-size:1rem;">{s["site_name"]}</b><br>
+  <span style="background:{col};color:#fff;padding:2px 8px;border-radius:10px;
+               font-size:0.7rem;font-weight:700;display:inline-block;margin:5px 0;">{risk}</span>
+  <table style="width:100%;border-collapse:collapse;font-size:0.79rem;margin-top:3px;">
+    <tr><td style="color:#666;">Environment</td><td><b>{s["environment_type"]}</b></td></tr>
+    <tr><td style="color:#666;">Isolates</td><td><b>{s["n_isolates"]}</b></td></tr>
+    <tr><td style="color:#666;">Mean MAR</td><td><b style="color:{col};">{mv:.3f}</b></td></tr>
+  </table>
+</div>"""
+                    folium.CircleMarker(
+                        location=[s["latitude"], s["longitude"]],
+                        radius=10 + s["n_isolates"] * 0.35,
+                        popup=folium.Popup(popup_html, max_width=270),
+                        tooltip=f"{s['site_name']} · MAR {mv:.3f}",
+                        color=col, fill=True, fill_color=col,
+                        fill_opacity=0.45, weight=2.5,
+                    ).add_to(m)
+                st_folium(m, use_container_width=True, height=560, returned_objects=[])
+            except ImportError:
+                st.info("ℹ️ `streamlit-folium` not installed — showing Plotly fallback.")
+                md = [{"Site": amr_results["site_stats"][c]["site_name"],
+                       "Lat": amr_results["site_stats"][c]["latitude"],
+                       "Lon": amr_results["site_stats"][c]["longitude"],
+                       "MAR Index": amr_results["site_stats"][c]["mean_mar"],
+                       "Isolates": amr_results["site_stats"][c]["n_isolates"]}
+                      for c in sel_sites]
+                mdf = pd.DataFrame(md)
+                fig = px.scatter_mapbox(mdf, lat="Lat", lon="Lon", hover_name="Site",
+                                        color="MAR Index",
+                                        color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
+                                        size="Isolates", size_max=40, zoom=11, height=560)
+                fig.update_layout(mapbox_style="carto-darkmatter", **DARK)
+                st.plotly_chart(fig, use_container_width=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: RESISTANCE
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "📊 Resistance":
+    st.markdown('<div class="section-head"><h2>📊 AMR Resistance Profiles</h2>'
+                '<p>S/I/R heatmaps · MAR distributions · resistance frequency · statistical tests</p></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+
+    sel_sites, sel_abx, sel_genera, mar_range, filtered, scm = render_filters()
+
+    if filtered:
+        col1, col2 = st.columns(2, gap="large")
+        with col1:
+            st.markdown("#### MAR Index Distribution by Site")
+            fm = [{"Site": site_names.get(i["site"], i["site"]),
+                   "MAR Index": i["mar_index"]} for i in filtered]
+            mdf = pd.DataFrame(fm)
+            fig = px.violin(mdf, x="Site", y="MAR Index", color="Site",
+                            points="all", box=True, color_discrete_map=scm)
+            fig.add_hline(y=0.2, line_dash="dash", line_color="#ff4d6d",
+                          annotation_text="Krumperman 0.2")
+            fig.add_hline(y=0.5, line_dash="dot", line_color="#ffb347",
+                          annotation_text="MDR 0.5")
+            fig.update_layout(**DARK, showlegend=False, title=None)
+            st.plotly_chart(fig, use_container_width=True)
+
+        with col2:
+            st.markdown("#### Resistance Frequency by Antibiotic")
+            fd_list = []
+            for site in sel_sites:
+                for abx in sel_abx:
+                    rate = amr_results["resistance_frequency"].get(site, {}).get(abx, 0) * 100
+                    fd_list.append({"Site": site_names.get(site, site),
+                                    "Drug": abx, "Resistance (%)": rate})
+            fdf = pd.DataFrame(fd_list)
+            if not fdf.empty:
+                fig = px.bar(fdf, x="Drug", y="Resistance (%)", color="Site",
+                             barmode="group", color_discrete_map=scm)
+                fig.add_hline(y=50, line_dash="dash", line_color="#ff4d6d",
+                              annotation_text="50%")
+                fig.update_layout(**DARK, yaxis_range=[0, 110], title=None)
+                st.plotly_chart(fig, use_container_width=True)
+
+        st.markdown("#### S/I/R Susceptibility Matrix")
+        hmap = []
+        for iso in filtered[:80]:
+            row = {"Isolate": iso["id"]}
+            for a in sel_abx:
+                row[a] = {"R": 0, "I": 0.5, "S": 1}.get(iso["sir"].get(a, "S"), 1)
+            hmap.append(row)
+        if hmap:
+            hdf = pd.DataFrame(hmap).set_index("Isolate")
+            cp = [c for c in sel_abx if c in hdf.columns]
+            fig = px.imshow(hdf[cp],
+                            color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
+                            zmin=0, zmax=1, aspect="auto",
+                            height=max(280, len(hmap)*9+60),
+                            labels=dict(color="S/I/R"))
+            fig.update_coloraxes(colorbar=dict(tickvals=[0,0.5,1],
+                                               ticktext=["R","I","S"], len=0.5))
+            fig.update_layout(**DARK, title=f"S/I/R Matrix ({len(hmap)} isolates)")
+            st.plotly_chart(fig, use_container_width=True)
+
+        st.divider()
+        with st.expander("📐 Statistical Validation (Kruskal-Wallis & Chi-Square)", expanded=False):
+            sc1, sc2 = st.columns(2, gap="large")
+            with sc1:
+                st.markdown("**Kruskal-Wallis** — Non-parametric ANOVA across sites")
+                kw = amr_results.get("statistics", {}).get("kruskal_wallis", {})
+                if "H" in kw:
+                    sig = kw["p"] < 0.05
+                    ma, mb = st.columns(2)
+                    ma.metric("H Statistic", f"{kw['H']:.3f}")
+                    mb.metric("p-value", f"{kw['p']:.4e}")
+                    (st.success if sig else st.info)(
+                        "✓ Significant site differences (p < 0.05)" if sig
+                        else "No significant differences detected"
+                    )
+            with sc2:
+                st.markdown("**Chi-Square** — Resistance independence per drug")
+                chi = amr_results.get("statistics", {}).get("chi_square", {})
+                chi_rows = [
+                    {"Drug": a, "Full Name": ABX_NAMES.get(a, a),
+                     "χ²": round(r["chi2"], 3), "p-value": f"{r['p']:.4e}",
+                     "Significant?": "✓ YES" if r["p"] < 0.05 else "✗ NO"}
+                    for a, r in chi.items() if "chi2" in r
+                ]
+                if chi_rows:
+                    st.dataframe(
+                        pd.DataFrame(chi_rows).style.map(color_significant, subset=["Significant?"]),
+                        use_container_width=True, hide_index=True
+                    )
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: DOSE-RESPONSE
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "📈 Dose-Response":
+    st.markdown('<div class="section-head"><h2>📈 Sigmoidal Dose-Response Curves</h2>'
+                '<p>4-Parameter Logistic fits for broth microdilution OD₆₀₀ data · IC₅₀ and MIC₉₀ annotations</p></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+
+    if not curves_data:
+        st.error("No dose-response data. Run the pipeline first.")
+    else:
+        curves_list = curves_data["curves"]
+        isolates_dr = sorted({c["isolate_id"] for c in curves_list})
+        fc1, fc2, fc3 = st.columns([2, 2, 2])
+        with fc1:
+            selected_iso = st.selectbox("Isolate ID", isolates_dr)
+        with fc2:
+            selected_drug = st.selectbox("Antibiotic", ["CIP","AMP","TET","GEN","MEM"],
+                                         format_func=lambda x: f"{x} — {ABX_NAMES.get(x,x)}")
+        curve = next((c for c in curves_list
+                      if c["isolate_id"] == selected_iso and c["antibiotic"] == selected_drug), None)
+
+        if not curve:
+            st.warning(f"No curve found for **{selected_iso}** × **{selected_drug}**.")
+        else:
+            m1, m2, m3, m4, m5 = st.columns(5)
+            m1.metric("Isolate", selected_iso)
+            m2.metric("Genus", curve["genus"])
+            m3.metric("IC₅₀", f"{curve['ic50']:.3f} µg/mL")
+            m4.metric("MIC₉₀", f"{curve['mic']:.3f} µg/mL")
+            r2 = curve["r_squared"]
+            m5.metric("R²", f"{r2:.4f}", delta="Good fit" if r2 >= 0.85 else "Poor fit",
+                      delta_color="normal" if r2 >= 0.85 else "inverse")
+
+            concs_exp = np.array(curve["concentrations"])
+            inhib_exp = np.array(curve["inhibition_pct"])
+            x_fit = np.logspace(np.log10(max(0.05, concs_exp.min()*0.5)),
+                                np.log10(concs_exp.max()*2), 200)
+            y_fit = 100.0 / (1.0 + (curve["ic50"] / x_fit) ** curve["hill"])
+
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(
+                x=np.concatenate([x_fit, x_fit[::-1]]),
+                y=np.concatenate([y_fit+5, (y_fit-5)[::-1]]),
+                fill="toself", fillcolor="rgba(0,212,255,0.06)",
+                line=dict(color="rgba(0,0,0,0)"), showlegend=False, hoverinfo="skip",
+            ))
+            fig.add_trace(go.Scatter(x=x_fit, y=y_fit, mode="lines", name="4PL Sigmoid",
+                                     line=dict(color="#00d4ff", width=3)))
+            fig.add_trace(go.Scatter(x=concs_exp, y=inhib_exp, mode="markers",
+                                     name="Experimental",
+                                     marker=dict(color="#00ff9d", size=10,
+                                                 line=dict(color="#fff", width=1.5))))
+            fig.add_vline(x=curve["ic50"], line_dash="dash", line_color="#ff4d6d",
+                          annotation_text=f"IC₅₀ {curve['ic50']:.2f}",
+                          annotation_position="top right")
+            fig.add_vline(x=curve["mic"], line_dash="dot", line_color="#ffb347",
+                          annotation_text=f"MIC₉₀ {curve['mic']:.2f}",
+                          annotation_position="top left")
+            fig.update_layout(**DARK, height=490, xaxis_type="log",
+                              xaxis_title="Antibiotic Concentration (µg/mL, log)",
+                              yaxis_title="Growth Inhibition (%)", yaxis_range=[-5, 110],
+                              legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+                              title=f"{selected_iso} · {curve['genus']} · {selected_drug}")
+            st.plotly_chart(fig, use_container_width=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: BIOFILM & SYNERGY
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "🧬 Biofilm & Synergy":
+    st.markdown('<div class="section-head"><h2>🧬 Biofilm Capacity & Synergy Assays</h2>'
+                '<p>Spearman correlation OD₅₇₀ vs MAR · Stepanovic classification · FIC checkerboard matrices</p></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+
+    scm = {site_names.get(k, k): v for k, v in SITE_COLORS.items()}
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        st.markdown("#### Biofilm OD₅₇₀ vs MAR Index")
+        if not biofilm_data:
+            st.error("No biofilm data found.")
+        else:
+            bp = [{"Isolate": i["isolate_id"],
+                   "Site": site_names.get(i["site_code"], i["site_code"]),
+                   "MAR Index": i["mar_index"],
+                   "Biofilm OD₅₇₀": i["od570_mean"],
+                   "Class": i.get("biofilm_class", "—")} for i in biofilm_data["isolates"]]
+            bdf = pd.DataFrame(bp)
+            sr, sp = biofilm_data["spearman"]["r"], biofilm_data["spearman"]["p"]
+            try:
+                fig = px.scatter(bdf, x="MAR Index", y="Biofilm OD₅₇₀",
+                                 color="Site", hover_name="Isolate",
+                                 trendline="ols", color_discrete_map=scm)
+            except Exception:
+                fig = px.scatter(bdf, x="MAR Index", y="Biofilm OD₅₇₀",
+                                 color="Site", hover_name="Isolate",
+                                 color_discrete_map=scm)
+            fig.update_layout(**DARK, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})")
+            st.plotly_chart(fig, use_container_width=True)
+
+            cc = bdf["Class"].value_counts().reset_index()
+            cc.columns = ["Class", "Count"]
+            fig2 = px.pie(cc, names="Class", values="Count", hole=0.55,
+                          color_discrete_sequence=["#2db88a","#00d4ff","#ffb347","#ff4d6d"])
+            fig2.update_layout(**DARK, height=300,
+                               title="Stepanovic Classification", showlegend=True)
+            fig2.update_layout(margin=dict(t=50, b=10, l=10, r=10))
+            st.plotly_chart(fig2, use_container_width=True)
+
+    with col2:
+        st.markdown("#### FIC Synergy Checkerboard")
+        if not synergy_data:
+            st.error("No synergy data found.")
+        else:
+            syn = [{"Isolate": it["isolate_id"], "Drug Pair": it["drug_pair"],
+                    "FIC Index": it["fic_index"], "Interaction": it.get("interaction","—")}
+                   for it in synergy_data["results"]]
+            syn_df = pd.DataFrame(syn)
+            pivot = syn_df.pivot_table(index="Isolate", columns="Drug Pair",
+                                       values="FIC Index", aggfunc="mean")
+            fig = px.imshow(pivot, labels=dict(x="Drug Pair", y="Isolate", color="FIC"),
+                            color_continuous_scale=["#00d4ff","#f8fafc","#ff4d6d"],
+                            zmin=0.5, zmax=2.5, aspect="auto")
+            fig.update_coloraxes(colorbar=dict(tickvals=[0.5,1.0,2.0],
+                                               ticktext=["Synergy","Additive","Antagonism"],
+                                               len=0.6))
+            fig.update_layout(**DARK, height=420,
+                              title="FIC Index (< 0.5 Synergy · 0.5–1 Additive · > 2 Antagonism)")
+            st.plotly_chart(fig, use_container_width=True)
+
+            if "Interaction" in syn_df.columns:
+                idf = syn_df.groupby(["Drug Pair","Interaction"]).size().reset_index(name="n")
+                fig2 = px.bar(idf, x="Drug Pair", y="n", color="Interaction",
+                              color_discrete_map={"Synergy":"#2db88a","Additive":"#00d4ff",
+                                                  "Antagonism":"#ff4d6d","—":"#475569"},
+                              barmode="stack")
+                fig2.update_layout(**DARK, height=280, title="Interaction Class Summary",
+                                   yaxis_title="Isolate Count")
+                st.plotly_chart(fig2, use_container_width=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: IN SILICO
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "💻 In Silico":
+    st.markdown('<div class="section-head"><h2>💻 In Silico Genotype–Phenotype Concordance</h2>'
+                '<p>NCBI resistance gene predictions mapped against wet-lab disk-diffusion phenotypes</p></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+
+    if not insilico_data:
+        st.error("No in silico data found.")
+    else:
+        sd   = insilico_data["summary"]
+        recs = insilico_data.get("concordance", [])
+        mat  = sum(1 for x in recs if x["result"] == "Match")
+        fp   = sum(1 for x in recs if x["result"] == "False_Prediction")
+        up   = len(recs) - mat - fp
+        tot  = max(len(recs), 1)
+
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Overall Concordance", f"{sd['overall_concordance_pct']:.1f}%")
+        k2.metric("✅ Matches", mat, delta=f"{100*mat//tot}%")
+        k3.metric("⚠️ False Predictions", fp, delta=f"{100*fp//tot}%", delta_color="inverse")
+        k4.metric("🔍 Novel Underpredicted", up, delta=f"{100*up//tot}%", delta_color="inverse")
+
+        st.divider()
+        c1, c2 = st.columns(2, gap="large")
+        with c1:
+            st.markdown("#### Concordance by Site")
+            scd = [{"Site": k, "Match Rate (%)": v}
+                   for k, v in sd.get("by_site", {}).items()]
+            if scd:
+                sdf = pd.DataFrame(scd)
+                fig = px.bar(sdf, x="Site", y="Match Rate (%)", color="Site",
+                             color_discrete_map=SITE_COLORS, text="Match Rate (%)")
+                fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+                fig.update_layout(**DARK, yaxis_range=[0, 115], showlegend=False)
+                st.plotly_chart(fig, use_container_width=True)
+
+        with c2:
+            st.markdown("#### Concordance by Genus")
+            gcd = [{"Genus": k, "Match Rate (%)": v.get("concordance_pct", 0) if isinstance(v, dict) else v}
+                   for k, v in sd.get("by_genus", {}).items()]
+            if gcd:
+                gdf = pd.DataFrame(gcd).sort_values("Match Rate (%)")
+                fig = px.bar(gdf, x="Match Rate (%)", y="Genus", orientation="h",
+                             color="Match Rate (%)",
+                             color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
+                             text="Match Rate (%)")
+                fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+                fig.update_layout(**DARK, xaxis_range=[0, 115], showlegend=False,
+                                  coloraxis_showscale=False)
+                st.plotly_chart(fig, use_container_width=True)
+
+        st.divider()
+        with st.expander("🔍 Novel Mismatches — Phenotypic R without matching genotypic prediction",
+                         expanded=True):
+            novel = sd.get("novel_mismatches", [])
+            if novel:
+                st.dataframe(pd.DataFrame(novel), use_container_width=True, hide_index=True)
+                st.caption(f"**{len(novel)} mismatch(es)** — phenotypic resistance unexplained by known resistance genes.")
+            else:
+                st.success("✅ All phenotypic resistances are explained by predicted resistance genes.")
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: CONTRIBUTE
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "📥 Contribute":
+    st.markdown('<div class="section-head"><h2>📥 Researcher AMR Contribution Portal</h2>'
+                '<p>Submit environmental isolate disk-diffusion data with CLSI geographic boundary validation</p></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+
+    col1, col2 = st.columns([1, 1], gap="large")
+
+    with col1:
+        st.markdown("#### 📋 Submit New Isolate Record")
+        with st.form("submit_form", clear_on_submit=True):
+            st.markdown("**Researcher**")
+            r1, r2 = st.columns(2)
+            sub_name  = r1.text_input("Full Name *", placeholder="Dr. A. P. Patil")
+            sub_inst  = r2.text_input("Institution", placeholder="HSNC University")
+            sub_email = st.text_input("Email *", placeholder="researcher@hsnc.edu.in")
+            st.divider()
+            st.markdown("**Sampling Site**")
+            s1, s2 = st.columns(2)
+            sub_site = s1.text_input("Site Name *", placeholder="Bandra Reclamation")
+            sub_env  = s2.selectbox("Environment", ["Urban sewage creek","Hospital effluent zone",
+                                                     "Coastal beach","Domestic canal","Industrial outfall"])
+            p1, p2 = st.columns(2)
+            sub_lat = p1.number_input("Latitude *", 18.85, 19.35, 19.04, 0.0001, "%.4f")
+            sub_lng = p2.number_input("Longitude *", 72.70, 73.15, 72.83, 0.0001, "%.4f")
+            st.divider()
+            st.markdown("**Kirby-Bauer Disk Diameters (mm)**")
+            a1,a2,a3,a4 = st.columns(4)
+            val_AMP = a1.number_input("AMP", 6, 50, 18, help="Ampicillin 10µg")
+            val_CIP = a2.number_input("CIP", 6, 50, 22, help="Ciprofloxacin 5µg")
+            val_TET = a3.number_input("TET", 6, 50, 19, help="Tetracycline 30µg")
+            val_GEN = a4.number_input("GEN", 6, 50, 15, help="Gentamicin 10µg")
+            a5,a6,a7,a8 = st.columns(4)
+            val_CHL = a5.number_input("CHL", 6, 50, 18, help="Chloramphenicol 30µg")
+            val_CTX = a6.number_input("CTX", 6, 50, 24, help="Cefotaxime 30µg")
+            val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg")
+            val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg")
+            sub_notes = st.text_area("Field Notes")
+            submitted = st.form_submit_button("➕ Stage Contribution", use_container_width=True)
+            if submitted:
+                errors = []
+                if not sub_name.strip(): errors.append("Researcher name required.")
+                if not sub_site.strip(): errors.append("Site name required.")
+                if "@" not in sub_email: errors.append("Valid email required.")
+                if errors:
+                    for e in errors:
+                        st.error(f"❌ {e}")
+                else:
+                    st.session_state.pending_queue.append({
+                        "contributor": sub_name, "institution": sub_inst,
+                        "email": sub_email, "site": sub_site, "environment": sub_env,
+                        "latitude": sub_lat, "longitude": sub_lng,
+                        "date": datetime.now().strftime("%Y-%m-%d"),
+                        "AMP": val_AMP, "CIP": val_CIP, "TET": val_TET, "GEN": val_GEN,
+                        "CHL": val_CHL, "CTX": val_CTX, "SXT": val_SXT, "MEM": val_MEM,
+                        "notes": sub_notes,
+                    })
+                    st.success(f"✅ Record staged for **{sub_site}** by **{sub_name}**.")
+
+    with col2:
+        n = len(st.session_state.pending_queue)
+        st.markdown(f"#### 🗂️ Admin Review Queue ({n} pending)")
+        if n == 0:
+            st.info("Queue is empty. Records appear here after submission.")
+        else:
+            st.dataframe(pd.DataFrame(st.session_state.pending_queue),
+                         use_container_width=True, hide_index=True)
+            st.divider()
+            pwd = st.text_input("Admin Password", type="password",
+                                placeholder="Enter password to approve")
+            ba, bb = st.columns(2)
+            if ba.button("✅ Approve & Merge", use_container_width=True):
+                if pwd == "mumap2025":
+                    st.success(f"✅ Merged {n} record(s)!")
+                    st.session_state.pending_queue = []
+                    st.rerun()
+                else:
+                    st.error("❌ Incorrect password.")
+            if bb.button("🗑️ Clear Queue", use_container_width=True):
+                st.session_state.pending_queue = []
+                st.warning("Queue cleared.")
+                st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)

@@ -1,0 +1,870 @@
+{
+  "metadata": {
+    "title": "MUMAP Genus Resistance Co-occurrence Network",
+    "last_updated": "2026-05-25 02:49:18"
+  },
+  "nodes": [
+    {
+      "id": "Acinetobacter",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": true
+    },
+    {
+      "id": "Enterobacter",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": false
+    },
+    {
+      "id": "Salmonella",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": false
+    },
+    {
+      "id": "Pseudomonas",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": false
+    },
+    {
+      "id": "Citrobacter",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": false
+    },
+    {
+      "id": "Klebsiella",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": false
+    },
+    {
+      "id": "Escherichia",
+      "weight": 8,
+      "degree_centrality": 1.0,
+      "betweenness": 0.0,
+      "eigenvector": 0.378,
+      "community": 0,
+      "is_hgt_hub": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "Acinetobacter",
+      "target": "Enterobacter",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Acinetobacter",
+      "target": "Salmonella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Cephalosporin",
+        "Phenicol",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Acinetobacter",
+      "target": "Pseudomonas",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Acinetobacter",
+      "target": "Citrobacter",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Acinetobacter",
+      "target": "Klebsiella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Acinetobacter",
+      "target": "Escherichia",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Enterobacter",
+      "target": "Salmonella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Enterobacter",
+      "target": "Pseudomonas",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Citrobacter",
+      "target": "Enterobacter",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Enterobacter",
+      "target": "Klebsiella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Enterobacter",
+      "target": "Escherichia",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Pseudomonas",
+      "target": "Salmonella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Citrobacter",
+      "target": "Salmonella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Sulfonamide",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Phenicol",
+        "Cephalosporin",
+        "Carbapenem",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Klebsiella",
+      "target": "Salmonella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Escherichia",
+      "target": "Salmonella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Citrobacter",
+      "target": "Pseudomonas",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Cephalosporin",
+        "Phenicol",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Klebsiella",
+      "target": "Pseudomonas",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Escherichia",
+      "target": "Pseudomonas",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Cephalosporin",
+        "Phenicol",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Citrobacter",
+      "target": "Klebsiella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Citrobacter",
+      "target": "Escherichia",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    },
+    {
+      "source": "Escherichia",
+      "target": "Klebsiella",
+      "weight": 8,
+      "shared_classes": [
+        "Tetracycline",
+        "Penicillin",
+        "Fluoroquinolone",
+        "Carbapenem",
+        "Phenicol",
+        "Cephalosporin",
+        "Sulfonamide",
+        "Aminoglycoside"
+      ]
+    }
+  ],
+  "communities": {
+    "0": [
+      "Acinetobacter",
+      "Enterobacter",
+      "Salmonella",
+      "Pseudomonas",
+      "Klebsiella",
+      "Escherichia",
+      "Citrobacter"
+    ]
+  },
+  "hgt_hubs": [
+    "Acinetobacter"
+  ],
+  "cytoscape": {
+    "nodes": [
+      {
+        "data": {
+          "id": "Acinetobacter",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": true,
+          "label": "Acinetobacter"
+        }
+      },
+      {
+        "data": {
+          "id": "Enterobacter",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": false,
+          "label": "Enterobacter"
+        }
+      },
+      {
+        "data": {
+          "id": "Salmonella",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": false,
+          "label": "Salmonella"
+        }
+      },
+      {
+        "data": {
+          "id": "Pseudomonas",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": false,
+          "label": "Pseudomonas"
+        }
+      },
+      {
+        "data": {
+          "id": "Citrobacter",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": false,
+          "label": "Citrobacter"
+        }
+      },
+      {
+        "data": {
+          "id": "Klebsiella",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": false,
+          "label": "Klebsiella"
+        }
+      },
+      {
+        "data": {
+          "id": "Escherichia",
+          "weight": 8,
+          "degree_centrality": 1.0,
+          "betweenness": 0.0,
+          "eigenvector": 0.378,
+          "community": 0,
+          "is_hgt_hub": false,
+          "label": "Escherichia"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "data": {
+          "id": "Acinetobacter_Enterobacter",
+          "source": "Acinetobacter",
+          "target": "Enterobacter",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Acinetobacter_Salmonella",
+          "source": "Acinetobacter",
+          "target": "Salmonella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Cephalosporin",
+            "Phenicol",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Acinetobacter_Pseudomonas",
+          "source": "Acinetobacter",
+          "target": "Pseudomonas",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Acinetobacter_Citrobacter",
+          "source": "Acinetobacter",
+          "target": "Citrobacter",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Acinetobacter_Klebsiella",
+          "source": "Acinetobacter",
+          "target": "Klebsiella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Acinetobacter_Escherichia",
+          "source": "Acinetobacter",
+          "target": "Escherichia",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Enterobacter_Salmonella",
+          "source": "Enterobacter",
+          "target": "Salmonella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Enterobacter_Pseudomonas",
+          "source": "Enterobacter",
+          "target": "Pseudomonas",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Citrobacter_Enterobacter",
+          "source": "Citrobacter",
+          "target": "Enterobacter",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Enterobacter_Klebsiella",
+          "source": "Enterobacter",
+          "target": "Klebsiella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Enterobacter_Escherichia",
+          "source": "Enterobacter",
+          "target": "Escherichia",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Pseudomonas_Salmonella",
+          "source": "Pseudomonas",
+          "target": "Salmonella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Citrobacter_Salmonella",
+          "source": "Citrobacter",
+          "target": "Salmonella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Sulfonamide",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Phenicol",
+            "Cephalosporin",
+            "Carbapenem",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Klebsiella_Salmonella",
+          "source": "Klebsiella",
+          "target": "Salmonella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Escherichia_Salmonella",
+          "source": "Escherichia",
+          "target": "Salmonella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Citrobacter_Pseudomonas",
+          "source": "Citrobacter",
+          "target": "Pseudomonas",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Cephalosporin",
+            "Phenicol",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Klebsiella_Pseudomonas",
+          "source": "Klebsiella",
+          "target": "Pseudomonas",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Escherichia_Pseudomonas",
+          "source": "Escherichia",
+          "target": "Pseudomonas",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Cephalosporin",
+            "Phenicol",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Citrobacter_Klebsiella",
+          "source": "Citrobacter",
+          "target": "Klebsiella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Citrobacter_Escherichia",
+          "source": "Citrobacter",
+          "target": "Escherichia",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      },
+      {
+        "data": {
+          "id": "Escherichia_Klebsiella",
+          "source": "Escherichia",
+          "target": "Klebsiella",
+          "weight": 8,
+          "shared_classes": [
+            "Tetracycline",
+            "Penicillin",
+            "Fluoroquinolone",
+            "Carbapenem",
+            "Phenicol",
+            "Cephalosporin",
+            "Sulfonamide",
+            "Aminoglycoside"
+          ]
+        }
+      }
+    ]
+  }
+}
