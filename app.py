@@ -1,5 +1,5 @@
 """
-MUMAP — Mumbai Urban Microbiome Atlas
+MUMAP — Mumbai Urban Microbiome Atlas Project
 Streamlit Interactive Analytics Dashboard
 Science Honors Program · Jabir Hussain · KC College
 """
@@ -18,7 +18,7 @@ from datetime import datetime
 # PAGE CONFIG
 # ═══════════════════════════════════════════════════════════════
 st.set_page_config(
-    page_title="MUMAP — Mumbai Urban Microbiome Atlas",
+    page_title="MUMAP — Mumbai Urban Microbiome Atlas Project",
     page_icon="🦠",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -118,9 +118,53 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
+/* Prevent horizontal scroll globally */
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden !important;
+}
+[data-testid="stAppViewContainer"],
+[data-testid="stAppViewContainer"] > .main,
+.block-container {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+*, *:before, *:after {
+    box-sizing: border-box !important;
+}
+
 #MainMenu, footer, [data-testid="stSidebar"],
 [data-testid="collapsedControl"] { display: none !important; }
 header[data-testid="stHeader"] { display: none !important; }
+
+/* By default, hide the mobile selection engine on widescreen desktops */
+div[data-testid="stElementContainer"]:has(.mobile-only-trigger) {
+    display: none !important;
+}
+div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testid="stElementContainer"] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    /* Hide the overflowing desktop link cluster */
+    .nav-links, .nav-badge {
+        display: none !important;
+    }
+    /* Surface the mobile interactive selector dropdown layout cleanly */
+    div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testid="stElementContainer"] {
+        display: block !important;
+        padding: 10px 1rem;
+        background: #111827;
+        border-bottom: 1px solid #1e2d4a;
+        margin-bottom: 1rem;
+    }
+    /* Stacking columns on mobile device viewports */
+    div[data-testid="column"] {
+        min-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
 
 html, body, [data-testid="stAppViewContainer"] {
     background: #070d1a !important; color: #e2e8f0;
@@ -214,6 +258,74 @@ hr { border-color:#111827 !important; }
 .section-head { padding:1.5rem 2rem 0.5rem; }
 .section-head h2 { font-size:1.4rem; font-weight:800; color:#e2e8f0; margin:0 0 0.25rem; }
 .section-head p  { font-size:0.84rem; color:#475569; margin:0; }
+
+/* Responsive classes */
+.page-content-wrapper {
+    padding: 0 2rem;
+}
+.home-hero {
+    padding: 3.8rem 2rem 2.5rem;
+}
+.home-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+    padding: 1.2rem 2rem;
+}
+.site-detail-panel {
+    margin: 1.2rem 2rem 0;
+    padding: 1.6rem 2rem;
+}
+.site-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+.site-footer {
+    margin: 3rem 2rem 0;
+}
+
+@media (max-width: 992px) {
+    .home-kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 1rem 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-content-wrapper {
+        padding: 0 0.8rem !important;
+    }
+    .home-hero {
+        padding: 2.5rem 1rem 1.5rem !important;
+    }
+    .home-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0.8rem 0.8rem !important;
+    }
+    .site-detail-panel {
+        margin: 1rem 0.8rem 0 !important;
+        padding: 1.2rem 1.2rem !important;
+    }
+    .site-footer {
+        margin: 2rem 0.8rem 0 !important;
+    }
+    .section-head {
+        padding: 1rem 0.8rem 0.4rem !important;
+    }
+    .mumap-nav {
+        padding: 0 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    .site-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -229,13 +341,35 @@ nav_links_html = "".join(
     for p in PAGES
 )
 
+# 2. GENERATE DESKTOP HEADER MARKDOWN (HIDDEN ON MOBILE VIA CSS MEDIA QUERIES)
+# Add an intentional wrapper class '.desktop-only-nav' to separate the views
 st.markdown(f"""
-<div class="mumap-nav">
+<div class="mumap-nav desktop-only-nav">
   <div class="nav-logo">{logo_img_html}<span class="nav-brand">MUMAP</span></div>
   <div class="nav-links">{nav_links_html}</div>
   <span class="nav-badge">🦠 Mumbai AMR Atlas</span>
 </div>
 """, unsafe_allow_html=True)
+
+# 3. GENERATE MOBILE COLLAPSIBLE DROPDOWN (ONLY SHOWS ON MOBILE VIEWS)
+# Use a native styled layout container block at the top of the file layout structure
+with st.container():
+    st.markdown('<div class="mobile-only-trigger"></div>', unsafe_allow_html=True)
+    
+    # Render a responsive structural selection block that changes the view dynamically
+    mobile_select = st.selectbox(
+        "📱 Navigate MUMAP Platform Sections:",
+        options=PAGES,
+        index=PAGES.index(st.session_state.page),
+        key="mobile_nav_selector",
+        label_visibility="collapsed"
+    )
+    
+    # Process route update if changed by mobile navigation selection
+    if mobile_select != st.session_state.page:
+        st.session_state.page = mobile_select
+        st.query_params["nav"] = mobile_select.split()[-1].lower()
+        st.rerun()
 
 current_page = st.session_state.page
 
@@ -304,13 +438,13 @@ if current_page == "🏠 Home":
         if logo_src else '<div style="font-size:5rem;margin-bottom:1.2rem;">🦠</div>'
     )
     st.markdown(f"""
-<div style="background:radial-gradient(ellipse 110% 65% at 50% 0%,
+<div class="home-hero" style="background:radial-gradient(ellipse 110% 65% at 50% 0%,
             rgba(45,184,138,0.07) 0%,rgba(0,212,255,0.04) 40%,transparent 68%),#070d1a;
-            text-align:center; padding:3.8rem 2rem 2.5rem;">
+            text-align:center;">
   {logo_img}
   <h1 style="margin:0; font-size:clamp(2rem,5vw,3.4rem); font-weight:900;
              letter-spacing:-0.02em; color:#e2e8f0; line-height:1.15;">
-    Mumbai Urban Microbiome Atlas
+    Mumbai Urban Microbiome Atlas Project
   </h1>
   <p style="margin:0.75rem 0 0.35rem; color:#64748b; font-size:1rem;">
     Antimicrobial Resistance Surveillance Platform
@@ -360,8 +494,7 @@ if current_page == "🏠 Home":
             )
 
         st.markdown(f"""
-<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.75rem;
-            padding:1.2rem 2rem;background:#070d1a;">
+<div class="home-kpi-grid" style="background:#070d1a;">
   {_kc("Total Isolates", len(all_iso), f"Across {n_s} sites")}
   {_kc("Sampling Sites", n_s, "Creek · Hospital · Beach", "#2db88a")}
   {_kc("Mean MAR Index", f"{mean_mar:.3f}", "Threshold: 0.2", mc)}
@@ -443,10 +576,9 @@ if current_page == "🏠 Home":
             r_col  = "#ff4d6d" if mar_v >= 0.4 else ("#ffb347" if mar_v >= 0.2 else "#2db88a")
 
             st.markdown(f"""
-<div style="margin:1.2rem 2rem 0;
-            background:linear-gradient(135deg,rgba(13,22,39,0.98),rgba(7,13,26,0.99));
+<div class="site-detail-panel" style="background:linear-gradient(135deg,rgba(13,22,39,0.98),rgba(7,13,26,0.99));
             border:1px solid {s_col}44; border-left:4px solid {s_col};
-            border-radius:14px; padding:1.6rem 2rem; position:relative; overflow:hidden;">
+            border-radius:14px; position:relative; overflow:hidden;">
   <div style="position:absolute;top:-40px;right:-40px;width:150px;height:150px;
               background:radial-gradient(circle,{s_col}10 0%,transparent 70%);
               border-radius:50%;pointer-events:none;"></div>
@@ -460,8 +592,7 @@ if current_page == "🏠 Home":
         {r_lbl}
       </span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;
-                flex:2;min-width:280px;">
+    <div class="site-detail-grid" style="flex:2;min-width:280px;">
       <div>
         <div style="font-size:0.63rem;color:#334155;text-transform:uppercase;
                     letter-spacing:0.07em;margin-bottom:0.25rem;">Environment</div>
@@ -590,12 +721,12 @@ if current_page == "🏠 Home":
                             nav_to("🧬 Biofilm & Synergy")
 
     else:
-        st.markdown('<div style="padding:1rem 2rem;">', unsafe_allow_html=True)
+        st.markdown('<div class="page-content-wrapper" style="padding-top:1rem;">', unsafe_allow_html=True)
         st.warning("⚠️ No pipeline data found. Run `python pipeline/main.py` to generate data.")
         st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown("""
-<div style="border-top:1px solid #111827;margin:3rem 2rem 0;padding:1.4rem 0;
+<div class="site-footer" style="border-top:1px solid #111827;padding:1.4rem 0;
             text-align:center;font-size:0.73rem;">
   <span style="color:#1e293b;">Built with </span>
   <strong style="color:#2d3a4a;">Python · Streamlit · Plotly · Leaflet.js · Cytoscape.js</strong>
@@ -613,7 +744,7 @@ elif current_page == "🗺️ Map Atlas":
                 unsafe_allow_html=True)
 
     if not amr_results:
-        st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+        st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
         st.error("No data found.")
         st.markdown('</div>', unsafe_allow_html=True)
     else:
@@ -681,7 +812,7 @@ elif current_page == "📊 Resistance":
     st.markdown('<div class="section-head"><h2>📊 AMR Resistance Profiles</h2>'
                 '<p>S/I/R heatmaps · MAR distributions · resistance frequency · statistical tests</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
     sel_sites, sel_abx, sel_genera, mar_range, filtered, scm = render_filters()
 
@@ -777,7 +908,7 @@ elif current_page == "📈 Dose-Response":
     st.markdown('<div class="section-head"><h2>📈 Sigmoidal Dose-Response Curves</h2>'
                 '<p>4-Parameter Logistic fits for broth microdilution OD₆₀₀ data · IC₅₀ and MIC₉₀ annotations</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
     if not curves_data:
         st.error("No dose-response data. Run the pipeline first.")
@@ -846,7 +977,7 @@ elif current_page == "🧬 Biofilm & Synergy":
     st.markdown('<div class="section-head"><h2>🧬 Biofilm Capacity & Synergy Assays</h2>'
                 '<p>Spearman correlation OD₅₇₀ vs MAR · Stepanovic classification · FIC checkerboard matrices</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
     scm = {site_names.get(k, k): v for k, v in SITE_COLORS.items()}
     col1, col2 = st.columns(2, gap="large")
@@ -923,7 +1054,7 @@ elif current_page == "💻 In Silico":
     st.markdown('<div class="section-head"><h2>💻 In Silico Genotype–Phenotype Concordance</h2>'
                 '<p>NCBI resistance gene predictions mapped against wet-lab disk-diffusion phenotypes</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
     if not insilico_data:
         st.error("No in silico data found.")
@@ -989,7 +1120,7 @@ elif current_page == "📥 Contribute":
     st.markdown('<div class="section-head"><h2>📥 Researcher AMR Contribution Portal</h2>'
                 '<p>Submit environmental isolate disk-diffusion data with CLSI geographic boundary validation</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div style="padding:0 2rem;">', unsafe_allow_html=True)
+    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
     col1, col2 = st.columns([1, 1], gap="large")
 
