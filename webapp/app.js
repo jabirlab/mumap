@@ -5,6 +5,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     initNavigation();
+    initMobileMenu();
     initTimestampBadge();
     initFooter();
 });
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function initNavigation() {
     const currentPath = window.location.pathname;
     const navLinks = document.querySelectorAll(".nav-links .nav-item");
+    const drawerLinks = document.querySelectorAll(".nav-drawer .nav-drawer-link");
     
     let matched = false;
     navLinks.forEach(item => {
@@ -34,6 +36,47 @@ function initNavigation() {
     // Fallback: If no pages matched, default to index.html (Map page)
     if (!matched && navLinks.length > 0) {
         navLinks[0].classList.add("active");
+    }
+
+    // Sync active state for mobile drawer links
+    drawerLinks.forEach(link => {
+        const href = link.getAttribute("href");
+        if (currentPath.endsWith(href) || (currentPath.endsWith("/") && href === "index.html") || (!matched && href === "index.html")) {
+            link.classList.add("active");
+        } else {
+            link.classList.remove("active");
+        }
+    });
+}
+
+/**
+ * Initializes the mobile hamburger menu toggle.
+ */
+function initMobileMenu() {
+    const hamburger = document.getElementById('nav-hamburger');
+    const drawer = document.getElementById('nav-drawer');
+    const backdrop = document.getElementById('nav-backdrop');
+
+    if (hamburger && drawer && backdrop) {
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            drawer.classList.toggle('active');
+            backdrop.classList.toggle('active');
+            
+            if (drawer.classList.contains('active')) {
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+        backdrop.addEventListener('click', toggleMobileMenu);
+
+        const drawerLinks = drawer.querySelectorAll('.nav-drawer-link');
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
     }
 }
 
