@@ -41,10 +41,10 @@ Our CI/CD pipeline automated workflow will validate your submission before mergi
 1. **Fork** the [MUMAP GitHub Repository](https://github.com/jabirlab/mumap).
 2. Create a new staging branch:
    ```bash
-   git checkout -b contribution/jabirlab
+   git checkout -b contribution/your_name
    ```
 3. Prepare your contribution CSV file. You can fill out the form on our interactive [Submit Data](https://jabirlab.github.io/mumap/submit.html) portal and download your validated file.
-4. Save the CSV file inside the `data/contributions/` folder. Name it using the convention: `contribution_[jabirlab].csv`.
+4. Save the CSV file inside the `data/contributions/` folder. Name it using the convention: `contribution_[your_name].csv`.
 5. Push your branch and open a **Pull Request (PR)** against the `main` branch.
 6. The automated **Contribution Validator GitHub Action** will run:
    - If validations pass: The PR will be flagged for merge.
