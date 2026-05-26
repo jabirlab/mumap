@@ -599,7 +599,7 @@ if current_page == "🏠 Home":
             text-align:center;font-size:0.73rem;">
   <span style="color:#1e293b;">Built with </span>
   <strong style="color:#2d3a4a;">Python · Streamlit · Plotly · Leaflet.js · Cytoscape.js</strong>
-  <span style="color:#1e293b;"> &nbsp;·&nbsp; MIT Open Source &nbsp;·&nbsp; KC College Mumbai &nbsp;·&nbsp; 2025</span>
+  <span style="color:#1e293b;"> &nbsp;·&nbsp; MIT Open Source &nbsp;·&nbsp; KC College Mumbai &nbsp;·&nbsp; 2026</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1057,7 +1057,7 @@ elif current_page == "📥 Contribute":
                                 placeholder="Enter password to approve")
             ba, bb = st.columns(2)
             if ba.button("✅ Approve & Merge", use_container_width=True):
-                if pwd == "mumap2025":
+                if pwd == "mumap2026":
                     st.success(f"✅ Merged {n} record(s)!")
                     st.session_state.pending_queue = []
                     st.rerun()
