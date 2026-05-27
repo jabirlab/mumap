@@ -140,11 +140,8 @@ html, body {
 [data-testid="collapsedControl"] { display: none !important; }
 header[data-testid="stHeader"] { display: none !important; }
 
-/* By default, hide the mobile selection engine on widescreen desktops */
-div[data-testid="stElementContainer"]:has(.mobile-only-trigger) {
-    display: none !important;
-}
-div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testid="stElementContainer"] {
+/* By default, hide the mobile nav panel on widescreen desktops */
+div[data-testid="stElementContainer"]:has(.mobile-nav-panel) {
     display: none !important;
 }
 
@@ -153,16 +150,9 @@ div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testi
     .nav-links, .nav-badge {
         display: none !important;
     }
-    .mobile-home-btn {
-        display: none !important;
-    }
-    /* Surface the mobile interactive selector dropdown layout cleanly */
-    div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testid="stElementContainer"] {
+    /* Show the mobile nav panel on mobile */
+    div[data-testid="stElementContainer"]:has(.mobile-nav-panel) {
         display: block !important;
-        padding: 10px 1rem;
-        background: #111827;
-        border-bottom: 1px solid #1e2d4a;
-        margin-bottom: 1rem;
     }
     /* Stacking columns on mobile device viewports */
     div[data-testid="column"] {
@@ -179,30 +169,77 @@ html, body, [data-testid="stAppViewContainer"] {
 [data-testid="stAppViewContainer"] > .main { background: #070d1a; padding-top: 0 !important; }
 .block-container { padding: 0 !important; max-width: 100% !important; }
 
-/* Premium mobile dropdown list styling */
-div[data-baseweb="menu"] {
-    background: #0f172a !important;
-    border: 1px solid #1e2d4a !important;
-    border-radius: 12px !important;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
-    max-height: 400px !important;
+/* ── Mobile navigation toggle menu ── */
+.mobile-nav-panel {
+    padding: 0 1rem 0.5rem;
+    background: #111827;
+    border-bottom: 1px solid #1e2d4a;
+    margin-bottom: 0.5rem;
 }
-div[data-baseweb="menu"] ul {
-    background: #0f172a !important;
-    max-height: 400px !important;
-    padding: 6px !important;
+.mobile-nav-toggle {
+    border: none;
+    outline: none;
 }
-div[data-baseweb="menu"] li {
-    font-size: 0.9rem !important;
-    border-radius: 8px !important;
-    padding: 8px 12px !important;
-    transition: all 0.2s ease !important;
-    color: #94a3b8 !important;
+.mobile-nav-toggle summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #1e2d4a;
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: all 0.2s ease;
+    user-select: none;
 }
-div[data-baseweb="menu"] li:hover,
-div[data-baseweb="menu"] li[aria-selected="true"] {
-    background: rgba(0, 212, 255, 0.12) !important;
-    color: #00d4ff !important;
+.mobile-nav-toggle summary::-webkit-details-marker { display: none; }
+.mobile-nav-toggle summary::after {
+    content: '▼';
+    font-size: 0.7rem;
+    color: #64748b;
+    transition: transform 0.25s ease;
+}
+.mobile-nav-toggle[open] summary::after {
+    transform: rotate(180deg);
+    color: #00d4ff;
+}
+.mobile-nav-toggle summary:hover {
+    background: rgba(15, 23, 42, 1);
+    border-color: rgba(0, 212, 255, 0.3);
+}
+.mobile-nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 0.5rem;
+    padding: 0.4rem;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 10px;
+    border: 1px solid #1a2840;
+}
+.mobile-nav-item {
+    display: block;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    color: #94a3b8;
+    text-decoration: none !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.mobile-nav-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    text-decoration: none !important;
+}
+.mobile-nav-item.active {
+    background: rgba(0, 212, 255, 0.12);
+    color: #00d4ff;
+    font-weight: 600;
 }
 
 /* Nav */
@@ -384,24 +421,23 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # 3. GENERATE MOBILE COLLAPSIBLE DROPDOWN (ONLY SHOWS ON MOBILE VIEWS)
-# Use a native styled layout container block at the top of the file layout structure
-with st.container():
-    st.markdown('<div class="mobile-only-trigger"></div>', unsafe_allow_html=True)
-    
-    # Render a responsive structural selection block that changes the view dynamically
-    mobile_select = st.selectbox(
-        "📱 Navigate MUMAP Platform Sections:",
-        options=PAGES,
-        index=PAGES.index(st.session_state.page),
-        key="mobile_nav_selector",
-        label_visibility="collapsed"
-    )
-    
-    # Process route update if changed by mobile navigation selection
-    if mobile_select != st.session_state.page:
-        st.session_state.page = mobile_select
-        st.query_params["nav"] = mobile_select.split()[-1].lower()
-        st.rerun()
+# Custom HTML details/summary menu — avoids BaseWeb selectbox auto-scroll bug
+_cur = st.session_state.page
+_nav_items = "".join(
+    f'<a href="?nav={p.split()[-1].lower()}" target="_self" '
+    f'class="mobile-nav-item {"active" if _cur == p else ""}">{p}</a>'
+    for p in PAGES
+)
+st.markdown(f'''
+<div class="mobile-nav-panel">
+  <details class="mobile-nav-toggle">
+    <summary>{_cur}</summary>
+    <nav class="mobile-nav-menu">
+      {_nav_items}
+    </nav>
+  </details>
+</div>
+''', unsafe_allow_html=True)
 
 current_page = st.session_state.page
 
