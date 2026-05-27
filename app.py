@@ -1137,7 +1137,7 @@ elif current_page == "📥 Contribute":
             
             r3, r4 = st.columns(2)
             sub_email = r3.text_input("Email *", placeholder="researcher@hsnc.edu.in", key="sub_email")
-            sub_pat = r4.text_input("GitHub Token (PAT) *", type="password", placeholder="ghp_...", help="Generate a token with 'repo' scope at github.com to push directly.", key="sub_pat")
+            sub_pat = r4.text_input("GitHub Token (PAT) (Optional)", type="password", placeholder="ghp_...", help="Optional. Enter a token to automatically push and open a Pull Request. If skipped, files are saved locally.", key="sub_pat")
             
             st.divider()
             st.markdown("**Sampling Site**")
@@ -1161,13 +1161,12 @@ elif current_page == "📥 Contribute":
             val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg", key="val_SXT")
             val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg", key="val_MEM")
             sub_notes = st.text_area("Field Notes", key="sub_notes")
-            submitted = st.form_submit_button("🚀 Submit Contribution to GitHub", use_container_width=True)
+            submitted = st.form_submit_button("🚀 Submit Contribution", use_container_width=True)
             if submitted:
                 errors = []
                 if not sub_name.strip(): errors.append("Researcher name required.")
                 if not sub_site.strip(): errors.append("Site name required.")
                 if "@" not in sub_email or "." not in sub_email: errors.append("Valid email required.")
-                if not sub_pat.strip(): errors.append("GitHub Personal Access Token (PAT) is required for secure automated push.")
                 if errors:
                     for e in errors:
                         st.error(f"❌ {e}")
@@ -1205,7 +1204,15 @@ elif current_page == "📥 Contribute":
                         csv_path = os.path.join(contributions_dir, csv_filename)
                         df.to_csv(csv_path, index=False)
                         
+                        csv_content = df.to_csv(index=False)
+                        
                         relative_csv_path = os.path.join("data", "contributions", csv_filename)
+                        
+                        # If no token is provided, skip Git automation and save locally
+                        if not sub_pat.strip():
+                            st.session_state.local_saved = csv_filename
+                            st.session_state.local_csv_data = csv_content
+                            st.rerun()
                         
                         # Git automated sequence
                         git_logs = []
@@ -1256,12 +1263,8 @@ elif current_page == "📥 Contribute":
                                 else:
                                     # 4. Push to remote
                                     git_logs.append(f"🔄 Pushing branch {branch_name} to remote origin...")
-                                    if sub_pat.strip():
-                                        # Use the PAT token for authentication
-                                        push_url = f"https://{sub_pat.strip()}@github.com/jabirlab/mumap.git"
-                                        res4 = subprocess.run(["git", "push", push_url, branch_name], capture_output=True, text=True, cwd=os.getcwd())
-                                    else:
-                                        res4 = subprocess.run(["git", "push", "origin", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                    push_url = f"https://{sub_pat.strip()}@github.com/jabirlab/mumap.git"
+                                    res4 = subprocess.run(["git", "push", push_url, branch_name], capture_output=True, text=True, cwd=os.getcwd())
                                     
                                     if res4.returncode != 0:
                                         git_ok = False
@@ -1286,10 +1289,11 @@ elif current_page == "📥 Contribute":
                             st.session_state.git_logs = git_logs
                             st.rerun()
                         else:
-                            st.error("❌ Failed to complete Git automation. See log details.")
-                            with st.expander("🛠️ Git Error Logs"):
-                                for log in git_logs:
-                                    st.code(log)
+                            # Push failed (e.g. 403 or other git errors). Instead of failing completely, save locally!
+                            st.session_state.local_saved = csv_filename
+                            st.session_state.local_csv_data = csv_content
+                            st.session_state.git_logs = git_logs
+                            st.rerun()
                     except Exception as ex:
                         st.error(f"❌ Error during submission: {str(ex)}")
 
@@ -1331,6 +1335,43 @@ elif current_page == "📥 Contribute":
                 if "git_logs" in st.session_state:
                     del st.session_state.git_logs
                 st.rerun()
+                
+        elif "local_saved" in st.session_state:
+            # Check if there were any push failures
+            if "git_logs" in st.session_state and st.session_state.git_logs:
+                st.warning("⚠️ GitHub Push Failed or Skipped")
+            else:
+                st.info("💾 Saved Locally")
+                
+            st.success(f"Isolate data successfully saved in the repository under: `data/contributions/{st.session_state.local_saved}`")
+            
+            # Offer download button
+            st.download_button(
+                label="📥 Download Staged CSV File",
+                data=st.session_state.local_csv_data,
+                file_name=st.session_state.local_saved,
+                mime="text/csv",
+                use_container_width=True
+            )
+            
+            st.markdown("""
+            **What to do next?**
+            - **For Contributors**: You can download the staged CSV file above and manually upload/email it to the project maintainers.
+            - **For Maintainers**: You can commit and push this file from your command line terminal.
+            """)
+            
+            if "git_logs" in st.session_state and st.session_state.git_logs:
+                with st.expander("🛠️ Git Execution Logs", expanded=True):
+                    for log in st.session_state.git_logs:
+                        st.code(log)
+                        
+            if st.button("🔄 Submit Another Record", use_container_width=True):
+                del st.session_state.local_saved
+                if "local_csv_data" in st.session_state:
+                    del st.session_state.local_csv_data
+                if "git_logs" in st.session_state:
+                    del st.session_state.git_logs
+                st.rerun()
         else:
             st.info("💡 Staged submissions are now integrated directly with Git. "
                     "When you submit a record on the left, the app automatically writes the CSV data locally, "
@@ -1341,5 +1382,6 @@ elif current_page == "📥 Contribute":
             - **No local admin passwords** needed anymore!
             - Automatically triggers your **automated testing workflows** on GitHub.
             - Allows transparent tracking of contributions via pull requests.
+            - **Anyone can submit** locally without credentials—data is stored as a CSV in your workspace.
             """)
     st.markdown('</div>', unsafe_allow_html=True)
