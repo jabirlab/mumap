@@ -905,7 +905,7 @@ elif current_page == "🗺️ Map Atlas":
                         color=col, fill=True, fill_color=col,
                         fill_opacity=0.45, weight=2.5,
                     ).add_to(m)
-                st_folium(m, use_container_width=True, height=450, returned_objects=[])
+                st_folium(m, use_container_width=True, height=560, returned_objects=[])
             except ImportError:
                 st.info("ℹ️ `streamlit-folium` not installed — showing Plotly fallback.")
                 md = [{"Site": amr_results["site_stats"][c]["site_name"],
@@ -918,7 +918,7 @@ elif current_page == "🗺️ Map Atlas":
                 fig = px.scatter_mapbox(mdf, lat="Lat", lon="Lon", hover_name="Site",
                                         color="MAR Index",
                                         color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
-                                        size="Isolates", size_max=40, zoom=11, height=450)
+                                        size="Isolates", size_max=40, zoom=11, height=500)
                 fig.update_layout(mapbox_style="carto-darkmatter", **DARK,
                                   margin=dict(l=0, r=0, t=30, b=0),
                                   coloraxis_colorbar=dict(
