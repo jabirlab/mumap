@@ -5,6 +5,7 @@ Science Honors Program · Jabir Hussain · KC College
 """
 
 import os
+import subprocess
 import base64
 import json
 import pandas as pd
