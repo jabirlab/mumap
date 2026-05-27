@@ -348,7 +348,7 @@ nav_links_html = "".join(
 # Add an intentional wrapper class '.desktop-only-nav' to separate the views
 st.markdown(f"""
 <div class="mumap-nav desktop-only-nav">
-  <div class="nav-logo">{logo_img_html}<span class="nav-brand">MUMAP</span></div>
+  <a href="?nav=home" target="_self" class="nav-logo" style="text-decoration:none; cursor:pointer; color:inherit;">{logo_img_html}<span class="nav-brand" style="cursor:pointer;">MUMAP</span></a>
   <div class="nav-links">{nav_links_html}</div>
   <span class="nav-badge">🦠 Mumbai AMR Atlas</span>
 </div>
@@ -1124,6 +1124,10 @@ elif current_page == "📥 Contribute":
                 '<p>Submit environmental isolate disk-diffusion data with CLSI geographic boundary validation</p></div>',
                 unsafe_allow_html=True)
     st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
+
+    # Prominent Back to Home Button for Mobile/Desktop ease of navigation
+    if st.button("⬅ Back to Home Dashboard", use_container_width=True):
+        nav_to("🏠 Home")
 
     col1, col2 = st.columns([1, 1], gap="large")
 
