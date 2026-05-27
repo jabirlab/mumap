@@ -1129,40 +1129,45 @@ elif current_page == "📥 Contribute":
 
     with col1:
         st.markdown("#### 📋 Submit New Isolate Record")
-        with st.form("submit_form", clear_on_submit=True):
-            st.markdown("**Researcher**")
+        with st.form("submit_form", clear_on_submit=False):
+            st.markdown("**Researcher & Authentication**")
             r1, r2 = st.columns(2)
-            sub_name  = r1.text_input("Full Name *", placeholder="Dr. A. P. Patil")
-            sub_inst  = r2.text_input("Institution", placeholder="HSNC University")
-            sub_email = st.text_input("Email *", placeholder="researcher@hsnc.edu.in")
+            sub_name  = r1.text_input("Full Name *", placeholder="Dr. A. P. Patil", key="sub_name")
+            sub_inst  = r2.text_input("Institution", placeholder="HSNC University", key="sub_inst")
+            
+            r3, r4 = st.columns(2)
+            sub_email = r3.text_input("Email *", placeholder="researcher@hsnc.edu.in", key="sub_email")
+            sub_pat = r4.text_input("GitHub Token (PAT) *", type="password", placeholder="ghp_...", help="Generate a token with 'repo' scope at github.com to push directly.", key="sub_pat")
+            
             st.divider()
             st.markdown("**Sampling Site**")
             s1, s2 = st.columns(2)
-            sub_site = s1.text_input("Site Name *", placeholder="Bandra Reclamation")
+            sub_site = s1.text_input("Site Name *", placeholder="Bandra Reclamation", key="sub_site")
             sub_env  = s2.selectbox("Environment", ["Urban sewage creek","Hospital effluent zone",
-                                                     "Coastal beach","Domestic canal","Industrial outfall"])
+                                                     "Coastal beach","Domestic canal","Industrial outfall"], key="sub_env")
             p1, p2 = st.columns(2)
-            sub_lat = p1.number_input("Latitude *", 18.85, 19.35, 19.04, 0.0001, "%.4f")
-            sub_lng = p2.number_input("Longitude *", 72.70, 73.15, 72.83, 0.0001, "%.4f")
+            sub_lat = p1.number_input("Latitude *", 18.85, 19.35, 19.04, 0.0001, "%.4f", key="sub_lat")
+            sub_lng = p2.number_input("Longitude *", 72.70, 73.15, 72.83, 0.0001, "%.4f", key="sub_lng")
             st.divider()
             st.markdown("**Kirby-Bauer Disk Diameters (mm)**")
             a1,a2,a3,a4 = st.columns(4)
-            val_AMP = a1.number_input("AMP", 6, 50, 18, help="Ampicillin 10µg")
-            val_CIP = a2.number_input("CIP", 6, 50, 22, help="Ciprofloxacin 5µg")
-            val_TET = a3.number_input("TET", 6, 50, 19, help="Tetracycline 30µg")
-            val_GEN = a4.number_input("GEN", 6, 50, 15, help="Gentamicin 10µg")
+            val_AMP = a1.number_input("AMP", 6, 50, 18, help="Ampicillin 10µg", key="val_AMP")
+            val_CIP = a2.number_input("CIP", 6, 50, 22, help="Ciprofloxacin 5µg", key="val_CIP")
+            val_TET = a3.number_input("TET", 6, 50, 19, help="Tetracycline 30µg", key="val_TET")
+            val_GEN = a4.number_input("GEN", 6, 50, 15, help="Gentamicin 10µg", key="val_GEN")
             a5,a6,a7,a8 = st.columns(4)
-            val_CHL = a5.number_input("CHL", 6, 50, 18, help="Chloramphenicol 30µg")
-            val_CTX = a6.number_input("CTX", 6, 50, 24, help="Cefotaxime 30µg")
-            val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg")
-            val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg")
-            sub_notes = st.text_area("Field Notes")
+            val_CHL = a5.number_input("CHL", 6, 50, 18, help="Chloramphenicol 30µg", key="val_CHL")
+            val_CTX = a6.number_input("CTX", 6, 50, 24, help="Cefotaxime 30µg", key="val_CTX")
+            val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg", key="val_SXT")
+            val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg", key="val_MEM")
+            sub_notes = st.text_area("Field Notes", key="sub_notes")
             submitted = st.form_submit_button("🚀 Submit Contribution to GitHub", use_container_width=True)
             if submitted:
                 errors = []
                 if not sub_name.strip(): errors.append("Researcher name required.")
                 if not sub_site.strip(): errors.append("Site name required.")
-                if "@" not in sub_email: errors.append("Valid email required.")
+                if "@" not in sub_email or "." not in sub_email: errors.append("Valid email required.")
+                if not sub_pat.strip(): errors.append("GitHub Personal Access Token (PAT) is required for secure automated push.")
                 if errors:
                     for e in errors:
                         st.error(f"❌ {e}")
@@ -1251,10 +1256,19 @@ elif current_page == "📥 Contribute":
                                 else:
                                     # 4. Push to remote
                                     git_logs.append(f"🔄 Pushing branch {branch_name} to remote origin...")
-                                    res4 = subprocess.run(["git", "push", "origin", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                    if sub_pat.strip():
+                                        # Use the PAT token for authentication
+                                        push_url = f"https://{sub_pat.strip()}@github.com/jabirlab/mumap.git"
+                                        res4 = subprocess.run(["git", "push", push_url, branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                    else:
+                                        res4 = subprocess.run(["git", "push", "origin", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                    
                                     if res4.returncode != 0:
                                         git_ok = False
-                                        git_logs.append(f"❌ Failed push: {res4.stderr}")
+                                        err_msg = res4.stderr
+                                        if sub_pat.strip():
+                                            err_msg = err_msg.replace(sub_pat.strip(), "ghp_REDACTED")
+                                        git_logs.append(f"❌ Failed push: {err_msg}")
                                         # Clean up commit
                                         subprocess.run(["git", "reset", "--soft", "HEAD~1"], capture_output=True, text=True, cwd=os.getcwd())
                                         subprocess.run(["git", "restore", "--staged", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
