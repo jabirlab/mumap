@@ -45,9 +45,11 @@ DARK = dict(
     template="plotly_dark",
     paper_bgcolor="rgba(10,15,30,0)",
     plot_bgcolor="rgba(15,23,42,0.6)",
-    font=dict(family="'Inter','Segoe UI',sans-serif", color="#e2e8f0", size=13),
-    margin=dict(l=20, r=20, t=50, b=20),
+    font=dict(family="'Inter','Segoe UI',sans-serif", color="#e2e8f0", size=12),
+    margin=dict(l=40, r=40, t=60, b=40),
+    autosize=True,
 )
+PLOTLY_CONFIG = dict(responsive=True, displayModeBar=False)
 PAGES = [
     "🏠 Home", "🗺️ Map Atlas", "📊 Resistance",
     "📈 Dose-Response", "🧬 Biofilm & Synergy", "💻 In Silico", "📥 Contribute",
@@ -324,13 +326,13 @@ hr { border-color:#111827 !important; }
 }
 
 /* Section head */
-.section-head { padding:1.5rem 2rem 0.5rem; }
-.section-head h2 { font-size:1.4rem; font-weight:800; color:#e2e8f0; margin:0 0 0.25rem; }
-.section-head p  { font-size:0.84rem; color:#475569; margin:0; }
+.section-head { padding: 1.5rem 2.5rem 0.5rem; }
+.section-head h2 { font-size: 1.4rem; font-weight: 800; color: #e2e8f0; margin: 0 0 0.25rem; }
+.section-head p  { font-size: 0.84rem; color: #475569; margin: 0; line-height: 1.5; }
 
 /* Responsive classes */
 .page-content-wrapper {
-    padding: 0 2rem;
+    padding: 0 2.5rem;
 }
 .home-hero {
     padding: 3.8rem 2rem 2.5rem;
@@ -363,7 +365,7 @@ hr { border-color:#111827 !important; }
 
 @media (max-width: 768px) {
     .page-content-wrapper {
-        padding: 0 0.8rem !important;
+        padding: 0 1rem !important;
     }
     .home-hero {
         padding: 2.5rem 1rem 1.5rem !important;
@@ -393,6 +395,36 @@ hr { border-color:#111827 !important; }
     }
     .site-detail-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive Plotly chart containers */
+[data-testid="stPlotlyChart"] {
+    padding: 0 0.5rem;
+}
+[data-testid="stPlotlyChart"] > div {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Responsive metric cards on mobile */
+@media (max-width: 768px) {
+    [data-testid="stPlotlyChart"] {
+        padding: 0 0.25rem;
+    }
+    div[data-testid="metric-container"] {
+        padding: 0.6rem 0.8rem !important;
+    }
+    div[data-testid="metric-container"] [data-testid="stMetricValue"] {
+        font-size: 1.3rem !important;
+    }
+    /* Prevent text overflow in expanders */
+    [data-testid="stExpander"] {
+        overflow-x: hidden !important;
+    }
+    [data-testid="stExpander"] p, [data-testid="stExpander"] span {
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
     }
 }
 </style>
@@ -718,12 +750,16 @@ if current_page == "🏠 Home":
                                      color="Resistant (%)",
                                      color_continuous_scale=["#2db88a", "#ffb347", "#ff4d6d"],
                                      range_color=[0, 100], text="Resistant (%)")
-                        fig.update_traces(texttemplate="%{text}%", textposition="outside",
-                                          marker_line_width=0)
-                        fig.update_layout(**DARK, height=300, showlegend=False,
-                                          yaxis_range=[0, 122],
-                                          coloraxis_showscale=False, title=None)
-                        st.plotly_chart(fig, use_container_width=True)
+                        fig.update_traces(texttemplate="%{text:.0f}%", textposition="outside",
+                                          marker_line_width=0, textfont_size=9)
+                        fig.update_layout(**DARK, height=340, showlegend=False,
+                                          yaxis_range=[0, 125],
+                                          coloraxis_showscale=False, title=None,
+                                          xaxis_tickangle=-45,
+                                          xaxis_tickfont_size=10,
+                                          yaxis_tickfont_size=10)
+                        st.plotly_chart(fig, use_container_width=True,
+                                        config=PLOTLY_CONFIG)
 
                     with c2:
                         st.markdown("**MAR Index Distribution**")
@@ -731,12 +767,19 @@ if current_page == "🏠 Home":
                         fig = px.histogram(pd.DataFrame({"MAR Index": mv}), x="MAR Index",
                                            nbins=10, color_discrete_sequence=[s_col])
                         fig.add_vline(x=0.2, line_dash="dash", line_color="#ffb347",
-                                      annotation_text="0.2")
+                                      annotation_text="0.2",
+                                      annotation_font_size=10,
+                                      annotation_font_color="#ffb347")
                         fig.add_vline(x=0.5, line_dash="dot", line_color="#ff4d6d",
-                                      annotation_text="0.5")
-                        fig.update_layout(**DARK, height=300, title=None,
-                                          xaxis_title="MAR Index", yaxis_title="Count")
-                        st.plotly_chart(fig, use_container_width=True)
+                                      annotation_text="0.5",
+                                      annotation_font_size=10,
+                                      annotation_font_color="#ff4d6d")
+                        fig.update_layout(**DARK, height=340, title=None,
+                                          xaxis_title="MAR Index", yaxis_title="Count",
+                                          xaxis_tickfont_size=10,
+                                          yaxis_tickfont_size=10)
+                        st.plotly_chart(fig, use_container_width=True,
+                                        config=PLOTLY_CONFIG)
 
                     with c3:
                         st.markdown("**Genus Composition**")
@@ -749,9 +792,16 @@ if current_page == "🏠 Home":
                             color_discrete_sequence=["#2db88a","#00d4ff","#a78bfa",
                                                      "#ffb347","#ff4d6d","#00ff9d"]
                         )
-                        fig.update_traces(textposition="outside", textinfo="label+percent")
-                        fig.update_layout(**DARK, height=300, showlegend=False, title=None)
-                        st.plotly_chart(fig, use_container_width=True)
+                        fig.update_traces(textposition="inside", textinfo="percent",
+                                          textfont_size=10)
+                        fig.update_layout(**DARK, height=340, title=None,
+                                          showlegend=True,
+                                          legend=dict(orientation='h', yanchor='bottom',
+                                                      y=-0.25, xanchor='center', x=0.5,
+                                                      font=dict(size=10)),
+                                          margin=dict(l=20, r=20, t=30, b=60))
+                        st.plotly_chart(fig, use_container_width=True,
+                                        config=PLOTLY_CONFIG)
 
                     # S/I/R Table
                     st.markdown("**Isolate S/I/R Susceptibility Table**")
@@ -855,7 +905,7 @@ elif current_page == "🗺️ Map Atlas":
                         color=col, fill=True, fill_color=col,
                         fill_opacity=0.45, weight=2.5,
                     ).add_to(m)
-                st_folium(m, use_container_width=True, height=560, returned_objects=[])
+                st_folium(m, use_container_width=True, height=450, returned_objects=[])
             except ImportError:
                 st.info("ℹ️ `streamlit-folium` not installed — showing Plotly fallback.")
                 md = [{"Site": amr_results["site_stats"][c]["site_name"],
@@ -868,9 +918,16 @@ elif current_page == "🗺️ Map Atlas":
                 fig = px.scatter_mapbox(mdf, lat="Lat", lon="Lon", hover_name="Site",
                                         color="MAR Index",
                                         color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
-                                        size="Isolates", size_max=40, zoom=11, height=560)
-                fig.update_layout(mapbox_style="carto-darkmatter", **DARK)
-                st.plotly_chart(fig, use_container_width=True)
+                                        size="Isolates", size_max=40, zoom=11, height=450)
+                fig.update_layout(mapbox_style="carto-darkmatter", **DARK,
+                                  margin=dict(l=0, r=0, t=30, b=0),
+                                  coloraxis_colorbar=dict(
+                                      len=0.6, thickness=15,
+                                      title_font_size=11,
+                                      tickfont_size=10,
+                                      y=0.5))
+                st.plotly_chart(fig, use_container_width=True,
+                                config=PLOTLY_CONFIG)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -897,8 +954,10 @@ elif current_page == "📊 Resistance":
                           annotation_text="Krumperman 0.2")
             fig.add_hline(y=0.5, line_dash="dot", line_color="#ffb347",
                           annotation_text="MDR 0.5")
-            fig.update_layout(**DARK, showlegend=False, title=None)
-            st.plotly_chart(fig, use_container_width=True)
+            fig.update_layout(**DARK, height=380, showlegend=False, title=None,
+                              xaxis_tickangle=-45)
+            st.plotly_chart(fig, use_container_width=True,
+                            config={'responsive': True, 'displayModeBar': False})
 
         with col2:
             st.markdown("#### Resistance Frequency by Antibiotic")
@@ -914,8 +973,14 @@ elif current_page == "📊 Resistance":
                              barmode="group", color_discrete_map=scm)
                 fig.add_hline(y=50, line_dash="dash", line_color="#ff4d6d",
                               annotation_text="50%")
-                fig.update_layout(**DARK, yaxis_range=[0, 110], title=None)
-                st.plotly_chart(fig, use_container_width=True)
+                fig.update_layout(**DARK, height=380, yaxis_range=[0, 110], title=None,
+                                  bargap=0.15, bargroupgap=0.08,
+                                  xaxis_tickangle=-45,
+                                  legend=dict(orientation='h', yanchor='bottom',
+                                              y=-0.35, xanchor='center', x=0.5,
+                                              font=dict(size=10)))
+                st.plotly_chart(fig, use_container_width=True,
+                                config={'responsive': True, 'displayModeBar': False})
 
         st.markdown("#### S/I/R Susceptibility Matrix")
         hmap = []
@@ -930,12 +995,15 @@ elif current_page == "📊 Resistance":
             fig = px.imshow(hdf[cp],
                             color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
                             zmin=0, zmax=1, aspect="auto",
-                            height=max(280, len(hmap)*9+60),
+                            height=min(450, max(280, len(hmap)*9+60)),
                             labels=dict(color="S/I/R"))
+            fig.update_traces(xgap=2, ygap=1)
             fig.update_coloraxes(colorbar=dict(tickvals=[0,0.5,1],
                                                ticktext=["R","I","S"], len=0.5))
-            fig.update_layout(**DARK, title=f"S/I/R Matrix ({len(hmap)} isolates)")
-            st.plotly_chart(fig, use_container_width=True)
+            fig.update_layout(**DARK, title=f"S/I/R Matrix ({len(hmap)} isolates)",
+                              xaxis_tickangle=-45)
+            st.plotly_chart(fig, use_container_width=True,
+                            config={'responsive': True, 'displayModeBar': False})
 
         st.divider()
         with st.expander("📐 Statistical Validation (Kruskal-Wallis & Chi-Square)", expanded=False):
@@ -1029,12 +1097,15 @@ elif current_page == "📈 Dose-Response":
             fig.add_vline(x=curve["mic"], line_dash="dot", line_color="#ffb347",
                           annotation_text=f"MIC₉₀ {curve['mic']:.2f}",
                           annotation_position="top left")
-            fig.update_layout(**DARK, height=490, xaxis_type="log",
+            fig.update_layout(**DARK, height=420, xaxis_type="log",
                               xaxis_title="Antibiotic Concentration (µg/mL, log)",
                               yaxis_title="Growth Inhibition (%)", yaxis_range=[-5, 110],
-                              legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+                              legend=dict(orientation='h', yanchor='bottom',
+                                          y=-0.25, xanchor='center', x=0.5,
+                                          font=dict(size=10)),
                               title=f"{selected_iso} · {curve['genus']} · {selected_drug}")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True,
+                            config={'responsive': True, 'displayModeBar': False})
     st.markdown('</div>', unsafe_allow_html=True)
 
 
@@ -1070,17 +1141,23 @@ elif current_page == "🧬 Biofilm & Synergy":
                 fig = px.scatter(bdf, x="MAR Index", y="Biofilm OD₅₇₀",
                                  color="Site", hover_name="Isolate",
                                  color_discrete_map=scm)
-            fig.update_layout(**DARK, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})")
-            st.plotly_chart(fig, use_container_width=True)
+            fig.update_layout(**DARK, height=400, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})",
+                              legend=dict(orientation='h', yanchor='bottom', y=-0.25,
+                                          xanchor='center', x=0.5, font=dict(size=10)))
+            st.plotly_chart(fig, use_container_width=True,
+                            config={'responsive': True, 'displayModeBar': False})
 
             cc = bdf["Class"].value_counts().reset_index()
             cc.columns = ["Class", "Count"]
             fig2 = px.pie(cc, names="Class", values="Count", hole=0.55,
                           color_discrete_sequence=["#2db88a","#00d4ff","#ffb347","#ff4d6d"])
-            fig2.update_layout(**DARK, height=300,
-                               title="Stepanovic Classification", showlegend=True)
-            fig2.update_layout(margin=dict(t=50, b=10, l=10, r=10))
-            st.plotly_chart(fig2, use_container_width=True)
+            fig2.update_layout(**DARK, height=320,
+                               title="Stepanovic Classification", showlegend=True,
+                               legend=dict(orientation='h', yanchor='bottom', y=-0.25,
+                                           xanchor='center', x=0.5, font=dict(size=10)))
+            fig2.update_layout(margin=dict(t=50, b=40, l=10, r=10))
+            st.plotly_chart(fig2, use_container_width=True,
+                            config={'responsive': True, 'displayModeBar': False})
 
     with col2:
         st.markdown("#### FIC Synergy Checkerboard")
@@ -1096,12 +1173,16 @@ elif current_page == "🧬 Biofilm & Synergy":
             fig = px.imshow(pivot, labels=dict(x="Drug Pair", y="Isolate", color="FIC"),
                             color_continuous_scale=["#00d4ff","#f8fafc","#ff4d6d"],
                             zmin=0.5, zmax=2.5, aspect="auto")
+            fig.update_traces(xgap=2, ygap=2)
             fig.update_coloraxes(colorbar=dict(tickvals=[0.5,1.0,2.0],
                                                ticktext=["Synergy","Additive","Antagonism"],
                                                len=0.6))
-            fig.update_layout(**DARK, height=420,
-                              title="FIC Index (< 0.5 Synergy · 0.5–1 Additive · > 2 Antagonism)")
-            st.plotly_chart(fig, use_container_width=True)
+            fig.update_layout(**DARK, height=400,
+                              title="FIC Index (< 0.5 Synergy · 0.5–1 Additive · > 2 Antagonism)",
+                              xaxis=dict(tickangle=-45, tickfont=dict(size=10)),
+                              yaxis=dict(tickfont=dict(size=10)))
+            st.plotly_chart(fig, use_container_width=True,
+                            config={'responsive': True, 'displayModeBar': False})
 
             if "Interaction" in syn_df.columns:
                 idf = syn_df.groupby(["Drug Pair","Interaction"]).size().reset_index(name="n")
@@ -1109,9 +1190,13 @@ elif current_page == "🧬 Biofilm & Synergy":
                               color_discrete_map={"Synergy":"#2db88a","Additive":"#00d4ff",
                                                   "Antagonism":"#ff4d6d","—":"#475569"},
                               barmode="stack")
-                fig2.update_layout(**DARK, height=280, title="Interaction Class Summary",
-                                   yaxis_title="Isolate Count")
-                st.plotly_chart(fig2, use_container_width=True)
+                fig2.update_layout(**DARK, height=300, title="Interaction Class Summary",
+                                   yaxis_title="Isolate Count",
+                                   legend=dict(orientation='h', yanchor='bottom', y=-0.3,
+                                               xanchor='center', x=0.5, font=dict(size=10)),
+                                   xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
+                st.plotly_chart(fig2, use_container_width=True,
+                                config={'responsive': True, 'displayModeBar': False})
     st.markdown('</div>', unsafe_allow_html=True)
 
 
@@ -1151,8 +1236,10 @@ elif current_page == "💻 In Silico":
                 fig = px.bar(sdf, x="Site", y="Match Rate (%)", color="Site",
                              color_discrete_map=SITE_COLORS, text="Match Rate (%)")
                 fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
-                fig.update_layout(**DARK, yaxis_range=[0, 115], showlegend=False)
-                st.plotly_chart(fig, use_container_width=True)
+                fig.update_layout(**DARK, height=400, yaxis_range=[0, 115], showlegend=False,
+                                  xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
+                st.plotly_chart(fig, use_container_width=True,
+                                config={'responsive': True, 'displayModeBar': False})
 
         with c2:
             st.markdown("#### Concordance by Genus")
@@ -1165,9 +1252,11 @@ elif current_page == "💻 In Silico":
                              color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
                              text="Match Rate (%)")
                 fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
-                fig.update_layout(**DARK, xaxis_range=[0, 115], showlegend=False,
-                                  coloraxis_showscale=False)
-                st.plotly_chart(fig, use_container_width=True)
+                fig.update_layout(**DARK, height=400, xaxis_range=[0, 115], showlegend=False,
+                                  coloraxis_showscale=False,
+                                  yaxis=dict(tickfont=dict(size=10)))
+                st.plotly_chart(fig, use_container_width=True,
+                                config={'responsive': True, 'displayModeBar': False})
 
         st.divider()
         with st.expander("🔍 Novel Mismatches — Phenotypic R without matching genotypic prediction",
