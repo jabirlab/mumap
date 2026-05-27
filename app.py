@@ -1235,7 +1235,12 @@ elif current_page == "📥 Contribute":
                                 # 3. Commit
                                 commit_msg = f"Add environmental isolate contribution from {sub_name}"
                                 git_logs.append(f"🔄 Committing: {commit_msg}")
-                                res3 = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True, cwd=os.getcwd())
+                                env = os.environ.copy()
+                                env["GIT_AUTHOR_NAME"] = sub_name
+                                env["GIT_AUTHOR_EMAIL"] = sub_email
+                                env["GIT_COMMITTER_NAME"] = sub_name
+                                env["GIT_COMMITTER_EMAIL"] = sub_email
+                                res3 = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True, cwd=os.getcwd(), env=env)
                                 if res3.returncode != 0:
                                     git_ok = False
                                     git_logs.append(f"❌ Failed commit: {res3.stderr}")
