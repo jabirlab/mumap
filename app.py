@@ -154,7 +154,7 @@ div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testi
         display: none !important;
     }
     .mobile-home-btn {
-        display: block !important;
+        display: none !important;
     }
     /* Surface the mobile interactive selector dropdown layout cleanly */
     div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testid="stElementContainer"] {
@@ -178,6 +178,32 @@ html, body, [data-testid="stAppViewContainer"] {
 }
 [data-testid="stAppViewContainer"] > .main { background: #070d1a; padding-top: 0 !important; }
 .block-container { padding: 0 !important; max-width: 100% !important; }
+
+/* Premium mobile dropdown list styling */
+div[data-baseweb="menu"] {
+    background: #0f172a !important;
+    border: 1px solid #1e2d4a !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
+    max-height: 400px !important;
+}
+div[data-baseweb="menu"] ul {
+    background: #0f172a !important;
+    max-height: 400px !important;
+    padding: 6px !important;
+}
+div[data-baseweb="menu"] li {
+    font-size: 0.9rem !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    transition: all 0.2s ease !important;
+    color: #94a3b8 !important;
+}
+div[data-baseweb="menu"] li:hover,
+div[data-baseweb="menu"] li[aria-selected="true"] {
+    background: rgba(0, 212, 255, 0.12) !important;
+    color: #00d4ff !important;
+}
 
 /* Nav */
 .mumap-nav {
@@ -354,7 +380,6 @@ st.markdown(f"""
   <a href="?nav=home" target="_self" class="nav-logo" style="text-decoration:none; cursor:pointer; color:inherit;">{logo_img_html}<span class="nav-brand" style="cursor:pointer;">MUMAP</span></a>
   <div class="nav-links">{nav_links_html}</div>
   <span class="nav-badge">🦠 Mumbai AMR Atlas</span>
-  <a href="?nav=home" target="_self" class="mobile-home-btn" style="margin-left:auto; text-decoration:none; font-size:1.35rem; display:none; padding:0.25rem 0.6rem; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); box-shadow:0 0 10px rgba(255,255,255,0.05); transition:all 0.2s ease;">🏠</a>
 </div>
 """, unsafe_allow_html=True)
 
