@@ -65,8 +65,10 @@ if query_param_page in URL_MAP:
 elif "page" not in st.session_state:
     st.session_state.page = "🏠 Home"
 
-if "pending_queue" not in st.session_state:
-    st.session_state.pending_queue = []
+if "pr_url" not in st.session_state:
+    st.session_state.pr_url = None
+if "git_logs" not in st.session_state:
+    st.session_state.git_logs = []
 
 # ═══════════════════════════════════════════════════════════════
 # HELPERS
@@ -1154,7 +1156,7 @@ elif current_page == "📥 Contribute":
             val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg")
             val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg")
             sub_notes = st.text_area("Field Notes")
-            submitted = st.form_submit_button("➕ Stage Contribution", use_container_width=True)
+            submitted = st.form_submit_button("🚀 Submit Contribution to GitHub", use_container_width=True)
             if submitted:
                 errors = []
                 if not sub_name.strip(): errors.append("Researcher name required.")
@@ -1164,38 +1166,160 @@ elif current_page == "📥 Contribute":
                     for e in errors:
                         st.error(f"❌ {e}")
                 else:
-                    st.session_state.pending_queue.append({
-                        "contributor": sub_name, "institution": sub_inst,
-                        "email": sub_email, "site": sub_site, "environment": sub_env,
-                        "latitude": sub_lat, "longitude": sub_lng,
-                        "date": datetime.now().strftime("%Y-%m-%d"),
-                        "AMP": val_AMP, "CIP": val_CIP, "TET": val_TET, "GEN": val_GEN,
-                        "CHL": val_CHL, "CTX": val_CTX, "SXT": val_SXT, "MEM": val_MEM,
-                        "notes": sub_notes,
-                    })
-                    st.success(f"✅ Record staged for **{sub_site}** by **{sub_name}**.")
+                    # Create the record matching exact validate_contribution.py headers
+                    record = {
+                        "contributor_name": [sub_name],
+                        "institution": [sub_inst],
+                        "email": [sub_email],
+                        "site_name": [sub_site],
+                        "latitude": [sub_lat],
+                        "longitude": [sub_lng],
+                        "collection_date": [datetime.now().strftime("%Y-%m-%d")],
+                        "environment_type": [sub_env],
+                        "AMP": [val_AMP],
+                        "CIP": [val_CIP],
+                        "TET": [val_TET],
+                        "GEN": [val_GEN],
+                        "CHL": [val_CHL],
+                        "CTX": [val_CTX],
+                        "SXT": [val_SXT],
+                        "MEM": [val_MEM]
+                    }
+                    
+                    try:
+                        import pandas as pd
+                        df = pd.DataFrame(record)
+                        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                        branch_name = f"contrib-{timestamp}"
+                        csv_filename = f"contribution_{timestamp}.csv"
+                        
+                        # Save the CSV locally
+                        contributions_dir = os.path.join(os.getcwd(), "data", "contributions")
+                        os.makedirs(contributions_dir, exist_ok=True)
+                        csv_path = os.path.join(contributions_dir, csv_filename)
+                        df.to_csv(csv_path, index=False)
+                        
+                        relative_csv_path = os.path.join("data", "contributions", csv_filename)
+                        
+                        # Git automated sequence
+                        git_logs = []
+                        git_ok = True
+                        
+                        # Determine current active branch
+                        original_branch = "mumap-full-stack-build"
+                        try:
+                            res = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True, cwd=os.getcwd())
+                            if res.returncode == 0 and res.stdout.strip():
+                                original_branch = res.stdout.strip()
+                        except Exception:
+                            pass
+                            
+                        # 1. Create and checkout new branch
+                        git_logs.append(f"🔄 Creating and checking out branch: {branch_name}")
+                        res1 = subprocess.run(["git", "checkout", "-b", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                        if res1.returncode != 0:
+                            git_ok = False
+                            git_logs.append(f"❌ Failed checkout: {res1.stderr}")
+                        else:
+                            # 2. Stage the CSV file
+                            git_logs.append(f"🔄 Staging file: {relative_csv_path}")
+                            res2 = subprocess.run(["git", "add", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
+                            if res2.returncode != 0:
+                                git_ok = False
+                                git_logs.append(f"❌ Failed staging: {res2.stderr}")
+                                # Clean up checkout
+                                subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
+                                subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                            else:
+                                # 3. Commit
+                                commit_msg = f"Add environmental isolate contribution from {sub_name}"
+                                git_logs.append(f"🔄 Committing: {commit_msg}")
+                                res3 = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True, cwd=os.getcwd())
+                                if res3.returncode != 0:
+                                    git_ok = False
+                                    git_logs.append(f"❌ Failed commit: {res3.stderr}")
+                                    # Clean up staging/checkout
+                                    subprocess.run(["git", "restore", "--staged", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
+                                    subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
+                                    subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                else:
+                                    # 4. Push to remote
+                                    git_logs.append(f"🔄 Pushing branch {branch_name} to remote origin...")
+                                    res4 = subprocess.run(["git", "push", "origin", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                    if res4.returncode != 0:
+                                        git_ok = False
+                                        git_logs.append(f"❌ Failed push: {res4.stderr}")
+                                        # Clean up commit
+                                        subprocess.run(["git", "reset", "--soft", "HEAD~1"], capture_output=True, text=True, cwd=os.getcwd())
+                                        subprocess.run(["git", "restore", "--staged", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
+                                        subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
+                                        subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                    else:
+                                        git_logs.append("✅ Branch pushed successfully!")
+                                        
+                                        # 5. Return local workspace to original branch
+                                        subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
+                                        git_logs.append(f"🔄 Local workspace returned back to active branch '{original_branch}'.")
+                                        
+                        if git_ok:
+                            st.session_state.pr_url = f"https://github.com/jabirlab/mumap/pull/new/{branch_name}"
+                            st.session_state.git_logs = git_logs
+                            st.rerun()
+                        else:
+                            st.error("❌ Failed to complete Git automation. See log details.")
+                            with st.expander("🛠️ Git Error Logs"):
+                                for log in git_logs:
+                                    st.code(log)
+                    except Exception as ex:
+                        st.error(f"❌ Error during submission: {str(ex)}")
 
     with col2:
-        n = len(st.session_state.pending_queue)
-        st.markdown(f"#### 🗂️ Admin Review Queue ({n} pending)")
-        if n == 0:
-            st.info("Queue is empty. Records appear here after submission.")
-        else:
-            st.dataframe(pd.DataFrame(st.session_state.pending_queue),
-                         use_container_width=True, hide_index=True)
-            st.divider()
-            pwd = st.text_input("Admin Password", type="password",
-                                placeholder="Enter password to approve")
-            ba, bb = st.columns(2)
-            if ba.button("✅ Approve & Merge", use_container_width=True):
-                if pwd == "mumap2025":
-                    st.success(f"✅ Merged {n} record(s)!")
-                    st.session_state.pending_queue = []
-                    st.rerun()
-                else:
-                    st.error("❌ Incorrect password.")
-            if bb.button("🗑️ Clear Queue", use_container_width=True):
-                st.session_state.pending_queue = []
-                st.warning("Queue cleared.")
+        st.markdown("#### 🌿 GitHub PR Automated Sync Status")
+        
+        # If there is a PR URL in the session state, show the big glowing PR button!
+        if "pr_url" in st.session_state and st.session_state.pr_url:
+            st.success("🎉 Contribution branch pushed to GitHub successfully!")
+            
+            # Glowing action button
+            st.markdown(f"""
+            <a href="{st.session_state.pr_url}" target="_blank" style="text-decoration:none;">
+                <div style="background:linear-gradient(135deg,#00d4ff,#0099bb);
+                            color:#070d1a; border-radius:10px; font-weight:bold;
+                            padding:1rem; text-align:center; font-size:1.15rem;
+                            box-shadow:0 0 20px rgba(0,212,255,0.4);
+                            margin-bottom:1.5rem; transition:all 0.3s ease;">
+                    🚀 Open Pull Request on GitHub
+                </div>
+            </a>
+            """, unsafe_allow_html=True)
+            
+            st.markdown("""
+            **What happens next?**
+            1. Clicking the button above pre-fills a Pull Request directly on your **`jabirlab/mumap`** repository.
+            2. When the PR is created, the **validate_contribution.yml** GitHub Actions workflow will automatically run.
+            3. The automated test checks the coordinate bounds, email format, collection dates, and zone diameters.
+            4. Once the checks pass, you can click **Merge** on GitHub to integrate it permanently!
+            """)
+            
+            if "git_logs" in st.session_state and st.session_state.git_logs:
+                with st.expander("🛠️ Git Execution Logs", expanded=True):
+                    for log in st.session_state.git_logs:
+                        st.code(log)
+            
+            if st.button("🔄 Submit Another Record", use_container_width=True):
+                del st.session_state.pr_url
+                if "git_logs" in st.session_state:
+                    del st.session_state.git_logs
                 st.rerun()
+        else:
+            st.info("💡 Staged submissions are now integrated directly with Git. "
+                    "When you submit a record on the left, the app automatically writes the CSV data locally, "
+                    "creates a new git branch, commits it, and pushes it to your GitHub repository (**jabirlab/mumap**). "
+                    "It will then surface a direct 1-click button to open a Pull Request!")
+            st.markdown("""
+            **Benefits of this integration:**
+            - **No local admin passwords** needed anymore!
+            - Automatically triggers your **automated testing workflows** on GitHub.
+            - Allows transparent tracking of contributions via pull requests.
+            """)
     st.markdown('</div>', unsafe_allow_html=True)
