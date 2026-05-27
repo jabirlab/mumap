@@ -153,6 +153,9 @@ div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testi
     .nav-links, .nav-badge {
         display: none !important;
     }
+    .mobile-home-btn {
+        display: block !important;
+    }
     /* Surface the mobile interactive selector dropdown layout cleanly */
     div[data-testid="stElementContainer"]:has(.mobile-only-trigger) + div[data-testid="stElementContainer"] {
         display: block !important;
@@ -351,6 +354,7 @@ st.markdown(f"""
   <a href="?nav=home" target="_self" class="nav-logo" style="text-decoration:none; cursor:pointer; color:inherit;">{logo_img_html}<span class="nav-brand" style="cursor:pointer;">MUMAP</span></a>
   <div class="nav-links">{nav_links_html}</div>
   <span class="nav-badge">🦠 Mumbai AMR Atlas</span>
+  <a href="?nav=home" target="_self" class="mobile-home-btn" style="margin-left:auto; text-decoration:none; font-size:1.35rem; display:none; padding:0.25rem 0.6rem; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); box-shadow:0 0 10px rgba(255,255,255,0.05); transition:all 0.2s ease;">🏠</a>
 </div>
 """, unsafe_allow_html=True)
 
