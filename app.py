@@ -453,7 +453,7 @@ if current_page == "🏠 Home":
     Antimicrobial Resistance Surveillance Platform
   </p>
   <p style="margin:0 0 1.8rem; font-size:0.78rem; color:#334155;">
-    Special Honours Project &nbsp;·&nbsp;
+    Science Honours Program &nbsp;·&nbsp;
     <strong style="color:#475569;">Jabir Hussain</strong> &nbsp;·&nbsp;
     KC College, Churchgate &nbsp;·&nbsp; BSc Microbiology &nbsp;·&nbsp; HSNC University
   </p>
@@ -733,7 +733,7 @@ if current_page == "🏠 Home":
             text-align:center;font-size:0.73rem;">
   <span style="color:#1e293b;">Built with </span>
   <strong style="color:#2d3a4a;">Python · Streamlit · Plotly · Leaflet.js · Cytoscape.js</strong>
-  <span style="color:#1e293b;"> &nbsp;·&nbsp; MIT Open Source &nbsp;·&nbsp; KC College Mumbai &nbsp;·&nbsp; 2025</span>
+  <span style="color:#1e293b;"> &nbsp;·&nbsp; MIT Open Source &nbsp;·&nbsp; KC College Mumbai &nbsp;·&nbsp; 2026</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1356,8 +1356,15 @@ elif current_page == "📥 Contribute":
             
             st.markdown("""
             **What to do next?**
-            - **For Contributors**: You can download the staged CSV file above and manually upload/email it to the project maintainers.
-            - **For Maintainers**: You can commit and push this file from your command line terminal.
+            * **How to open a direct Pull Request on GitHub**:
+              1. Download your staged CSV file using the **📥 Download Staged CSV File** button above.
+              2. Go to the project's GitHub repository at [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap).
+              3. Fork the repository and upload your downloaded CSV file under the `data/contributions/` directory.
+              4. Open a Pull Request from your fork back to the main repository to submit your data!
+            * **Or Submit via Email**:
+              * Email the downloaded CSV directly to **imjabirhussain@gmail.com** for direct manual integration.
+            
+            *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
             """)
             
             if "git_logs" in st.session_state and st.session_state.git_logs:
@@ -1383,5 +1390,13 @@ elif current_page == "📥 Contribute":
             - Automatically triggers your **automated testing workflows** on GitHub.
             - Allows transparent tracking of contributions via pull requests.
             - **Anyone can submit** locally without credentials—data is stored as a CSV in your workspace.
+            
+            **How anyone can Pull Request directly:**
+            1. Submit the form on the left to save the CSV data locally.
+            2. If you don't have write access to push directly, click **Download Staged CSV File**.
+            3. Go to [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap) to upload it to the `data/contributions/` folder in a Fork and open a **Pull Request**.
+            4. Alternatively, email the CSV file to **imjabirhussain@gmail.com**!
+            
+            *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
             """)
     st.markdown('</div>', unsafe_allow_html=True)

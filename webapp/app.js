@@ -35,6 +35,33 @@ function initNavigation() {
     if (!matched && navLinks.length > 0) {
         navLinks[0].classList.add("active");
     }
+
+    // Wire up hamburger menu toggle for mobile
+    const hamburger = document.getElementById("nav-hamburger");
+    const drawer = document.getElementById("nav-drawer");
+    const backdrop = document.getElementById("nav-backdrop");
+    
+    if (hamburger && drawer && backdrop) {
+        const toggleMenu = () => {
+            hamburger.classList.toggle("active");
+            drawer.classList.toggle("active");
+            backdrop.classList.toggle("active");
+        };
+        
+        hamburger.addEventListener("click", toggleMenu);
+        backdrop.addEventListener("click", toggleMenu);
+        
+        // Highlight active page inside drawer
+        const drawerLinks = drawer.querySelectorAll(".nav-drawer-link");
+        drawerLinks.forEach(link => {
+            const href = link.getAttribute("href");
+            if (currentPath.endsWith(href) || (currentPath.endsWith("/") && href === "index.html")) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    }
 }
 
 /**
@@ -376,7 +403,7 @@ function initFooter() {
             <div class="footer-info">
                 <span>Mumbai Urban Microbiome Atlas Project</span>
                 <span class="footer-separator">|</span>
-                <span>BSc Microbiology Special Honours Project</span>
+                <span>BSc Microbiology Science Honours Program</span>
                 <span class="footer-separator">|</span>
                 <span>Jabir Hussain — KC College, HSNC University</span>
             </div>

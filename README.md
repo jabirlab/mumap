@@ -1,6 +1,6 @@
 # MUMAP — Mumbai Urban Microbiome Atlas Project
 ### **Antimicrobial Resistance (AMR) Environmental Surveillance System**
-#### *Special Honours Project (SHP) | HSNC University, Mumbai*
+#### *Science Honours Program (SHP) | HSNC University, Mumbai*
 
 **Student Investigator:** Jabir Hussain (BSc Microbiology, KC College, Churchgate, Mumbai)  
 **GitHub Repository:** [github.com/jabir-hussain/mumap](https://github.com/jabir-hussain/mumap)  
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Goals
 
-**MUMAP** is a production-ready, open-source, full-stack web application designed to visualize and interpret antibiotic resistance (AMR) profiles, dose-response relationships, biofilm capacities, drug synergies, and genotypic-phenotypic concordance data collected across **7 ecologically distinct sampling sites in Mumbai** (Mahim Creek x3, Nair Hospital drains x2, Girgaon Beach x2) during the high-monsoon season (July 2025). 
+**MUMAP** is a production-ready, open-source, full-stack web application designed to visualize and interpret antibiotic resistance (AMR) profiles, dose-response relationships, biofilm capacities, drug synergies, and genotypic-phenotypic concordance data collected across **7 ecologically distinct sampling sites in Mumbai** (Mahim Creek x3, Nair Hospital drains x2, Girgaon Beach x2) during the high-monsoon season (July 2026). 
 
 The platform has two core visual interfaces reading from a shared automated Python data analysis pipeline:
 1. **Component A (Static Web Atlas - GitHub Pages):** An interactive, client-side HTML5/CSS3/JavaScript website driven by Leaflet.js, Chart.js, Cytoscape.js, and a 5-agent AI orchestrator. Runs entirely in the browser.

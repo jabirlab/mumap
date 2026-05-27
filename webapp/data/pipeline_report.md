@@ -1,7 +1,7 @@
 # MUMAP — Pipeline Run & Analysis Report
-**Timestamp:** 2026-05-25 02:49:16  
+**Timestamp:** 2026-05-27 10:57:05  
 **Pipeline Run Status:** `Success`  
-**Execution Time:** `2.28 seconds`
+**Execution Time:** `2.63 seconds`
 
 ---
 
@@ -25,12 +25,12 @@ The MUMAP pipeline processed **140 bacterial isolates** representing **7 distinc
 
 | Module Name | Status | Execution Time (s) | Details / Errors |
 | :--- | :--- | :--- | :--- |
-| `mod01_amr` | **Success** | 0.23s | None |
-| `mod02_doseresponse` | **Success** | 1.95s | None |
-| `mod03_biofilm` | **Success** | 0.05s | None |
+| `mod01_amr` | **Success** | 0.27s | None |
+| `mod02_doseresponse` | **Success** | 2.23s | None |
+| `mod03_biofilm` | **Success** | 0.08s | None |
 | `mod04_synergy` | **Success** | 0.02s | None |
 | `mod05_insilico` | **Success** | 0.02s | None |
 | `mod06_network` | **Success** | 0.01s | None |
 
 ---
-*MUMAP Analysis Pipeline — Developed by Jabir Hussain, HSNC University, Special Honours Project.*
+*MUMAP Analysis Pipeline — Developed by Jabir Hussain, HSNC University, Science Honours Program.*

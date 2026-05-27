@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "MUMAP In Silico Genotype-Phenotype Concordance Results",
-    "last_updated": "2026-05-25 02:49:18"
+    "last_updated": "2026-05-27 10:57:08"
   },
   "concordance": [
     {
@@ -11208,35 +11208,23 @@
   "summary": {
     "overall_concordance_pct": 60.45,
     "by_genus": {
+      "Citrobacter": {
+        "Match": 110,
+        "False_Prediction": 42,
+        "Underpredicted": 8,
+        "concordance_pct": 68.8
+      },
       "Acinetobacter": {
         "Match": 94,
         "False_Prediction": 50,
         "Underpredicted": 0,
         "concordance_pct": 65.3
       },
-      "Enterobacter": {
-        "Match": 115,
-        "False_Prediction": 69,
-        "Underpredicted": 8,
-        "concordance_pct": 59.9
-      },
-      "Salmonella": {
-        "Match": 141,
-        "False_Prediction": 75,
-        "Underpredicted": 8,
-        "concordance_pct": 62.9
-      },
       "Pseudomonas": {
         "Match": 67,
         "False_Prediction": 74,
         "Underpredicted": 3,
         "concordance_pct": 46.5
-      },
-      "Citrobacter": {
-        "Match": 110,
-        "False_Prediction": 42,
-        "Underpredicted": 8,
-        "concordance_pct": 68.8
       },
       "Klebsiella": {
         "Match": 72,
@@ -11249,16 +11237,28 @@
         "False_Prediction": 58,
         "Underpredicted": 0,
         "concordance_pct": 57.4
+      },
+      "Enterobacter": {
+        "Match": 115,
+        "False_Prediction": 69,
+        "Underpredicted": 8,
+        "concordance_pct": 59.9
+      },
+      "Salmonella": {
+        "Match": 141,
+        "False_Prediction": 75,
+        "Underpredicted": 8,
+        "concordance_pct": 62.9
       }
     },
     "by_site": {
+      "GRG-1": 32.5,
+      "MHM-1": 73.1,
       "MHM-2": 71.9,
       "MHM-3": 61.9,
-      "GRG-1": 32.5,
-      "GRG-2": 28.1,
-      "NHR-2": 76.9,
       "NHR-1": 78.8,
-      "MHM-1": 73.1
+      "GRG-2": 28.1,
+      "NHR-2": 76.9
     },
     "novel_mismatches": [
       {
@@ -11445,6 +11445,48 @@
   },
   "ncbi_query_logs": [
     {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"beta-lactamase\"[Title]",
+      "hits": 890,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"fluoroquinolone resistance\"[Title]",
+      "hits": 190,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"tetracycline resistance\"[Title]",
+      "hits": 420,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"aminoglycoside acetyltransferase\"[Title]",
+      "hits": 150,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"chloramphenicol acetyltransferase\"[Title]",
+      "hits": 60,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"sulfonamide resistance\"[Title]",
+      "hits": 180,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Citrobacter",
+      "query": "\"Citrobacter\"[Organism] AND \"carbapenemase\"[Title]",
+      "hits": 15,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
       "genus": "Acinetobacter",
       "query": "\"Acinetobacter\"[Organism] AND \"beta-lactamase\"[Title]",
       "hits": 1820,
@@ -11487,90 +11529,6 @@
       "source": "Offline CARD-NCBI Cache (Network Fallback)"
     },
     {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"beta-lactamase\"[Title]",
-      "hits": 2150,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"fluoroquinolone resistance\"[Title]",
-      "hits": 410,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"tetracycline resistance\"[Title]",
-      "hits": 580,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"aminoglycoside acetyltransferase\"[Title]",
-      "hits": 290,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"chloramphenicol acetyltransferase\"[Title]",
-      "hits": 110,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"sulfonamide resistance\"[Title]",
-      "hits": 320,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Enterobacter",
-      "query": "\"Enterobacter\"[Organism] AND \"carbapenemase\"[Title]",
-      "hits": 30,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"beta-lactamase\"[Title]",
-      "hits": 1240,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"fluoroquinolone resistance\"[Title]",
-      "hits": 350,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"tetracycline resistance\"[Title]",
-      "hits": 940,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"aminoglycoside acetyltransferase\"[Title]",
-      "hits": 180,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"chloramphenicol acetyltransferase\"[Title]",
-      "hits": 210,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"sulfonamide resistance\"[Title]",
-      "hits": 430,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Salmonella",
-      "query": "\"Salmonella\"[Organism] AND \"carbapenemase\"[Title]",
-      "hits": 5,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
       "genus": "Pseudomonas",
       "query": "\"Pseudomonas\"[Organism] AND \"beta-lactamase\"[Title]",
       "hits": 2900,
@@ -11610,48 +11568,6 @@
       "genus": "Pseudomonas",
       "query": "\"Pseudomonas\"[Organism] AND \"carbapenemase\"[Title]",
       "hits": 85,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"beta-lactamase\"[Title]",
-      "hits": 890,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"fluoroquinolone resistance\"[Title]",
-      "hits": 190,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"tetracycline resistance\"[Title]",
-      "hits": 420,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"aminoglycoside acetyltransferase\"[Title]",
-      "hits": 150,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"chloramphenicol acetyltransferase\"[Title]",
-      "hits": 60,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"sulfonamide resistance\"[Title]",
-      "hits": 180,
-      "source": "Offline CARD-NCBI Cache (Network Fallback)"
-    },
-    {
-      "genus": "Citrobacter",
-      "query": "\"Citrobacter\"[Organism] AND \"carbapenemase\"[Title]",
-      "hits": 15,
       "source": "Offline CARD-NCBI Cache (Network Fallback)"
     },
     {
@@ -11736,6 +11652,90 @@
       "genus": "Escherichia",
       "query": "\"Escherichia\"[Organism] AND \"carbapenemase\"[Title]",
       "hits": 45,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"beta-lactamase\"[Title]",
+      "hits": 2150,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"fluoroquinolone resistance\"[Title]",
+      "hits": 410,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"tetracycline resistance\"[Title]",
+      "hits": 580,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"aminoglycoside acetyltransferase\"[Title]",
+      "hits": 290,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"chloramphenicol acetyltransferase\"[Title]",
+      "hits": 110,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"sulfonamide resistance\"[Title]",
+      "hits": 320,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Enterobacter",
+      "query": "\"Enterobacter\"[Organism] AND \"carbapenemase\"[Title]",
+      "hits": 30,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"beta-lactamase\"[Title]",
+      "hits": 1240,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"fluoroquinolone resistance\"[Title]",
+      "hits": 350,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"tetracycline resistance\"[Title]",
+      "hits": 940,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"aminoglycoside acetyltransferase\"[Title]",
+      "hits": 180,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"chloramphenicol acetyltransferase\"[Title]",
+      "hits": 210,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"sulfonamide resistance\"[Title]",
+      "hits": 430,
+      "source": "Offline CARD-NCBI Cache (Network Fallback)"
+    },
+    {
+      "genus": "Salmonella",
+      "query": "\"Salmonella\"[Organism] AND \"carbapenemase\"[Title]",
+      "hits": 5,
       "source": "Offline CARD-NCBI Cache (Network Fallback)"
     }
   ]

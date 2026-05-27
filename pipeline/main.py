@@ -170,7 +170,7 @@ The MUMAP pipeline processed **{num_isolates} bacterial isolates** representing 
         
     md += """
 ---
-*MUMAP Analysis Pipeline — Developed by Jabir Hussain, HSNC University, Special Honours Project.*
+*MUMAP Analysis Pipeline — Developed by Jabir Hussain, HSNC University, Science Honours Program.*
 """
     
     with open(report_path, "w", encoding="utf-8") as f:

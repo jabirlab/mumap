@@ -3,15 +3,15 @@
   "modules": {
     "mod01_amr": {
       "status": "Success",
-      "duration_seconds": 0.226
+      "duration_seconds": 0.265
     },
     "mod02_doseresponse": {
       "status": "Success",
-      "duration_seconds": 1.948
+      "duration_seconds": 2.233
     },
     "mod03_biofilm": {
       "status": "Success",
-      "duration_seconds": 0.052
+      "duration_seconds": 0.083
     },
     "mod04_synergy": {
       "status": "Success",
@@ -23,9 +23,9 @@
     },
     "mod06_network": {
       "status": "Success",
-      "duration_seconds": 0.007
+      "duration_seconds": 0.008
     }
   },
-  "timestamp": "2026-05-25 02:49:16",
-  "total_duration_seconds": 2.276
+  "timestamp": "2026-05-27 10:57:05",
+  "total_duration_seconds": 2.631
 }

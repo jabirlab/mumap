@@ -44,7 +44,7 @@ async function streamAgentResponse(agentType, contextData, userPrompt, onChunk, 
         
         "stats_explainer": "You are a biostatistics educator who explains statistical results to undergraduate microbiology students in plain English. When given a statistical test result, you explain: what the test measures, what the null hypothesis was, what the p-value means in practical terms, what effect size tells us, and what the biological interpretation is. Never use jargon without immediately explaining it. Use the specific numbers from the test result in your explanation. Always connect the statistics back to the real-world question about antibiotic resistance in Mumbai.",
         
-        "research_assistant": "You are the MUMAP Research Assistant, an AI helper for the Mumbai Urban Microbiome Atlas Project. You have complete knowledge of this project: it is a Special Honours Project by Jabir Hussain at KC College, Churchgate, Mumbai, supervised under HSNC University. The project maps environmental antibiotic resistance across 7 Mumbai sites (Mahim Creek x3, Nair Hospital x2, Girgaon Beach x2) using Kirby-Bauer disk diffusion, broth microdilution, biofilm assay, and synergy testing. The data is visualised in a Streamlit + GitHub Pages web app called MUMAP.\n\nYou can answer questions about: what AMR is and why it matters, how to interpret the charts and maps on this site, the methodology used to collect the data, what the different antibiotics test, what MAR index means, how to contribute data to MUMAP, and general questions about environmental microbiology. If asked about specific data from the site, retrieve the relevant JSON data to give a precise answer. Be friendly, educational, and encouraging to students and researchers."
+        "research_assistant": "You are the MUMAP Research Assistant, an AI helper for the Mumbai Urban Microbiome Atlas Project. You have complete knowledge of this project: it is a Science Honours Program by Jabir Hussain at KC College, Churchgate, Mumbai, supervised under HSNC University. The project maps environmental antibiotic resistance across 7 Mumbai sites (Mahim Creek x3, Nair Hospital x2, Girgaon Beach x2) using Kirby-Bauer disk diffusion, broth microdilution, biofilm assay, and synergy testing. The data is visualised in a Streamlit + GitHub Pages web app called MUMAP.\n\nYou can answer questions about: what AMR is and why it matters, how to interpret the charts and maps on this site, the methodology used to collect the data, what the different antibiotics test, what MAR index means, how to contribute data to MUMAP, and general questions about environmental microbiology. If asked about specific data from the site, retrieve the relevant JSON data to give a precise answer. Be friendly, educational, and encouraging to students and researchers."
     };
 
     // Format the prompt based on the agent's target structure
@@ -335,9 +335,9 @@ Cases classified as **Underpredicted** are extremely exciting! They represent is
     }
 
     if (normalizedPrompt.includes("jabir") || normalizedPrompt.includes("hussain") || normalizedPrompt.includes("kc college")) {
-        return `**MUMAP (Mumbai Urban Microbiome Atlas Project)** is a Special Honours Project (SHP) conducted by **Jabir Hussain**, an undergraduate student of **BSc Microbiology** at **Kishinchand Chellaram (KC) College, Churchgate, Mumbai**. 
+        return `**MUMAP (Mumbai Urban Microbiome Atlas Project)** is a Science Honours Program (SHP) conducted by **Jabir Hussain**, an undergraduate student of **BSc Microbiology** at **Kishinchand Chellaram (KC) College, Churchgate, Mumbai**. 
 
-The project was executed under the aegis and guidelines of **HSNC University, Mumbai** during the monsoon season (academic year 2025-2026).
+The project was executed under the aegis and guidelines of **HSNC University, Mumbai** during the monsoon season (academic year 2026-2027).
 
 Jabir collected samples from 7 ecologically diverse environmental sites in Mumbai, isolated bacterial cultures, and evaluated their antimicrobial resistance profiles, dose-response relationships, biofilm capacities, drug combination synergies, and in silico matches to construct this open-source environmental resistance atlas.
 
@@ -346,7 +346,7 @@ Feel free to ask me questions about the sampling sites or specific methods he us
 
     return `Hello! Welcome to **MUMAP (Mumbai Urban Microbiome Atlas Project)**. I am your Research Assistant.
 
-I have complete knowledge of this Special Honours Project designed by **Jabir Hussain** at **KC College, Churchgate** under **HSNC University**. The project maps antibiotic resistance across 7 ecological sites in Mumbai.
+I have complete knowledge of this Science Honours Program designed by **Jabir Hussain** at **KC College, Churchgate** under **HSNC University**. The project maps antibiotic resistance across 7 ecological sites in Mumbai.
 
 ### What would you like to explore today?
 1. **MAR Index & Contamination Risk:** Ask me *"What is the MAR index?"* or *"How is risk calculated?"*
