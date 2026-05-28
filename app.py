@@ -1103,8 +1103,8 @@ elif current_page == "📈 Dose-Response":
                               legend=dict(orientation='h', yanchor='top',
                                           y=-0.2, xanchor='center', x=0.5,
                                           font=dict(size=10)),
-                              margin=dict(b=100),
                               title=f"{selected_iso} · {curve['genus']} · {selected_drug}")
+            fig.update_layout(margin=dict(b=100))
             st.plotly_chart(fig, use_container_width=True,
                             config={'responsive': True, 'displayModeBar': False})
     st.markdown('</div>', unsafe_allow_html=True)
@@ -1144,8 +1144,8 @@ elif current_page == "🧬 Biofilm & Synergy":
                                  color_discrete_map=scm)
             fig.update_layout(**DARK, height=460, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})",
                               legend=dict(orientation='h', yanchor='top', y=-0.22,
-                                          xanchor='center', x=0.5, font=dict(size=10)),
-                              margin=dict(l=35, r=15, t=50, b=150))
+                                          xanchor='center', x=0.5, font=dict(size=10)))
+            fig.update_layout(margin=dict(l=35, r=15, t=50, b=150))
             st.plotly_chart(fig, use_container_width=True,
                             config={'responsive': True, 'displayModeBar': False})
 
@@ -1196,8 +1196,8 @@ elif current_page == "🧬 Biofilm & Synergy":
                                    yaxis_title="Isolate Count",
                                    legend=dict(orientation='h', yanchor='top', y=-0.2,
                                                xanchor='center', x=0.5, font=dict(size=10)),
-                                   xaxis=dict(tickangle=-45, tickfont=dict(size=10)),
-                                   margin=dict(l=10, r=10, t=50, b=80))
+                                   xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
+                fig2.update_layout(margin=dict(l=10, r=10, t=50, b=80))
                 st.plotly_chart(fig2, use_container_width=True,
                                 config={'responsive': True, 'displayModeBar': False})
     st.markdown('</div>', unsafe_allow_html=True)
