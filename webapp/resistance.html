@@ -171,6 +171,7 @@
                 <div class="chart-container-scatter">
                     <canvas id="resFreqChart"></canvas>
                 </div>
+                <div id="resFreqChartLegend" class="custom-chart-legend"></div>
             </div>
             
         </div>
@@ -579,7 +580,7 @@
                 });
             });
             
-            new Chart(ctx, {
+            const resChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: abx_cols,
@@ -592,17 +593,7 @@
                         padding: { bottom: 10 }
                     },
                     plugins: {
-                        legend: {
-                            position: 'bottom',
-                            align: 'center',
-                            labels: {
-                                color: 'var(--text-primary)',
-                                font: { size: 9 },
-                                padding: 8,
-                                boxWidth: 10,
-                                boxHeight: 8
-                            }
-                        }
+                        legend: { display: false }
                     },
                     scales: {
                         y: {
@@ -619,6 +610,9 @@
                     }
                 }
             });
+            
+            // Render custom HTML legend below the canvas to prevent graph overlapping
+            generateHTMLLegend(resChart, 'resFreqChartLegend');
         }
         
         function renderGenusDonuts() {
@@ -697,7 +691,66 @@
                         cutout: '65%'
                     }
                 });
+        }
+        
+        // Helper to generate dynamic, interactive HTML legends completely below the canvas (prevents overlaps)
+        function generateHTMLLegend(chart, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = "";
+            
+            const title = document.createElement("div");
+            title.className = "custom-legend-title";
+            title.textContent = "Site (Click label to toggle data)";
+            container.appendChild(title);
+            
+            const list = document.createElement("div");
+            list.className = "custom-legend-list";
+            
+            chart.data.datasets.forEach((dataset, index) => {
+                const item = document.createElement("div");
+                item.className = "custom-legend-item";
+                item.style.display = "flex";
+                item.style.alignItems = "center";
+                item.style.gap = "0.5rem";
+                item.style.cursor = "pointer";
+                item.style.userSelect = "none";
+                item.style.padding = "0.2rem 0.5rem";
+                item.style.borderRadius = "4px";
+                
+                const dot = document.createElement("span");
+                dot.style.width = "10px";
+                dot.style.height = "10px";
+                dot.style.borderRadius = "50%";
+                dot.style.backgroundColor = dataset.borderColor; // Using borderColor since bar has border
+                dot.style.display = "inline-block";
+                dot.style.flexShrink = "0";
+                
+                const label = document.createElement("span");
+                label.style.fontSize = "0.8rem";
+                label.style.color = "var(--text-primary)";
+                label.textContent = dataset.label;
+                
+                item.appendChild(dot);
+                item.appendChild(label);
+                
+                item.addEventListener("click", () => {
+                    const isVisible = chart.isDatasetVisible(index);
+                    if (isVisible) {
+                        chart.hide(index);
+                        item.style.opacity = "0.3";
+                        label.style.textDecoration = "line-through";
+                    } else {
+                        chart.show(index);
+                        item.style.opacity = "1";
+                        label.style.textDecoration = "none";
+                    }
+                });
+                
+                list.appendChild(item);
             });
+            
+            container.appendChild(list);
         }
         
         function toggleChatPanel() {
