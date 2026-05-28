@@ -173,7 +173,9 @@ html, body, [data-testid="stAppViewContainer"] {
 
 /* ── Mobile navigation toggle menu ── */
 .mobile-nav-panel {
-    padding: 0 1rem 0.5rem;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem 0.7rem;
     background: #111827;
     border-bottom: 1px solid #1e2d4a;
     margin-bottom: 0.5rem;
@@ -181,11 +183,14 @@ html, body, [data-testid="stAppViewContainer"] {
 .mobile-nav-toggle {
     border: none;
     outline: none;
+    width: min(420px, 100%);
+    margin: 0 auto;
 }
 .mobile-nav-toggle summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    position: relative;
     padding: 0.7rem 1rem;
     background: rgba(15, 23, 42, 0.8);
     border: 1px solid #1e2d4a;
@@ -208,6 +213,15 @@ html, body, [data-testid="stAppViewContainer"] {
 .mobile-nav-toggle[open] summary::after {
     transform: rotate(180deg);
     color: #00d4ff;
+}
+.mobile-nav-toggle summary::after {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.mobile-nav-toggle[open] summary::after {
+    transform: translateY(-50%) rotate(180deg);
 }
 .mobile-nav-toggle summary:hover {
     background: rgba(15, 23, 42, 1);
