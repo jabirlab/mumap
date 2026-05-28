@@ -1882,3 +1882,37 @@ html {
     }
 }
 
+/* --------------------------------------------------------------------------
+   CUSTOM HTML LEGENDS (PREVENTS ANY GRAPH OVERLAP)
+   -------------------------------------------------------------------------- */
+.custom-chart-legend {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.custom-legend-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.6rem;
+    border-left: 2px solid var(--accent-blue);
+    padding-left: 0.5rem;
+}
+.custom-legend-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+.custom-legend-item {
+    transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+.custom-legend-item:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+
