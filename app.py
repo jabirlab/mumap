@@ -1221,7 +1221,7 @@ elif current_page == "🧬 Biofilm & Synergy":
                               color_discrete_map={"Synergy":"#2db88a","Additive":"#00d4ff",
                                                   "Antagonism":"#ff4d6d","—":"#475569"},
                               barmode="stack")
-                    fig2.update_layout(**DARK, height=360, title="Interaction Class Summary",
+                fig2.update_layout(**DARK, height=360, title="Interaction Class Summary",
                                    yaxis_title="Isolate Count",
                                    legend=dict(orientation='h', yanchor='top', y=-0.2,
                                                xanchor='center', x=0.5, font=dict(size=10)),
