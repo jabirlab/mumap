@@ -168,7 +168,7 @@
                         Chi-Square p-values
                     </span>
                 </div>
-                <div style="height: 440px; position: relative;">
+                <div class="chart-container-scatter">
                     <canvas id="resFreqChart"></canvas>
                 </div>
             </div>
@@ -594,12 +594,13 @@
                     plugins: {
                         legend: {
                             position: 'bottom',
+                            align: 'center',
                             labels: {
                                 color: 'var(--text-primary)',
                                 font: { size: 9 },
-                                padding: 12,
-                                boxWidth: 12,
-                                boxHeight: 10
+                                padding: 8,
+                                boxWidth: 10,
+                                boxHeight: 8
                             }
                         }
                     },
