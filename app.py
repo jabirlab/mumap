@@ -175,6 +175,7 @@ html, body, [data-testid="stAppViewContainer"] {
 .mobile-nav-panel {
     display: flex;
     justify-content: center;
+    align-items: center;
     padding: 0 1rem 0.7rem;
     background: #111827;
     border-bottom: 1px solid #1e2d4a;
@@ -183,7 +184,8 @@ html, body, [data-testid="stAppViewContainer"] {
 .mobile-nav-toggle {
     border: none;
     outline: none;
-    width: min(420px, 100%);
+    width: 100%;
+    max-width: 360px;
     margin: 0 auto;
 }
 .mobile-nav-toggle summary {
@@ -191,6 +193,10 @@ html, body, [data-testid="stAppViewContainer"] {
     align-items: center;
     justify-content: center;
     position: relative;
+    width: 100%;
+    max-width: 360px;
+    min-height: 54px;
+    margin: 0 auto;
     padding: 0.7rem 1rem;
     background: rgba(15, 23, 42, 0.8);
     border: 1px solid #1e2d4a;
@@ -231,7 +237,11 @@ html, body, [data-testid="stAppViewContainer"] {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    width: 100%;
+    max-width: 360px;
     margin-top: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
     padding: 0.4rem;
     background: rgba(15, 23, 42, 0.6);
     border-radius: 10px;
