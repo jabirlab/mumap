@@ -794,12 +794,12 @@ if current_page == "🏠 Home":
                         )
                         fig.update_traces(textposition="inside", textinfo="percent",
                                           textfont_size=10)
-                        fig.update_layout(**DARK, height=340, title=None,
+                        fig.update_layout(**DARK, height=380, title=None,
                                           showlegend=True,
-                                          legend=dict(orientation='h', yanchor='bottom',
-                                                      y=-0.25, xanchor='center', x=0.5,
+                                          legend=dict(orientation='h', yanchor='top',
+                                                      y=-0.2, xanchor='center', x=0.5,
                                                       font=dict(size=10)),
-                                          margin=dict(l=20, r=20, t=30, b=60))
+                                          margin=dict(l=20, r=20, t=30, b=100))
                         st.plotly_chart(fig, use_container_width=True,
                                         config=PLOTLY_CONFIG)
 
@@ -1097,12 +1097,13 @@ elif current_page == "📈 Dose-Response":
             fig.add_vline(x=curve["mic"], line_dash="dot", line_color="#ffb347",
                           annotation_text=f"MIC₉₀ {curve['mic']:.2f}",
                           annotation_position="top left")
-            fig.update_layout(**DARK, height=420, xaxis_type="log",
+            fig.update_layout(**DARK, height=460, xaxis_type="log",
                               xaxis_title="Antibiotic Concentration (µg/mL, log)",
                               yaxis_title="Growth Inhibition (%)", yaxis_range=[-5, 110],
-                              legend=dict(orientation='h', yanchor='bottom',
-                                          y=-0.25, xanchor='center', x=0.5,
+                              legend=dict(orientation='h', yanchor='top',
+                                          y=-0.2, xanchor='center', x=0.5,
                                           font=dict(size=10)),
+                              margin=dict(b=100),
                               title=f"{selected_iso} · {curve['genus']} · {selected_drug}")
             st.plotly_chart(fig, use_container_width=True,
                             config={'responsive': True, 'displayModeBar': False})
@@ -1141,9 +1142,10 @@ elif current_page == "🧬 Biofilm & Synergy":
                 fig = px.scatter(bdf, x="MAR Index", y="Biofilm OD₅₇₀",
                                  color="Site", hover_name="Isolate",
                                  color_discrete_map=scm)
-            fig.update_layout(**DARK, height=400, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})",
-                              legend=dict(orientation='h', yanchor='bottom', y=-0.25,
-                                          xanchor='center', x=0.5, font=dict(size=10)))
+            fig.update_layout(**DARK, height=460, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})",
+                              legend=dict(orientation='h', yanchor='top', y=-0.22,
+                                          xanchor='center', x=0.5, font=dict(size=10)),
+                              margin=dict(l=35, r=15, t=50, b=150))
             st.plotly_chart(fig, use_container_width=True,
                             config={'responsive': True, 'displayModeBar': False})
 
@@ -1151,11 +1153,11 @@ elif current_page == "🧬 Biofilm & Synergy":
             cc.columns = ["Class", "Count"]
             fig2 = px.pie(cc, names="Class", values="Count", hole=0.55,
                           color_discrete_sequence=["#2db88a","#00d4ff","#ffb347","#ff4d6d"])
-            fig2.update_layout(**DARK, height=320,
+            fig2.update_layout(**DARK, height=360,
                                title="Stepanovic Classification", showlegend=True,
-                               legend=dict(orientation='h', yanchor='bottom', y=-0.25,
+                               legend=dict(orientation='h', yanchor='top', y=-0.2,
                                            xanchor='center', x=0.5, font=dict(size=10)))
-            fig2.update_layout(margin=dict(t=50, b=40, l=10, r=10))
+            fig2.update_layout(margin=dict(t=50, b=80, l=10, r=10))
             st.plotly_chart(fig2, use_container_width=True,
                             config={'responsive': True, 'displayModeBar': False})
 
@@ -1190,11 +1192,12 @@ elif current_page == "🧬 Biofilm & Synergy":
                               color_discrete_map={"Synergy":"#2db88a","Additive":"#00d4ff",
                                                   "Antagonism":"#ff4d6d","—":"#475569"},
                               barmode="stack")
-                fig2.update_layout(**DARK, height=300, title="Interaction Class Summary",
+                    fig2.update_layout(**DARK, height=360, title="Interaction Class Summary",
                                    yaxis_title="Isolate Count",
-                                   legend=dict(orientation='h', yanchor='bottom', y=-0.3,
+                                   legend=dict(orientation='h', yanchor='top', y=-0.2,
                                                xanchor='center', x=0.5, font=dict(size=10)),
-                                   xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
+                                   xaxis=dict(tickangle=-45, tickfont=dict(size=10)),
+                                   margin=dict(l=10, r=10, t=50, b=80))
                 st.plotly_chart(fig2, use_container_width=True,
                                 config={'responsive': True, 'displayModeBar': False})
     st.markdown('</div>', unsafe_allow_html=True)
