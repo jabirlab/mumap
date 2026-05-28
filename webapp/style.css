@@ -1884,3 +1884,61 @@ html {
         scroll-behavior: auto;
     }
 }
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE CHART CONTAINERS (PREVENTS LEGEND OVERLAP)
+   -------------------------------------------------------------------------- */
+.chart-container-scatter {
+    height: 420px;
+    position: relative;
+    width: 100%;
+}
+@media (max-width: 768px) {
+    .chart-container-scatter {
+        height: 520px;
+    }
+}
+@media (max-width: 480px) {
+    .chart-container-scatter {
+        height: 600px;
+    }
+}
+
+.chart-container-bar {
+    height: 380px;
+    position: relative;
+    width: 100%;
+}
+@media (max-width: 768px) {
+    .chart-container-bar {
+        height: 480px;
+    }
+}
+@media (max-width: 480px) {
+    .chart-container-bar {
+        height: 520px;
+    }
+}
+
+.chart-container-donut {
+    height: 180px;
+    position: relative;
+    width: 100%;
+}
+@media (max-width: 768px) {
+    .chart-container-donut {
+        height: 240px;
+    }
+}
+
+.chart-container-heatmap {
+    height: 360px;
+    position: relative;
+    width: 100%;
+}
+@media (max-width: 768px) {
+    .chart-container-heatmap {
+        height: 480px;
+    }
+}
+

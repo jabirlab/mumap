@@ -116,7 +116,7 @@
                 <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
                     Represents the percentage of matches between wet-lab susceptibility profiles and database-predicted resistance genes. Green = high concordance; Red = poor match.
                 </p>
-                <div style="flex: 1; min-height: 400px; position: relative;">
+                <div class="chart-container-heatmap">
                     <canvas id="concordanceHeatmapChart"></canvas>
                 </div>
             </div>
@@ -316,12 +316,13 @@
                     plugins: {
                         legend: {
                             position: 'bottom',
+                            align: 'center',
                             labels: {
                                 color: 'var(--text-primary)',
                                 font: { size: 9 },
-                                padding: 14,
-                                boxWidth: 12,
-                                boxHeight: 10
+                                padding: 8,
+                                boxWidth: 10,
+                                boxHeight: 8
                             }
                         }
                     },
