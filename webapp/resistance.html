@@ -168,7 +168,7 @@
                         Chi-Square p-values
                     </span>
                 </div>
-                <div style="height: 380px; position: relative;">
+                <div style="height: 440px; position: relative;">
                     <canvas id="resFreqChart"></canvas>
                 </div>
             </div>
@@ -588,10 +588,19 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+                        padding: { bottom: 10 }
+                    },
                     plugins: {
                         legend: {
                             position: 'bottom',
-                            labels: { color: 'var(--text-primary)', font: { size: 9 } }
+                            labels: {
+                                color: 'var(--text-primary)',
+                                font: { size: 9 },
+                                padding: 12,
+                                boxWidth: 12,
+                                boxHeight: 10
+                            }
                         }
                     },
                     scales: {
