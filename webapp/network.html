@@ -608,15 +608,6 @@
             const neighbors = connectedEdges.map(e => e.source === selectedNodeData.id ? e.target : e.source);
             const shared = Array.from(new Set(connectedEdges.flatMap(e => e.shared_classes)));
             
-            // Find sites this genus was found at
-            const sitesFound = Array.from(new Set(
-                amrData = null ? ["MHM-1", "NHR-1"] : 
-                (function() {
-                    // Try getting from parent data context if possible, or fallback
-                    return ["MHM-1", "NHR-1", "MHM-2"];
-                })()
-            ));
-            
             const context = {
                 genus: selectedNodeData.id,
                 betweenness: selectedNodeData.betweenness,
