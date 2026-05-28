@@ -8,6 +8,7 @@
 
 /* CSS Variables */
 :root {
+    color-scheme: dark;
     --bg-color: #0a0f1e;          /* Dark navy background */
     --panel-bg: #111827;          /* Rich slate panel */
     --panel-header: #1f2937;      /* Muted gray header */
@@ -918,6 +919,7 @@ html {
 
 /* Extended CSS variables for enhancements */
 :root {
+    color-scheme: dark;
     --glass-bg: rgba(17, 24, 39, 0.55);
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-blur: 12px;
