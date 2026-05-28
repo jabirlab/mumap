@@ -171,6 +171,19 @@ html, body, [data-testid="stAppViewContainer"] {
 [data-testid="stAppViewContainer"] > .main { background: #070d1a; padding-top: 0 !important; }
 .block-container { padding: 0 !important; max-width: 100% !important; }
 
+:root {
+    --app-gutter: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Keep generated Streamlit rows off the viewport edge without boxing the header. */
+.block-container > div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:not(:has(.mumap-nav)):not(:has(.mobile-nav-panel)):not(:has(.section-head)),
+.block-container > div > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"],
+.block-container > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:not(:has(.mumap-nav)):not(:has(.mobile-nav-panel)):not(:has(.section-head)),
+.block-container > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+    padding-left: var(--app-gutter) !important;
+    padding-right: var(--app-gutter) !important;
+}
+
 /* ── Mobile navigation toggle menu ── */
 .mobile-nav-panel {
     display: flex;
@@ -350,13 +363,13 @@ hr { border-color:#111827 !important; }
 }
 
 /* Section head */
-.section-head { padding: 1.5rem 2.5rem 0.5rem; }
+.section-head { padding: 1.5rem var(--app-gutter) 0.5rem; }
 .section-head h2 { font-size: 1.4rem; font-weight: 800; color: #e2e8f0; margin: 0 0 0.25rem; }
 .section-head p  { font-size: 0.84rem; color: #475569; margin: 0; line-height: 1.5; }
 
 /* Responsive classes */
 .page-content-wrapper {
-    padding: 0 2.5rem;
+    padding: 0 var(--app-gutter);
 }
 .home-hero {
     padding: 3.8rem 2rem 2.5rem;
@@ -388,8 +401,11 @@ hr { border-color:#111827 !important; }
 }
 
 @media (max-width: 768px) {
+    :root {
+        --app-gutter: 1rem;
+    }
     .page-content-wrapper {
-        padding: 0 1rem !important;
+        padding: 0 var(--app-gutter) !important;
     }
     .home-hero {
         padding: 2.5rem 1rem 1.5rem !important;
@@ -406,7 +422,7 @@ hr { border-color:#111827 !important; }
         margin: 2rem 0.8rem 0 !important;
     }
     .section-head {
-        padding: 1rem 0.8rem 0.4rem !important;
+        padding: 1rem var(--app-gutter) 0.4rem !important;
     }
     .mumap-nav {
         padding: 0 1rem !important;
