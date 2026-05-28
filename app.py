@@ -997,12 +997,17 @@ elif current_page == "📊 Resistance":
                              barmode="group", color_discrete_map=scm)
                 fig.add_hline(y=50, line_dash="dash", line_color="#ff4d6d",
                               annotation_text="50%")
-                fig.update_layout(**DARK, height=380, yaxis_range=[0, 110], title=None,
+                fig.update_layout(**DARK, height=500, yaxis_range=[0, 110], title=None,
                                   bargap=0.15, bargroupgap=0.08,
-                                  xaxis_tickangle=-45,
-                                  legend=dict(orientation='h', yanchor='bottom',
-                                              y=-0.35, xanchor='center', x=0.5,
-                                              font=dict(size=10)))
+                                  xaxis=dict(title=None, tickangle=-45,
+                                             tickfont=dict(size=10), automargin=True),
+                                  yaxis=dict(title="Resistance (%)", automargin=True),
+                                  legend_title_text="",
+                                  legend=dict(orientation='h', yanchor='top',
+                                              y=-0.18, xanchor='center', x=0.5,
+                                              font=dict(size=10),
+                                              traceorder="normal"))
+                fig.update_layout(margin=dict(l=35, r=15, t=35, b=160))
                 st.plotly_chart(fig, use_container_width=True,
                                 config={'responsive': True, 'displayModeBar': False})
 
