@@ -176,7 +176,7 @@ html, body, [data-testid="stAppViewContainer"] {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0 1rem 0.7rem;
+    padding: 0.85rem 1rem 0.75rem;
     background: #111827;
     border-bottom: 1px solid #1e2d4a;
     margin-bottom: 0.5rem;
