@@ -798,8 +798,8 @@ if current_page == "🏠 Home":
                                           showlegend=True,
                                           legend=dict(orientation='h', yanchor='bottom',
                                                       y=-0.25, xanchor='center', x=0.5,
-                                                      font=dict(size=10)),
-                                          margin=dict(l=20, r=20, t=30, b=60))
+                                                      font=dict(size=10)))
+                        fig.update_layout(margin=dict(l=20, r=20, t=30, b=60))
                         st.plotly_chart(fig, use_container_width=True,
                                         config=PLOTLY_CONFIG)
 
@@ -920,12 +920,12 @@ elif current_page == "🗺️ Map Atlas":
                                         color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
                                         size="Isolates", size_max=40, zoom=11, height=500)
                 fig.update_layout(mapbox_style="carto-darkmatter", **DARK,
-                                  margin=dict(l=0, r=0, t=30, b=0),
                                   coloraxis_colorbar=dict(
                                       len=0.6, thickness=15,
                                       title_font_size=11,
                                       tickfont_size=10,
                                       y=0.5))
+                fig.update_layout(margin=dict(l=0, r=0, t=30, b=0))
                 st.plotly_chart(fig, use_container_width=True,
                                 config=PLOTLY_CONFIG)
 
