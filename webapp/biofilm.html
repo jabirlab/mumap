@@ -173,7 +173,7 @@
                             Spearman r = -
                         </span>
                     </div>
-                    <div style="height: 380px; position: relative;">
+                    <div style="height: 460px; position: relative;">
                         <canvas id="bioScatterChart"></canvas>
                     </div>
                 </div>
@@ -367,12 +367,35 @@
             // 2. RENDER THE SCATTER PLOT IN CHART.JS
             const ctxScatter = document.getElementById("bioScatterChart").getContext("2d");
             
-            const scatterPoints = isolates.map(iso => ({
-                x: iso.mar_index,
-                y: iso.od570_mean,
-                label: iso.isolate_id,
-                genus: iso.genus,
-                site: iso.site_code
+            // Site name mapping for legend labels
+            const siteNames = {
+                "MHM-1": "Mahim Creek Sample 1", "MHM-2": "Mahim Creek Sample 2", "MHM-3": "Mahim Creek Sample 3",
+                "NHR-1": "Nair Hospital Sample 1", "NHR-2": "Nair Hospital Sample 2",
+                "GRG-1": "Girgaon Beach Sample 1", "GRG-2": "Girgaon Beach Sample 2"
+            };
+            
+            // Group isolates by site for separate legend entries
+            const siteGroups = {};
+            isolates.forEach(iso => {
+                if (!siteGroups[iso.site_code]) siteGroups[iso.site_code] = [];
+                siteGroups[iso.site_code].push({
+                    x: iso.mar_index,
+                    y: iso.od570_mean,
+                    label: iso.isolate_id,
+                    genus: iso.genus,
+                    site: iso.site_code
+                });
+            });
+            
+            // Create one dataset per site
+            const siteDatasets = Object.keys(siteGroups).map(siteCode => ({
+                label: siteNames[siteCode] || siteCode,
+                data: siteGroups[siteCode],
+                backgroundColor: siteColors[siteCode] || "#00d4ff",
+                borderColor: '#fff',
+                borderWidth: 1,
+                pointRadius: 5,
+                pointHoverRadius: 7
             }));
             
             // Programmatically calculate linear regression trendline (y = mx + c)
@@ -395,40 +418,56 @@
                 { x: 1, y: m * 1 + c }
             ];
             
+            // Add trendline as the last dataset
+            siteDatasets.push({
+                label: 'Linear Regression Trendline',
+                data: trendPoints,
+                type: 'line',
+                borderColor: 'var(--accent-purple)',
+                borderWidth: 2,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: false
+            });
+            
             scatterChart = new Chart(ctxScatter, {
                 type: 'scatter',
                 data: {
-                    datasets: [
-                        {
-                            label: 'Isolates',
-                            data: scatterPoints,
-                            backgroundColor: scatterPoints.map(p => siteColors[p.site] || "#00d4ff"),
-                            borderColor: '#fff',
-                            borderWidth: 1,
-                            pointRadius: 5,
-                            pointHoverRadius: 7
-                        },
-                        {
-                            label: 'Linear Regression Trendline',
-                            data: trendPoints,
-                            type: 'line',
-                            borderColor: 'var(--accent-purple)',
-                            borderWidth: 2,
-                            borderDash: [5, 5],
-                            pointRadius: 0,
-                            fill: false
-                        }
-                    ]
+                    datasets: siteDatasets
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+                        padding: { bottom: 10 }
+                    },
                     plugins: {
-                        legend: { display: false },
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: 'var(--text-primary)',
+                                font: { size: 9 },
+                                padding: 14,
+                                boxWidth: 10,
+                                boxHeight: 10,
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                filter: function(item) {
+                                    return item.text !== 'Linear Regression Trendline';
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Site',
+                                color: 'var(--text-primary)',
+                                font: { size: 10, weight: 'bold' },
+                                padding: { top: 8 }
+                            }
+                        },
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
-                                    if (context.datasetIndex === 1) return "Linear Regression Trendline";
+                                    if (context.dataset.label === 'Linear Regression Trendline') return "Linear Regression Trendline";
                                     const p = context.raw;
                                     return [
                                         `Isolate ID: ${p.label}`,
