@@ -173,7 +173,7 @@
                             Spearman r = -
                         </span>
                     </div>
-                    <div style="height: 460px; position: relative;">
+                    <div style="height: 520px; position: relative;">
                         <canvas id="bioScatterChart"></canvas>
                     </div>
                 </div>
@@ -186,7 +186,7 @@
                             ANOVA p = -
                         </span>
                     </div>
-                    <div style="height: 380px; position: relative;">
+                    <div style="height: 420px; position: relative;">
                         <canvas id="bioSiteBarChart"></canvas>
                     </div>
                 </div>
@@ -439,7 +439,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     layout: {
-                        padding: { bottom: 10 }
+                        padding: { bottom: 15 }
                     },
                     plugins: {
                         legend: {
@@ -447,7 +447,7 @@
                             labels: {
                                 color: 'var(--text-primary)',
                                 font: { size: 9 },
-                                padding: 14,
+                                padding: 16,
                                 boxWidth: 10,
                                 boxHeight: 10,
                                 usePointStyle: true,
@@ -534,10 +534,19 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+                        padding: { bottom: 10 }
+                    },
                     plugins: {
                         legend: {
                             position: 'bottom',
-                            labels: { color: 'var(--text-primary)', font: { size: 9 } }
+                            labels: {
+                                color: 'var(--text-primary)',
+                                font: { size: 9 },
+                                padding: 14,
+                                boxWidth: 12,
+                                boxHeight: 10
+                            }
                         }
                     },
                     scales: {
@@ -590,7 +599,7 @@
                 title.textContent = pair;
                 
                 const canvasBox = document.createElement("div");
-                canvasBox.style.height = "160px";
+                canvasBox.style.height = "200px";
                 canvasBox.style.position = "relative";
                 const canvas = document.createElement("canvas");
                 canvasBox.appendChild(canvas);
@@ -616,10 +625,18 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        layout: {
+                            padding: { bottom: 5 }
+                        },
                         plugins: {
                             legend: {
                                 position: 'bottom',
-                                labels: { color: 'var(--text-secondary)', font: { size: 9 }, boxWidth: 8 }
+                                labels: {
+                                    color: 'var(--text-secondary)',
+                                    font: { size: 9 },
+                                    boxWidth: 8,
+                                    padding: 10
+                                }
                             }
                         },
                         cutout: '60%'
