@@ -38,12 +38,12 @@ Your contribution must be submitted as a single-row or multi-row CSV file contai
 
 Our CI/CD pipeline automated workflow will validate your submission before merging it into the master database. 
 
-1. **Fork** the [MUMAP GitHub Repository](https://github.com/jabir-hussain/mumap).
+1. **Fork** the [MUMAP GitHub Repository](https://github.com/jabirlab/mumap).
 2. Create a new staging branch:
    ```bash
    git checkout -b contribution/your-name
    ```
-3. Prepare your contribution CSV file. You can fill out the form on our interactive [Submit Data](https://jabir-hussain.github.io/mumap/submit.html) portal and download your validated file.
+3. Prepare your contribution CSV file. You can fill out the form on our interactive [Submit Data](https://jabirlab.github.io/mumap/submit.html) portal and download your validated file.
 4. Save the CSV file inside the `data/contributions/` folder. Name it using the convention: `contribution_[your_name].csv`.
 5. Push your branch and open a **Pull Request (PR)** against the `main` branch.
 6. The automated **Contribution Validator GitHub Action** will run:
