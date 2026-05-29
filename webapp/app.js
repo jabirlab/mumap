@@ -408,7 +408,7 @@ function initFooter() {
                 <span>Jabir Hussain — KC College, HSNC University</span>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/jabir-hussain/mumap" target="_blank" rel="noopener" style="color: var(--accent-blue); text-decoration: none; font-size: 0.75rem;">
+                <a href="https://github.com/jabirlab/mumap" target="_blank" rel="noopener" style="color: var(--accent-blue); text-decoration: none; font-size: 0.75rem;">
                     GitHub Repository ↗
                 </a>
                 <span class="footer-separator">|</span>

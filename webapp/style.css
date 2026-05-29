@@ -74,6 +74,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     background-color: var(--panel-bg);
     border-bottom: 2px solid var(--border-color);
     padding: 0.8rem 2rem;
@@ -108,8 +109,11 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 1.5rem;
+    flex: 1;
+    justify-content: center;
+    gap: clamp(0.45rem, 1vw, 1.5rem);
     list-style: none;
+    min-width: 0;
 }
 
 .nav-item a {
@@ -120,6 +124,7 @@ body {
     padding: 0.4rem 0.8rem;
     border-radius: 4px;
     transition: var(--transition-fast);
+    white-space: nowrap;
 }
 
 .nav-item a:hover {
@@ -138,6 +143,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.8rem;
+    flex-shrink: 0;
 }
 
 .live-badge {
@@ -171,14 +177,14 @@ body {
 
 .grid-3 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
 
 .grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
@@ -215,7 +221,7 @@ body {
 /* Metric KPI Cards */
 .kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 1.2rem;
     margin-bottom: 2rem;
 }
@@ -868,19 +874,59 @@ body {
     .submit-grid {
         grid-template-columns: 1fr;
     }
+    .dr-layout,
+    .net-layout {
+        grid-template-columns: 1fr !important;
+        height: auto !important;
+    }
+    .dr-sidebar,
+    .net-sidebar {
+        height: auto !important;
+        max-height: 360px;
+    }
+    .dr-main,
+    .net-main {
+        min-height: 0;
+        overflow: visible !important;
+    }
+    .param-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
     .navbar {
-        flex-direction: column;
-        gap: 1rem;
+        padding-inline: 1.25rem;
+    }
+    .nav-links {
+        gap: 0.35rem;
+    }
+    .nav-item a {
+        font-size: 0.84rem;
+        padding-inline: 0.45rem;
+    }
+    .live-badge {
+        font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 980px) {
+    .navbar {
+        flex-direction: row;
+        gap: 0.8rem;
         padding: 1rem;
     }
     .nav-links {
-        width: 100%;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        gap: 0.8rem;
+        display: none !important;
+    }
+    .nav-hamburger {
+        display: flex;
+    }
+    .nav-drawer {
+        display: flex;
+    }
+    .nav-badge-container {
+        margin-left: auto;
     }
     .container {
         padding: 1rem;
@@ -891,6 +937,20 @@ body {
     .chat-panel {
         width: calc(100vw - 50px);
         right: 25px;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-badge-container {
+        display: none;
+    }
+    .map-sidebar,
+    .dr-sidebar,
+    .net-sidebar {
+        max-height: none;
+    }
+    .param-grid {
+        grid-template-columns: 1fr !important;
     }
 }
 
@@ -1555,7 +1615,7 @@ html {
     background-color: rgba(0, 212, 255, 0.08);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 980px) {
     .nav-hamburger {
         display: flex;
     }

@@ -173,7 +173,10 @@ html, body, [data-testid="stAppViewContainer"] {
 
 /* ── Mobile navigation toggle menu ── */
 .mobile-nav-panel {
-    padding: 0 1rem 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.85rem 1rem 0.75rem;
     background: #111827;
     border-bottom: 1px solid #1e2d4a;
     margin-bottom: 0.5rem;
@@ -181,11 +184,19 @@ html, body, [data-testid="stAppViewContainer"] {
 .mobile-nav-toggle {
     border: none;
     outline: none;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
 }
 .mobile-nav-toggle summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    min-height: 54px;
+    margin: 0 auto;
     padding: 0.7rem 1rem;
     background: rgba(15, 23, 42, 0.8);
     border: 1px solid #1e2d4a;
@@ -209,6 +220,15 @@ html, body, [data-testid="stAppViewContainer"] {
     transform: rotate(180deg);
     color: #00d4ff;
 }
+.mobile-nav-toggle summary::after {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.mobile-nav-toggle[open] summary::after {
+    transform: translateY(-50%) rotate(180deg);
+}
 .mobile-nav-toggle summary:hover {
     background: rgba(15, 23, 42, 1);
     border-color: rgba(0, 212, 255, 0.3);
@@ -217,7 +237,11 @@ html, body, [data-testid="stAppViewContainer"] {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    width: 100%;
+    max-width: 360px;
     margin-top: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
     padding: 0.4rem;
     background: rgba(15, 23, 42, 0.6);
     border-radius: 10px;
@@ -920,12 +944,12 @@ elif current_page == "🗺️ Map Atlas":
                                         color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
                                         size="Isolates", size_max=40, zoom=11, height=500)
                 fig.update_layout(mapbox_style="carto-darkmatter", **DARK,
-                                  margin=dict(l=0, r=0, t=30, b=0),
                                   coloraxis_colorbar=dict(
                                       len=0.6, thickness=15,
                                       title_font_size=11,
                                       tickfont_size=10,
                                       y=0.5))
+                fig.update_layout(margin=dict(l=0, r=0, t=30, b=0))
                 st.plotly_chart(fig, use_container_width=True,
                                 config=PLOTLY_CONFIG)
 
@@ -973,12 +997,17 @@ elif current_page == "📊 Resistance":
                              barmode="group", color_discrete_map=scm)
                 fig.add_hline(y=50, line_dash="dash", line_color="#ff4d6d",
                               annotation_text="50%")
-                fig.update_layout(**DARK, height=380, yaxis_range=[0, 110], title=None,
+                fig.update_layout(**DARK, height=500, yaxis_range=[0, 110], title=None,
                                   bargap=0.15, bargroupgap=0.08,
-                                  xaxis_tickangle=-45,
-                                  legend=dict(orientation='h', yanchor='bottom',
-                                              y=-0.35, xanchor='center', x=0.5,
-                                              font=dict(size=10)))
+                                  xaxis=dict(title=None, tickangle=-45,
+                                             tickfont=dict(size=10), automargin=True),
+                                  yaxis=dict(title="Resistance (%)", automargin=True),
+                                  legend_title_text="",
+                                  legend=dict(orientation='h', yanchor='top',
+                                              y=-0.18, xanchor='center', x=0.5,
+                                              font=dict(size=10),
+                                              traceorder="normal"))
+                fig.update_layout(margin=dict(l=35, r=15, t=35, b=160))
                 st.plotly_chart(fig, use_container_width=True,
                                 config={'responsive': True, 'displayModeBar': False})
 
