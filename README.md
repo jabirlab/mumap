@@ -3,9 +3,9 @@
 #### *Science Honours Program (SHP) | HSNC University, Mumbai*
 
 **Student Investigator:** Jabir Hussain (BSc Microbiology, KC College, Churchgate, Mumbai)  
-**GitHub Repository:** [github.com/jabir-hussain/mumap](https://github.com/jabir-hussain/mumap)  
-**Live Static Web Atlas:** [jabir-hussain.github.io/mumap](https://jabir-hussain.github.io/mumap)  
-**Interactive Streamlit Portal:** [jabir-hussain.streamlit.app](https://jabir-hussain.streamlit.app)  
+**GitHub Repository:** [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap)  
+**Live Static Web Atlas:** [jabirlab.github.io/mumap](https://jabirlab.github.io/mumap)  
+**Interactive Streamlit Portal:** [mymumap.streamlit.app](https://jabirlab.streamlit.app)  
 
 ---
 
@@ -125,7 +125,7 @@ mumap/
 ### A. Prerequisite Installation
 Ensure you have Python 3.10+ installed. Clone the repository and install dependencies:
 ```bash
-git clone https://github.com/jabir-hussain/mumap.git
+git clone https://github.com/jabirlab/mumap.git
 cd mumap
 pip install -r requirements.txt
 ```
@@ -139,7 +139,7 @@ python pipeline/main.py
 ### C. Launch the Streamlit Dashboard
 Execute the interactive Streamlit dashboard locally:
 ```bash
-streamlit run streamlit_app.py
+streamlit run app.py
 ```
 
 ### D. Serve the Web Atlas
