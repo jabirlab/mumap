@@ -52,11 +52,12 @@ DARK = dict(
 PLOTLY_CONFIG = dict(responsive=True, displayModeBar=False)
 PAGES = [
     "🏠 Home", "🗺️ Map Atlas", "📊 Resistance",
-    "📈 Dose-Response", "🧬 Biofilm & Synergy", "💻 In Silico", "📥 Contribute",
+    "📈 Dose-Response", "💻 In Silico", "📥 Contribute",
 ]
 
 # Mapping clean URL values back to exact state variables
 URL_MAP = {p.split()[-1].lower(): p for p in PAGES}
+URL_MAP["map"] = "🗺️ Map Atlas"
 
 # ═══════════════════════════════════════════════════════════════
 # ROUTING & SESSION STATE
@@ -105,8 +106,6 @@ def color_significant(val):
 # ═══════════════════════════════════════════════════════════════
 amr_results   = load_json("webapp/data/amr_results.json")
 curves_data   = load_json("webapp/data/curves.json")
-biofilm_data  = load_json("webapp/data/biofilm.json")
-synergy_data  = load_json("webapp/data/synergy.json")
 insilico_data = load_json("webapp/data/insilico.json")
 
 site_names: dict = {}
@@ -157,11 +156,16 @@ div[data-testid="stElementContainer"]:has(.mobile-nav-panel) {
         display: block !important;
     }
     /* Stacking columns on mobile device viewports */
-    div[data-testid="column"] {
+    div[data-testid="column"],
+    div[data-testid="stColumn"] {
         min-width: 100% !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
     }
+}
+
+:root {
+    --app-gutter: 2.5rem;
 }
 
 html, body, [data-testid="stAppViewContainer"] {
@@ -350,25 +354,27 @@ hr { border-color:#111827 !important; }
 }
 
 /* Section head */
-.section-head { padding: 1.5rem 2.5rem 0.5rem; }
+.section-head { padding: 1.5rem var(--app-gutter) 0.5rem; }
 .section-head h2 { font-size: 1.4rem; font-weight: 800; color: #e2e8f0; margin: 0 0 0.25rem; }
 .section-head p  { font-size: 0.84rem; color: #475569; margin: 0; line-height: 1.5; }
+.explore-head { padding: 1.4rem var(--app-gutter) 0.4rem; }
 
 /* Responsive classes */
-.page-content-wrapper {
-    padding: 0 2.5rem;
+.page-content-wrapper,
+[class*="st-key-page_body_"] {
+    padding: 0.25rem var(--app-gutter) 2rem !important;
 }
 .home-hero {
-    padding: 3.8rem 2rem 2.5rem;
+    padding: 3.8rem var(--app-gutter) 2.5rem;
 }
 .home-kpi-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 0.75rem;
-    padding: 1.2rem 2rem;
+    padding: 1.2rem var(--app-gutter);
 }
 .site-detail-panel {
-    margin: 1.2rem 2rem 0;
+    margin: 1.2rem var(--app-gutter) 0;
     padding: 1.6rem 2rem;
 }
 .site-detail-grid {
@@ -377,7 +383,7 @@ hr { border-color:#111827 !important; }
     gap: 0.75rem;
 }
 .site-footer {
-    margin: 3rem 2rem 0;
+    margin: 3rem var(--app-gutter) 0;
 }
 
 @media (max-width: 992px) {
@@ -388,25 +394,30 @@ hr { border-color:#111827 !important; }
 }
 
 @media (max-width: 768px) {
-    .page-content-wrapper {
-        padding: 0 1rem !important;
+    :root {
+        --app-gutter: 1rem;
+    }
+    .page-content-wrapper,
+    [class*="st-key-page_body_"] {
+        padding: 0.25rem var(--app-gutter) 1.5rem !important;
     }
     .home-hero {
-        padding: 2.5rem 1rem 1.5rem !important;
+        padding: 2.5rem var(--app-gutter) 1.5rem !important;
     }
     .home-kpi-grid {
         grid-template-columns: repeat(2, 1fr);
-        padding: 0.8rem 0.8rem !important;
+        padding: 0.8rem var(--app-gutter) !important;
     }
     .site-detail-panel {
-        margin: 1rem 0.8rem 0 !important;
+        margin: 1rem var(--app-gutter) 0 !important;
         padding: 1.2rem 1.2rem !important;
     }
     .site-footer {
-        margin: 2rem 0.8rem 0 !important;
+        margin: 2rem var(--app-gutter) 0 !important;
     }
-    .section-head {
-        padding: 1rem 0.8rem 0.4rem !important;
+    .section-head,
+    .explore-head {
+        padding: 1rem var(--app-gutter) 0.4rem !important;
     }
     .mumap-nav {
         padding: 0 1rem !important;
@@ -422,13 +433,21 @@ hr { border-color:#111827 !important; }
     }
 }
 
-/* Responsive Plotly chart containers */
+/* Responsive Plotly & Folium map containers */
 [data-testid="stPlotlyChart"] {
-    padding: 0 0.5rem;
+    padding: 0 0.25rem;
 }
 [data-testid="stPlotlyChart"] > div {
     border-radius: 12px;
     overflow: hidden;
+}
+[data-testid="stCustomComponentV1"] iframe,
+iframe[title*="streamlit_folium"] {
+    border-radius: 12px !important;
+    border: 1px solid #1a2840 !important;
+    background: #0a0f1e !important;
+    width: 100% !important;
+    display: block !important;
 }
 
 /* Responsive metric cards on mobile */
@@ -631,7 +650,7 @@ if current_page == "🏠 Home":
 
         # ── Site Explorer ──────────────────────────────────────────────────────
         st.markdown("""
-<div style="padding:1.4rem 2rem 0.4rem;">
+<div class="explore-head">
   <h2 style="font-size:1.15rem;font-weight:700;color:#e2e8f0;margin:0 0 0.2rem;">
     🔍 Explore Sampling Sites
   </h2>
@@ -641,9 +660,7 @@ if current_page == "🏠 Home":
 </div>
 """, unsafe_allow_html=True)
 
-        # Search dropdown (centred)
-        _g1, _g2, _g3 = st.columns([1, 8, 1])
-        with _g2:
+        with st.container(key="page_body_home_explorer"):
             all_sites = amr_results["sites"]
             _slm = {
                 code: f"{code}  —  {amr_results['site_stats'][code]['site_name']}"
@@ -658,9 +675,7 @@ if current_page == "🏠 Home":
                 key="home_search",
             )
 
-        # Quick-click site cards
-        _g1b, _g2b, _g3b = st.columns([1, 8, 1])
-        with _g2b:
+            # Quick-click site cards
             _card_cols = st.columns(len(all_sites), gap="small")
             quick_pick = None
             for _ci, _code in enumerate(all_sites):
@@ -757,8 +772,7 @@ if current_page == "🏠 Home":
             # Site charts
             site_isos = [i for i in amr_results["isolates"] if i["site"] == sel_code]
             if site_isos:
-                _a, chart_col, _b = st.columns([1, 8, 1])
-                with chart_col:
+                with st.container(key="page_body_home_charts"):
                     st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
                     c1, c2, c3 = st.columns(3, gap="medium")
 
@@ -822,8 +836,8 @@ if current_page == "🏠 Home":
                                           showlegend=True,
                                           legend=dict(orientation='h', yanchor='top',
                                                       y=-0.2, xanchor='center', x=0.5,
-                                                      font=dict(size=10)),
-                                          margin=dict(l=20, r=20, t=30, b=100))
+                                                      font=dict(size=10)))
+                        fig.update_layout(margin=dict(l=20, r=20, t=30, b=100))
                         st.plotly_chart(fig, use_container_width=True,
                                         config=PLOTLY_CONFIG)
 
@@ -848,7 +862,7 @@ if current_page == "🏠 Home":
                                  use_container_width=True, hide_index=True, height=300)
 
                     st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
-                    n1, n2, n3, n4 = st.columns(4)
+                    n1, n2, n3 = st.columns(3)
                     with n1:
                         if st.button("🗺️ View on Map", use_container_width=True):
                             nav_to("🗺️ Map Atlas")
@@ -858,14 +872,10 @@ if current_page == "🏠 Home":
                     with n3:
                         if st.button("📈 Dose-Response", use_container_width=True):
                             nav_to("📈 Dose-Response")
-                    with n4:
-                        if st.button("🧬 Biofilm Data", use_container_width=True):
-                            nav_to("🧬 Biofilm & Synergy")
 
     else:
-        st.markdown('<div class="page-content-wrapper" style="padding-top:1rem;">', unsafe_allow_html=True)
-        st.warning("⚠️ No pipeline data found. Run `python pipeline/main.py` to generate data.")
-        st.markdown('</div>', unsafe_allow_html=True)
+        with st.container(key="page_body_home_empty"):
+            st.warning("⚠️ No pipeline data found. Run `python pipeline/main.py` to generate data.")
 
     st.markdown("""
 <div class="site-footer" style="border-top:1px solid #111827;padding:1.4rem 0;
@@ -885,73 +895,90 @@ elif current_page == "🗺️ Map Atlas":
                 '<p>Site markers sized by isolate count · 🟢 Low · 🟡 Moderate · 🔴 High MAR risk</p></div>',
                 unsafe_allow_html=True)
 
-    if not amr_results:
-        st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
-        st.error("No data found.")
-        st.markdown('</div>', unsafe_allow_html=True)
-    else:
-        _g1, _mc, _g2 = st.columns([1, 10, 1])
-        with _mc:
+    with st.container(key="page_body_map"):
+        if not amr_results:
+            st.error("No data found.")
+        else:
             all_sites = amr_results["sites"]
             sel_sites = st.multiselect("Show Sites", all_sites, default=all_sites,
                                        format_func=lambda x: f"{x} · {site_names.get(x,x)}")
 
-        if not sel_sites:
-            _g1, _mc, _g2 = st.columns([1, 10, 1])
-            with _mc:
+            if not sel_sites:
                 st.info("Select at least one site above to display the map.")
-        else:
-            try:
-                import folium
-                from streamlit_folium import st_folium
-                m = folium.Map(location=[19.04, 72.83], zoom_start=12, tiles="CartoDB dark_matter")
-                for code in sel_sites:
-                    s = amr_results["site_stats"][code]
-                    mv = s["mean_mar"]
-                    col = "#ff4d6d" if mv >= 0.4 else ("#ffb347" if mv >= 0.2 else "#00ff9d")
-                    risk = "HIGH RISK" if mv >= 0.4 else ("MODERATE RISK" if mv >= 0.2 else "LOW RISK")
-                    popup_html = f"""
-<div style="font-family:'Inter',sans-serif;font-size:0.84rem;min-width:210px;padding:4px;">
+            else:
+                lats = [amr_results["site_stats"][c]["latitude"] for c in sel_sites]
+                lons = [amr_results["site_stats"][c]["longitude"] for c in sel_sites]
+                center_lat = sum(lats) / len(lats)
+                center_lon = sum(lons) / len(lons)
+
+                try:
+                    import folium
+                    from streamlit_folium import st_folium
+                    m = folium.Map(
+                        location=[center_lat, center_lon],
+                        zoom_start=14 if len(sel_sites) == 1 else 12,
+                        tiles="CartoDB dark_matter",
+                    )
+                    for code in sel_sites:
+                        s = amr_results["site_stats"][code]
+                        mv = s["mean_mar"]
+                        col = "#ff4d6d" if mv >= 0.4 else ("#ffb347" if mv >= 0.2 else "#00ff9d")
+                        badge_fg = "#ffffff" if mv >= 0.4 else "#070d1a"
+                        risk = "HIGH RISK" if mv >= 0.4 else ("MODERATE RISK" if mv >= 0.2 else "LOW RISK")
+                        popup_html = f"""
+<div style="font-family:'Inter',sans-serif;font-size:0.84rem;min-width:210px;padding:4px;color:#0f172a;">
   <b style="font-size:1rem;">{s["site_name"]}</b><br>
-  <span style="background:{col};color:#fff;padding:2px 8px;border-radius:10px;
+  <span style="background:{col};color:{badge_fg};padding:2px 8px;border-radius:10px;
                font-size:0.7rem;font-weight:700;display:inline-block;margin:5px 0;">{risk}</span>
   <table style="width:100%;border-collapse:collapse;font-size:0.79rem;margin-top:3px;">
-    <tr><td style="color:#666;">Environment</td><td><b>{s["environment_type"]}</b></td></tr>
-    <tr><td style="color:#666;">Isolates</td><td><b>{s["n_isolates"]}</b></td></tr>
-    <tr><td style="color:#666;">Mean MAR</td><td><b style="color:{col};">{mv:.3f}</b></td></tr>
+    <tr><td style="color:#475569;">Environment</td><td><b>{s["environment_type"]}</b></td></tr>
+    <tr><td style="color:#475569;">Isolates</td><td><b>{s["n_isolates"]}</b></td></tr>
+    <tr><td style="color:#475569;">Mean MAR</td><td><b style="color:{'#d90429' if mv >= 0.4 else ('#b45309' if mv >= 0.2 else '#059669')};">{mv:.3f}</b></td></tr>
   </table>
 </div>"""
-                    folium.CircleMarker(
-                        location=[s["latitude"], s["longitude"]],
-                        radius=10 + s["n_isolates"] * 0.35,
-                        popup=folium.Popup(popup_html, max_width=270),
-                        tooltip=f"{s['site_name']} · MAR {mv:.3f}",
-                        color=col, fill=True, fill_color=col,
-                        fill_opacity=0.45, weight=2.5,
-                    ).add_to(m)
-                st_folium(m, use_container_width=True, height=560, returned_objects=[])
-            except ImportError:
-                st.info("ℹ️ `streamlit-folium` not installed — showing Plotly fallback.")
-                md = [{"Site": amr_results["site_stats"][c]["site_name"],
-                       "Lat": amr_results["site_stats"][c]["latitude"],
-                       "Lon": amr_results["site_stats"][c]["longitude"],
-                       "MAR Index": amr_results["site_stats"][c]["mean_mar"],
-                       "Isolates": amr_results["site_stats"][c]["n_isolates"]}
-                      for c in sel_sites]
-                mdf = pd.DataFrame(md)
-                fig = px.scatter_mapbox(mdf, lat="Lat", lon="Lon", hover_name="Site",
-                                        color="MAR Index",
-                                        color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
-                                        size="Isolates", size_max=40, zoom=11, height=500)
-                fig.update_layout(mapbox_style="carto-darkmatter", **DARK,
-                                  coloraxis_colorbar=dict(
-                                      len=0.6, thickness=15,
-                                      title_font_size=11,
-                                      tickfont_size=10,
-                                      y=0.5))
-                fig.update_layout(margin=dict(l=0, r=0, t=30, b=0))
-                st.plotly_chart(fig, use_container_width=True,
-                                config=PLOTLY_CONFIG)
+                        folium.CircleMarker(
+                            location=[s["latitude"], s["longitude"]],
+                            radius=10 + s["n_isolates"] * 0.35,
+                            popup=folium.Popup(popup_html, max_width=270),
+                            tooltip=f"{s['site_name']} · MAR {mv:.3f}",
+                            color=col, fill=True, fill_color=col,
+                            fill_opacity=0.45, weight=2.5,
+                        ).add_to(m)
+                    if len(sel_sites) > 1:
+                        m.fit_bounds([[min(lats), min(lons)], [max(lats), max(lons)]], padding=(40, 40))
+                    st_folium(m, use_container_width=True, height=560, returned_objects=[])
+                except ImportError:
+                    st.info("ℹ️ `streamlit-folium` not installed — showing Plotly fallback.")
+                    md = [{"Site": amr_results["site_stats"][c]["site_name"],
+                           "Lat": amr_results["site_stats"][c]["latitude"],
+                           "Lon": amr_results["site_stats"][c]["longitude"],
+                           "MAR Index": amr_results["site_stats"][c]["mean_mar"],
+                           "Isolates": amr_results["site_stats"][c]["n_isolates"]}
+                          for c in sel_sites]
+                    mdf = pd.DataFrame(md)
+                    if hasattr(px, "scatter_map"):
+                        fig = px.scatter_map(mdf, lat="Lat", lon="Lon", hover_name="Site",
+                                             color="MAR Index",
+                                             color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
+                                             center=dict(lat=center_lat, lon=center_lon),
+                                             size="Isolates", size_max=40, zoom=11.5, height=500,
+                                             map_style="carto-darkmatter")
+                    else:
+                        fig = px.scatter_mapbox(mdf, lat="Lat", lon="Lon", hover_name="Site",
+                                                color="MAR Index",
+                                                color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
+                                                center=dict(lat=center_lat, lon=center_lon),
+                                                size="Isolates", size_max=40, zoom=11.5, height=500)
+                        fig.update_layout(mapbox_style="carto-darkmatter")
+                    fig.update_layout(**DARK,
+                                      coloraxis_colorbar=dict(
+                                          len=0.6, thickness=15,
+                                          title_font_size=11,
+                                          tickfont_size=10,
+                                          y=0.5))
+                    fig.update_layout(margin=dict(l=0, r=0, t=30, b=0))
+                    st.plotly_chart(fig, use_container_width=True,
+                                    config=PLOTLY_CONFIG)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -961,109 +988,108 @@ elif current_page == "📊 Resistance":
     st.markdown('<div class="section-head"><h2>📊 AMR Resistance Profiles</h2>'
                 '<p>S/I/R heatmaps · MAR distributions · resistance frequency · statistical tests</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
-    sel_sites, sel_abx, sel_genera, mar_range, filtered, scm = render_filters()
+    with st.container(key="page_body_resistance"):
+        sel_sites, sel_abx, sel_genera, mar_range, filtered, scm = render_filters()
 
-    if filtered:
-        col1, col2 = st.columns(2, gap="large")
-        with col1:
-            st.markdown("#### MAR Index Distribution by Site")
-            fm = [{"Site": site_names.get(i["site"], i["site"]),
-                   "MAR Index": i["mar_index"]} for i in filtered]
-            mdf = pd.DataFrame(fm)
-            fig = px.violin(mdf, x="Site", y="MAR Index", color="Site",
-                            points="all", box=True, color_discrete_map=scm)
-            fig.add_hline(y=0.2, line_dash="dash", line_color="#ff4d6d",
-                          annotation_text="Krumperman 0.2")
-            fig.add_hline(y=0.5, line_dash="dot", line_color="#ffb347",
-                          annotation_text="MDR 0.5")
-            fig.update_layout(**DARK, height=380, showlegend=False, title=None,
-                              xaxis_tickangle=-45)
-            st.plotly_chart(fig, use_container_width=True,
-                            config={'responsive': True, 'displayModeBar': False})
-
-        with col2:
-            st.markdown("#### Resistance Frequency by Antibiotic")
-            fd_list = []
-            for site in sel_sites:
-                for abx in sel_abx:
-                    rate = amr_results["resistance_frequency"].get(site, {}).get(abx, 0) * 100
-                    fd_list.append({"Site": site_names.get(site, site),
-                                    "Drug": abx, "Resistance (%)": rate})
-            fdf = pd.DataFrame(fd_list)
-            if not fdf.empty:
-                fig = px.bar(fdf, x="Drug", y="Resistance (%)", color="Site",
-                             barmode="group", color_discrete_map=scm)
-                fig.add_hline(y=50, line_dash="dash", line_color="#ff4d6d",
-                              annotation_text="50%")
-                fig.update_layout(**DARK, height=500, yaxis_range=[0, 110], title=None,
-                                  bargap=0.15, bargroupgap=0.08,
-                                  xaxis=dict(title=None, tickangle=-45,
-                                             tickfont=dict(size=10), automargin=True),
-                                  yaxis=dict(title="Resistance (%)", automargin=True),
-                                  legend_title_text="",
-                                  legend=dict(orientation='h', yanchor='top',
-                                              y=-0.18, xanchor='center', x=0.5,
-                                              font=dict(size=10),
-                                              traceorder="normal"))
-                fig.update_layout(margin=dict(l=35, r=15, t=35, b=160))
+        if filtered:
+            col1, col2 = st.columns(2, gap="large")
+            with col1:
+                st.markdown("#### MAR Index Distribution by Site")
+                fm = [{"Site": site_names.get(i["site"], i["site"]),
+                       "MAR Index": i["mar_index"]} for i in filtered]
+                mdf = pd.DataFrame(fm)
+                fig = px.violin(mdf, x="Site", y="MAR Index", color="Site",
+                                points="all", box=True, color_discrete_map=scm)
+                fig.add_hline(y=0.2, line_dash="dash", line_color="#ff4d6d",
+                              annotation_text="Krumperman 0.2")
+                fig.add_hline(y=0.5, line_dash="dot", line_color="#ffb347",
+                              annotation_text="MDR 0.5")
+                fig.update_layout(**DARK, height=380, showlegend=False, title=None,
+                                  xaxis_tickangle=-45)
                 st.plotly_chart(fig, use_container_width=True,
                                 config={'responsive': True, 'displayModeBar': False})
 
-        st.markdown("#### S/I/R Susceptibility Matrix")
-        hmap = []
-        for iso in filtered[:80]:
-            row = {"Isolate": iso["id"]}
-            for a in sel_abx:
-                row[a] = {"R": 0, "I": 0.5, "S": 1}.get(iso["sir"].get(a, "S"), 1)
-            hmap.append(row)
-        if hmap:
-            hdf = pd.DataFrame(hmap).set_index("Isolate")
-            cp = [c for c in sel_abx if c in hdf.columns]
-            fig = px.imshow(hdf[cp],
-                            color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
-                            zmin=0, zmax=1, aspect="auto",
-                            height=min(450, max(280, len(hmap)*9+60)),
-                            labels=dict(color="S/I/R"))
-            fig.update_traces(xgap=2, ygap=1)
-            fig.update_coloraxes(colorbar=dict(tickvals=[0,0.5,1],
-                                               ticktext=["R","I","S"], len=0.5))
-            fig.update_layout(**DARK, title=f"S/I/R Matrix ({len(hmap)} isolates)",
-                              xaxis_tickangle=-45)
-            st.plotly_chart(fig, use_container_width=True,
-                            config={'responsive': True, 'displayModeBar': False})
+            with col2:
+                st.markdown("#### Resistance Frequency by Antibiotic")
+                fd_list = []
+                for site in sel_sites:
+                    for abx in sel_abx:
+                        rate = amr_results["resistance_frequency"].get(site, {}).get(abx, 0) * 100
+                        fd_list.append({"Site": site_names.get(site, site),
+                                        "Drug": abx, "Resistance (%)": rate})
+                fdf = pd.DataFrame(fd_list)
+                if not fdf.empty:
+                    fig = px.bar(fdf, x="Drug", y="Resistance (%)", color="Site",
+                                 barmode="group", color_discrete_map=scm)
+                    fig.add_hline(y=50, line_dash="dash", line_color="#ff4d6d",
+                                  annotation_text="50%")
+                    fig.update_layout(**DARK, height=500, yaxis_range=[0, 110], title=None,
+                                      bargap=0.15, bargroupgap=0.08,
+                                      xaxis=dict(title=None, tickangle=-45,
+                                                 tickfont=dict(size=10), automargin=True),
+                                      yaxis=dict(title="Resistance (%)", automargin=True),
+                                      legend_title_text="",
+                                      legend=dict(orientation='h', yanchor='top',
+                                                  y=-0.18, xanchor='center', x=0.5,
+                                                  font=dict(size=10),
+                                                  traceorder="normal"))
+                    fig.update_layout(margin=dict(l=35, r=15, t=35, b=160))
+                    st.plotly_chart(fig, use_container_width=True,
+                                    config={'responsive': True, 'displayModeBar': False})
 
-        st.divider()
-        with st.expander("📐 Statistical Validation (Kruskal-Wallis & Chi-Square)", expanded=False):
-            sc1, sc2 = st.columns(2, gap="large")
-            with sc1:
-                st.markdown("**Kruskal-Wallis** — Non-parametric ANOVA across sites")
-                kw = amr_results.get("statistics", {}).get("kruskal_wallis", {})
-                if "H" in kw:
-                    sig = kw["p"] < 0.05
-                    ma, mb = st.columns(2)
-                    ma.metric("H Statistic", f"{kw['H']:.3f}")
-                    mb.metric("p-value", f"{kw['p']:.4e}")
-                    (st.success if sig else st.info)(
-                        "✓ Significant site differences (p < 0.05)" if sig
-                        else "No significant differences detected"
-                    )
-            with sc2:
-                st.markdown("**Chi-Square** — Resistance independence per drug")
-                chi = amr_results.get("statistics", {}).get("chi_square", {})
-                chi_rows = [
-                    {"Drug": a, "Full Name": ABX_NAMES.get(a, a),
-                     "χ²": round(r["chi2"], 3), "p-value": f"{r['p']:.4e}",
-                     "Significant?": "✓ YES" if r["p"] < 0.05 else "✗ NO"}
-                    for a, r in chi.items() if "chi2" in r
-                ]
-                if chi_rows:
-                    st.dataframe(
-                        pd.DataFrame(chi_rows).style.map(color_significant, subset=["Significant?"]),
-                        use_container_width=True, hide_index=True
-                    )
-    st.markdown('</div>', unsafe_allow_html=True)
+            st.markdown("#### S/I/R Susceptibility Matrix")
+            hmap = []
+            for iso in filtered[:80]:
+                row = {"Isolate": iso["id"]}
+                for a in sel_abx:
+                    row[a] = {"R": 0, "I": 0.5, "S": 1}.get(iso["sir"].get(a, "S"), 1)
+                hmap.append(row)
+            if hmap:
+                hdf = pd.DataFrame(hmap).set_index("Isolate")
+                cp = [c for c in sel_abx if c in hdf.columns]
+                fig = px.imshow(hdf[cp],
+                                color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
+                                zmin=0, zmax=1, aspect="auto",
+                                height=min(450, max(280, len(hmap)*9+60)),
+                                labels=dict(color="S/I/R"))
+                fig.update_traces(xgap=2, ygap=1)
+                fig.update_coloraxes(colorbar=dict(tickvals=[0,0.5,1],
+                                                   ticktext=["R","I","S"], len=0.5))
+                fig.update_layout(**DARK, title=f"S/I/R Matrix ({len(hmap)} isolates)",
+                                  xaxis_tickangle=-45)
+                st.plotly_chart(fig, use_container_width=True,
+                                config={'responsive': True, 'displayModeBar': False})
+
+            st.divider()
+            with st.expander("📐 Statistical Validation (Kruskal-Wallis & Chi-Square)", expanded=False):
+                sc1, sc2 = st.columns(2, gap="large")
+                with sc1:
+                    st.markdown("**Kruskal-Wallis** — Non-parametric ANOVA across sites")
+                    kw = amr_results.get("statistics", {}).get("kruskal_wallis", {})
+                    if "H" in kw:
+                        sig = kw["p"] < 0.05
+                        ma, mb = st.columns(2)
+                        ma.metric("H Statistic", f"{kw['H']:.3f}")
+                        mb.metric("p-value", f"{kw['p']:.4e}")
+                        (st.success if sig else st.info)(
+                            "✓ Significant site differences (p < 0.05)" if sig
+                            else "No significant differences detected"
+                        )
+                with sc2:
+                    st.markdown("**Chi-Square** — Resistance independence per drug")
+                    chi = amr_results.get("statistics", {}).get("chi_square", {})
+                    chi_rows = [
+                        {"Drug": a, "Full Name": ABX_NAMES.get(a, a),
+                         "χ²": round(r["chi2"], 3), "p-value": f"{r['p']:.4e}",
+                         "Significant?": "✓ YES" if r["p"] < 0.05 else "✗ NO"}
+                        for a, r in chi.items() if "chi2" in r
+                    ]
+                    if chi_rows:
+                        st.dataframe(
+                            pd.DataFrame(chi_rows).style.map(color_significant, subset=["Significant?"]),
+                            use_container_width=True, hide_index=True
+                        )
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1073,163 +1099,69 @@ elif current_page == "📈 Dose-Response":
     st.markdown('<div class="section-head"><h2>📈 Sigmoidal Dose-Response Curves</h2>'
                 '<p>4-Parameter Logistic fits for broth microdilution OD₆₀₀ data · IC₅₀ and MIC₉₀ annotations</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
-    if not curves_data:
-        st.error("No dose-response data. Run the pipeline first.")
-    else:
-        curves_list = curves_data["curves"]
-        isolates_dr = sorted({c["isolate_id"] for c in curves_list})
-        fc1, fc2, fc3 = st.columns([2, 2, 2])
-        with fc1:
-            selected_iso = st.selectbox("Isolate ID", isolates_dr)
-        with fc2:
-            selected_drug = st.selectbox("Antibiotic", ["CIP","AMP","TET","GEN","MEM"],
-                                         format_func=lambda x: f"{x} — {ABX_NAMES.get(x,x)}")
-        curve = next((c for c in curves_list
-                      if c["isolate_id"] == selected_iso and c["antibiotic"] == selected_drug), None)
-
-        if not curve:
-            st.warning(f"No curve found for **{selected_iso}** × **{selected_drug}**.")
+    with st.container(key="page_body_doseresponse"):
+        if not curves_data:
+            st.error("No dose-response data. Run the pipeline first.")
         else:
-            m1, m2, m3, m4, m5 = st.columns(5)
-            m1.metric("Isolate", selected_iso)
-            m2.metric("Genus", curve["genus"])
-            m3.metric("IC₅₀", f"{curve['ic50']:.3f} µg/mL")
-            m4.metric("MIC₉₀", f"{curve['mic']:.3f} µg/mL")
-            r2 = curve["r_squared"]
-            m5.metric("R²", f"{r2:.4f}", delta="Good fit" if r2 >= 0.85 else "Poor fit",
-                      delta_color="normal" if r2 >= 0.85 else "inverse")
+            curves_list = curves_data["curves"]
+            isolates_dr = sorted({c["isolate_id"] for c in curves_list})
+            fc1, fc2, fc3 = st.columns([2, 2, 2])
+            with fc1:
+                selected_iso = st.selectbox("Isolate ID", isolates_dr)
+            with fc2:
+                selected_drug = st.selectbox("Antibiotic", ["CIP","AMP","TET","GEN","MEM"],
+                                             format_func=lambda x: f"{x} — {ABX_NAMES.get(x,x)}")
+            curve = next((c for c in curves_list
+                          if c["isolate_id"] == selected_iso and c["antibiotic"] == selected_drug), None)
 
-            concs_exp = np.array(curve["concentrations"])
-            inhib_exp = np.array(curve["inhibition_pct"])
-            x_fit = np.logspace(np.log10(max(0.05, concs_exp.min()*0.5)),
-                                np.log10(concs_exp.max()*2), 200)
-            y_fit = 100.0 / (1.0 + (curve["ic50"] / x_fit) ** curve["hill"])
+            if not curve:
+                st.warning(f"No curve found for **{selected_iso}** × **{selected_drug}**.")
+            else:
+                m1, m2, m3, m4, m5 = st.columns(5)
+                m1.metric("Isolate", selected_iso)
+                m2.metric("Genus", curve["genus"])
+                m3.metric("IC₅₀", f"{curve['ic50']:.3f} µg/mL")
+                m4.metric("MIC₉₀", f"{curve['mic']:.3f} µg/mL")
+                r2 = curve["r_squared"]
+                m5.metric("R²", f"{r2:.4f}", delta="Good fit" if r2 >= 0.85 else "Poor fit",
+                          delta_color="normal" if r2 >= 0.85 else "inverse")
 
-            fig = go.Figure()
-            fig.add_trace(go.Scatter(
-                x=np.concatenate([x_fit, x_fit[::-1]]),
-                y=np.concatenate([y_fit+5, (y_fit-5)[::-1]]),
-                fill="toself", fillcolor="rgba(0,212,255,0.06)",
-                line=dict(color="rgba(0,0,0,0)"), showlegend=False, hoverinfo="skip",
-            ))
-            fig.add_trace(go.Scatter(x=x_fit, y=y_fit, mode="lines", name="4PL Sigmoid",
-                                     line=dict(color="#00d4ff", width=3)))
-            fig.add_trace(go.Scatter(x=concs_exp, y=inhib_exp, mode="markers",
-                                     name="Experimental",
-                                     marker=dict(color="#00ff9d", size=10,
-                                                 line=dict(color="#fff", width=1.5))))
-            fig.add_vline(x=curve["ic50"], line_dash="dash", line_color="#ff4d6d",
-                          annotation_text=f"IC₅₀ {curve['ic50']:.2f}",
-                          annotation_position="top right")
-            fig.add_vline(x=curve["mic"], line_dash="dot", line_color="#ffb347",
-                          annotation_text=f"MIC₉₀ {curve['mic']:.2f}",
-                          annotation_position="top left")
-            fig.update_layout(**DARK, height=460, xaxis_type="log",
-                              xaxis_title="Antibiotic Concentration (µg/mL, log)",
-                              yaxis_title="Growth Inhibition (%)", yaxis_range=[-5, 110],
-                              legend=dict(orientation='h', yanchor='top',
-                                          y=-0.2, xanchor='center', x=0.5,
-                                          font=dict(size=10)),
-                              title=f"{selected_iso} · {curve['genus']} · {selected_drug}")
-            fig.update_layout(margin=dict(b=100))
-            st.plotly_chart(fig, use_container_width=True,
-                            config={'responsive': True, 'displayModeBar': False})
-    st.markdown('</div>', unsafe_allow_html=True)
+                concs_exp = np.array(curve["concentrations"])
+                inhib_exp = np.array(curve["inhibition_pct"])
+                x_fit = np.logspace(np.log10(max(0.05, concs_exp.min()*0.5)),
+                                    np.log10(concs_exp.max()*2), 200)
+                y_fit = 100.0 / (1.0 + (curve["ic50"] / x_fit) ** curve["hill"])
 
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# PAGE: BIOFILM & SYNERGY
-# ═══════════════════════════════════════════════════════════════════════════════
-elif current_page == "🧬 Biofilm & Synergy":
-    st.markdown('<div class="section-head"><h2>🧬 Biofilm Capacity & Synergy Assays</h2>'
-                '<p>Spearman correlation OD₅₇₀ vs MAR · Stepanovic classification · FIC checkerboard matrices</p></div>',
-                unsafe_allow_html=True)
-    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
-
-    scm = {site_names.get(k, k): v for k, v in SITE_COLORS.items()}
-    col1, col2 = st.columns(2, gap="large")
-
-    with col1:
-        st.markdown("#### Biofilm OD₅₇₀ vs MAR Index")
-        if not biofilm_data:
-            st.error("No biofilm data found.")
-        else:
-            bp = [{"Isolate": i["isolate_id"],
-                   "Site": site_names.get(i["site_code"], i["site_code"]),
-                   "MAR Index": i["mar_index"],
-                   "Biofilm OD₅₇₀": i["od570_mean"],
-                   "Class": i.get("biofilm_class", "—")} for i in biofilm_data["isolates"]]
-            bdf = pd.DataFrame(bp)
-            sr, sp = biofilm_data["spearman"]["r"], biofilm_data["spearman"]["p"]
-            try:
-                fig = px.scatter(bdf, x="MAR Index", y="Biofilm OD₅₇₀",
-                                 color="Site", hover_name="Isolate",
-                                 trendline="ols", color_discrete_map=scm)
-            except Exception:
-                fig = px.scatter(bdf, x="MAR Index", y="Biofilm OD₅₇₀",
-                                 color="Site", hover_name="Isolate",
-                                 color_discrete_map=scm)
-            fig.update_layout(**DARK, height=460, title=f"Spearman r = {sr:.3f}  (p = {sp:.4f})",
-                              legend=dict(orientation='h', yanchor='top', y=-0.22,
-                                          xanchor='center', x=0.5, font=dict(size=10)))
-            fig.update_layout(margin=dict(l=35, r=15, t=50, b=150))
-            st.plotly_chart(fig, use_container_width=True,
-                            config={'responsive': True, 'displayModeBar': False})
-
-            cc = bdf["Class"].value_counts().reset_index()
-            cc.columns = ["Class", "Count"]
-            fig2 = px.pie(cc, names="Class", values="Count", hole=0.55,
-                          color_discrete_sequence=["#2db88a","#00d4ff","#ffb347","#ff4d6d"])
-            fig2.update_layout(**DARK, height=360,
-                               title="Stepanovic Classification", showlegend=True,
-                               legend=dict(orientation='h', yanchor='top', y=-0.2,
-                                           xanchor='center', x=0.5, font=dict(size=10)))
-            fig2.update_layout(margin=dict(t=50, b=80, l=10, r=10))
-            st.plotly_chart(fig2, use_container_width=True,
-                            config={'responsive': True, 'displayModeBar': False})
-
-    with col2:
-        st.markdown("#### FIC Synergy Checkerboard")
-        if not synergy_data:
-            st.error("No synergy data found.")
-        else:
-            syn = [{"Isolate": it["isolate_id"], "Drug Pair": it["drug_pair"],
-                    "FIC Index": it["fic_index"], "Interaction": it.get("interaction","—")}
-                   for it in synergy_data["results"]]
-            syn_df = pd.DataFrame(syn)
-            pivot = syn_df.pivot_table(index="Isolate", columns="Drug Pair",
-                                       values="FIC Index", aggfunc="mean")
-            fig = px.imshow(pivot, labels=dict(x="Drug Pair", y="Isolate", color="FIC"),
-                            color_continuous_scale=["#00d4ff","#f8fafc","#ff4d6d"],
-                            zmin=0.5, zmax=2.5, aspect="auto")
-            fig.update_traces(xgap=2, ygap=2)
-            fig.update_coloraxes(colorbar=dict(tickvals=[0.5,1.0,2.0],
-                                               ticktext=["Synergy","Additive","Antagonism"],
-                                               len=0.6))
-            fig.update_layout(**DARK, height=400,
-                              title="FIC Index (< 0.5 Synergy · 0.5–1 Additive · > 2 Antagonism)",
-                              xaxis=dict(tickangle=-45, tickfont=dict(size=10)),
-                              yaxis=dict(tickfont=dict(size=10)))
-            st.plotly_chart(fig, use_container_width=True,
-                            config={'responsive': True, 'displayModeBar': False})
-
-            if "Interaction" in syn_df.columns:
-                idf = syn_df.groupby(["Drug Pair","Interaction"]).size().reset_index(name="n")
-                fig2 = px.bar(idf, x="Drug Pair", y="n", color="Interaction",
-                              color_discrete_map={"Synergy":"#2db88a","Additive":"#00d4ff",
-                                                  "Antagonism":"#ff4d6d","—":"#475569"},
-                              barmode="stack")
-                fig2.update_layout(**DARK, height=360, title="Interaction Class Summary",
-                                   yaxis_title="Isolate Count",
-                                   legend=dict(orientation='h', yanchor='top', y=-0.2,
-                                               xanchor='center', x=0.5, font=dict(size=10)),
-                                   xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
-                fig2.update_layout(margin=dict(l=10, r=10, t=50, b=80))
-                st.plotly_chart(fig2, use_container_width=True,
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(
+                    x=np.concatenate([x_fit, x_fit[::-1]]),
+                    y=np.concatenate([y_fit+5, (y_fit-5)[::-1]]),
+                    fill="toself", fillcolor="rgba(0,212,255,0.06)",
+                    line=dict(color="rgba(0,0,0,0)"), showlegend=False, hoverinfo="skip",
+                ))
+                fig.add_trace(go.Scatter(x=x_fit, y=y_fit, mode="lines", name="4PL Sigmoid",
+                                         line=dict(color="#00d4ff", width=3)))
+                fig.add_trace(go.Scatter(x=concs_exp, y=inhib_exp, mode="markers",
+                                         name="Experimental",
+                                         marker=dict(color="#00ff9d", size=10,
+                                                     line=dict(color="#fff", width=1.5))))
+                fig.add_vline(x=curve["ic50"], line_dash="dash", line_color="#ff4d6d",
+                              annotation_text=f"IC₅₀ {curve['ic50']:.2f}",
+                              annotation_position="top right")
+                fig.add_vline(x=curve["mic"], line_dash="dot", line_color="#ffb347",
+                              annotation_text=f"MIC₉₀ {curve['mic']:.2f}",
+                              annotation_position="top left")
+                fig.update_layout(**DARK, height=460, xaxis_type="log",
+                                  xaxis_title="Antibiotic Concentration (µg/mL, log)",
+                                  yaxis_title="Growth Inhibition (%)", yaxis_range=[-5, 110],
+                                  legend=dict(orientation='h', yanchor='top',
+                                              y=-0.2, xanchor='center', x=0.5,
+                                              font=dict(size=10)),
+                                  title=f"{selected_iso} · {curve['genus']} · {selected_drug}")
+                fig.update_layout(margin=dict(b=100))
+                st.plotly_chart(fig, use_container_width=True,
                                 config={'responsive': True, 'displayModeBar': False})
-    st.markdown('</div>', unsafe_allow_html=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1239,67 +1171,66 @@ elif current_page == "💻 In Silico":
     st.markdown('<div class="section-head"><h2>💻 In Silico Genotype–Phenotype Concordance</h2>'
                 '<p>NCBI resistance gene predictions mapped against wet-lab disk-diffusion phenotypes</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
-    if not insilico_data:
-        st.error("No in silico data found.")
-    else:
-        sd   = insilico_data["summary"]
-        recs = insilico_data.get("concordance", [])
-        mat  = sum(1 for x in recs if x["result"] == "Match")
-        fp   = sum(1 for x in recs if x["result"] == "False_Prediction")
-        up   = len(recs) - mat - fp
-        tot  = max(len(recs), 1)
+    with st.container(key="page_body_insilico"):
+        if not insilico_data:
+            st.error("No in silico data found.")
+        else:
+            sd   = insilico_data["summary"]
+            recs = insilico_data.get("concordance", [])
+            mat  = sum(1 for x in recs if x["result"] == "Match")
+            fp   = sum(1 for x in recs if x["result"] == "False_Prediction")
+            up   = len(recs) - mat - fp
+            tot  = max(len(recs), 1)
 
-        k1, k2, k3, k4 = st.columns(4)
-        k1.metric("Overall Concordance", f"{sd['overall_concordance_pct']:.1f}%")
-        k2.metric("✅ Matches", mat, delta=f"{100*mat//tot}%")
-        k3.metric("⚠️ False Predictions", fp, delta=f"{100*fp//tot}%", delta_color="inverse")
-        k4.metric("🔍 Novel Underpredicted", up, delta=f"{100*up//tot}%", delta_color="inverse")
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Overall Concordance", f"{sd['overall_concordance_pct']:.1f}%")
+            k2.metric("✅ Matches", mat, delta=f"{100*mat//tot}%")
+            k3.metric("⚠️ False Predictions", fp, delta=f"{100*fp//tot}%", delta_color="inverse")
+            k4.metric("🔍 Novel Underpredicted", up, delta=f"{100*up//tot}%", delta_color="inverse")
 
-        st.divider()
-        c1, c2 = st.columns(2, gap="large")
-        with c1:
-            st.markdown("#### Concordance by Site")
-            scd = [{"Site": k, "Match Rate (%)": v}
-                   for k, v in sd.get("by_site", {}).items()]
-            if scd:
-                sdf = pd.DataFrame(scd)
-                fig = px.bar(sdf, x="Site", y="Match Rate (%)", color="Site",
-                             color_discrete_map=SITE_COLORS, text="Match Rate (%)")
-                fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
-                fig.update_layout(**DARK, height=400, yaxis_range=[0, 115], showlegend=False,
-                                  xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
-                st.plotly_chart(fig, use_container_width=True,
-                                config={'responsive': True, 'displayModeBar': False})
+            st.divider()
+            c1, c2 = st.columns(2, gap="large")
+            with c1:
+                st.markdown("#### Concordance by Site")
+                scd = [{"Site": k, "Match Rate (%)": v}
+                       for k, v in sd.get("by_site", {}).items()]
+                if scd:
+                    sdf = pd.DataFrame(scd)
+                    fig = px.bar(sdf, x="Site", y="Match Rate (%)", color="Site",
+                                 color_discrete_map=SITE_COLORS, text="Match Rate (%)")
+                    fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+                    fig.update_layout(**DARK, height=400, yaxis_range=[0, 115], showlegend=False,
+                                      xaxis=dict(tickangle=-45, tickfont=dict(size=10)))
+                    st.plotly_chart(fig, use_container_width=True,
+                                    config={'responsive': True, 'displayModeBar': False})
 
-        with c2:
-            st.markdown("#### Concordance by Genus")
-            gcd = [{"Genus": k, "Match Rate (%)": v.get("concordance_pct", 0) if isinstance(v, dict) else v}
-                   for k, v in sd.get("by_genus", {}).items()]
-            if gcd:
-                gdf = pd.DataFrame(gcd).sort_values("Match Rate (%)")
-                fig = px.bar(gdf, x="Match Rate (%)", y="Genus", orientation="h",
-                             color="Match Rate (%)",
-                             color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
-                             text="Match Rate (%)")
-                fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
-                fig.update_layout(**DARK, height=400, xaxis_range=[0, 115], showlegend=False,
-                                  coloraxis_showscale=False,
-                                  yaxis=dict(tickfont=dict(size=10)))
-                st.plotly_chart(fig, use_container_width=True,
-                                config={'responsive': True, 'displayModeBar': False})
+            with c2:
+                st.markdown("#### Concordance by Genus")
+                gcd = [{"Genus": k, "Match Rate (%)": v.get("concordance_pct", 0) if isinstance(v, dict) else v}
+                       for k, v in sd.get("by_genus", {}).items()]
+                if gcd:
+                    gdf = pd.DataFrame(gcd).sort_values("Match Rate (%)")
+                    fig = px.bar(gdf, x="Match Rate (%)", y="Genus", orientation="h",
+                                 color="Match Rate (%)",
+                                 color_continuous_scale=["#ff4d6d","#ffb347","#00ff9d"],
+                                 text="Match Rate (%)")
+                    fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+                    fig.update_layout(**DARK, height=400, xaxis_range=[0, 115], showlegend=False,
+                                      coloraxis_showscale=False,
+                                      yaxis=dict(tickfont=dict(size=10)))
+                    st.plotly_chart(fig, use_container_width=True,
+                                    config={'responsive': True, 'displayModeBar': False})
 
-        st.divider()
-        with st.expander("🔍 Novel Mismatches — Phenotypic R without matching genotypic prediction",
-                         expanded=True):
-            novel = sd.get("novel_mismatches", [])
-            if novel:
-                st.dataframe(pd.DataFrame(novel), use_container_width=True, hide_index=True)
-                st.caption(f"**{len(novel)} mismatch(es)** — phenotypic resistance unexplained by known resistance genes.")
-            else:
-                st.success("✅ All phenotypic resistances are explained by predicted resistance genes.")
-    st.markdown('</div>', unsafe_allow_html=True)
+            st.divider()
+            with st.expander("🔍 Novel Mismatches — Phenotypic R without matching genotypic prediction",
+                             expanded=True):
+                novel = sd.get("novel_mismatches", [])
+                if novel:
+                    st.dataframe(pd.DataFrame(novel), use_container_width=True, hide_index=True)
+                    st.caption(f"**{len(novel)} mismatch(es)** — phenotypic resistance unexplained by known resistance genes.")
+                else:
+                    st.success("✅ All phenotypic resistances are explained by predicted resistance genes.")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1309,284 +1240,283 @@ elif current_page == "📥 Contribute":
     st.markdown('<div class="section-head"><h2>📥 Researcher AMR Contribution Portal</h2>'
                 '<p>Submit environmental isolate disk-diffusion data with CLSI geographic boundary validation</p></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div class="page-content-wrapper">', unsafe_allow_html=True)
 
-    # Prominent Back to Home Button for Mobile/Desktop ease of navigation
-    if st.button("⬅ Back to Home Dashboard", use_container_width=True):
-        nav_to("🏠 Home")
+    with st.container(key="page_body_contribute"):
+        # Prominent Back to Home Button for Mobile/Desktop ease of navigation
+        if st.button("⬅ Back to Home Dashboard", use_container_width=True):
+            nav_to("🏠 Home")
 
-    col1, col2 = st.columns([1, 1], gap="large")
+        col1, col2 = st.columns([1, 1], gap="large")
 
-    with col1:
-        st.markdown("#### 📋 Submit New Isolate Record")
-        with st.form("submit_form", clear_on_submit=False):
-            st.markdown("**Researcher & Authentication**")
-            r1, r2 = st.columns(2)
-            sub_name  = r1.text_input("Full Name *", placeholder="Dr. A. P. Patil", key="sub_name")
-            sub_inst  = r2.text_input("Institution", placeholder="HSNC University", key="sub_inst")
-            
-            r3, r4 = st.columns(2)
-            sub_email = r3.text_input("Email *", placeholder="researcher@hsnc.edu.in", key="sub_email")
-            sub_pat = r4.text_input("GitHub Token (PAT) (Optional)", type="password", placeholder="ghp_...", help="Optional. Enter a token to automatically push and open a Pull Request. If skipped, files are saved locally.", key="sub_pat")
-            
-            st.divider()
-            st.markdown("**Sampling Site**")
-            s1, s2 = st.columns(2)
-            sub_site = s1.text_input("Site Name *", placeholder="Bandra Reclamation", key="sub_site")
-            sub_env  = s2.selectbox("Environment", ["Urban sewage creek","Hospital effluent zone",
-                                                     "Coastal beach","Domestic canal","Industrial outfall"], key="sub_env")
-            p1, p2 = st.columns(2)
-            sub_lat = p1.number_input("Latitude *", 18.85, 19.35, 19.04, 0.0001, "%.4f", key="sub_lat")
-            sub_lng = p2.number_input("Longitude *", 72.70, 73.15, 72.83, 0.0001, "%.4f", key="sub_lng")
-            st.divider()
-            st.markdown("**Kirby-Bauer Disk Diameters (mm)**")
-            a1,a2,a3,a4 = st.columns(4)
-            val_AMP = a1.number_input("AMP", 6, 50, 18, help="Ampicillin 10µg", key="val_AMP")
-            val_CIP = a2.number_input("CIP", 6, 50, 22, help="Ciprofloxacin 5µg", key="val_CIP")
-            val_TET = a3.number_input("TET", 6, 50, 19, help="Tetracycline 30µg", key="val_TET")
-            val_GEN = a4.number_input("GEN", 6, 50, 15, help="Gentamicin 10µg", key="val_GEN")
-            a5,a6,a7,a8 = st.columns(4)
-            val_CHL = a5.number_input("CHL", 6, 50, 18, help="Chloramphenicol 30µg", key="val_CHL")
-            val_CTX = a6.number_input("CTX", 6, 50, 24, help="Cefotaxime 30µg", key="val_CTX")
-            val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg", key="val_SXT")
-            val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg", key="val_MEM")
-            sub_notes = st.text_area("Field Notes", key="sub_notes")
-            submitted = st.form_submit_button("🚀 Submit Contribution", use_container_width=True)
-            if submitted:
-                errors = []
-                if not sub_name.strip(): errors.append("Researcher name required.")
-                if not sub_site.strip(): errors.append("Site name required.")
-                if "@" not in sub_email or "." not in sub_email: errors.append("Valid email required.")
-                if errors:
-                    for e in errors:
-                        st.error(f"❌ {e}")
-                else:
-                    # Create the record matching exact validate_contribution.py headers
-                    record = {
-                        "contributor_name": [sub_name],
-                        "institution": [sub_inst],
-                        "email": [sub_email],
-                        "site_name": [sub_site],
-                        "latitude": [sub_lat],
-                        "longitude": [sub_lng],
-                        "collection_date": [datetime.now().strftime("%Y-%m-%d")],
-                        "environment_type": [sub_env],
-                        "AMP": [val_AMP],
-                        "CIP": [val_CIP],
-                        "TET": [val_TET],
-                        "GEN": [val_GEN],
-                        "CHL": [val_CHL],
-                        "CTX": [val_CTX],
-                        "SXT": [val_SXT],
-                        "MEM": [val_MEM]
-                    }
-                    
-                    try:
-                        import pandas as pd
-                        df = pd.DataFrame(record)
-                        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-                        branch_name = f"contrib-{timestamp}"
-                        csv_filename = f"contribution_{timestamp}.csv"
+        with col1:
+            st.markdown("#### 📋 Submit New Isolate Record")
+            with st.form("submit_form", clear_on_submit=False):
+                st.markdown("**Researcher & Authentication**")
+                r1, r2 = st.columns(2)
+                sub_name  = r1.text_input("Full Name *", placeholder="Dr. A. P. Patil", key="sub_name")
+                sub_inst  = r2.text_input("Institution", placeholder="HSNC University", key="sub_inst")
+                
+                r3, r4 = st.columns(2)
+                sub_email = r3.text_input("Email *", placeholder="researcher@hsnc.edu.in", key="sub_email")
+                sub_pat = r4.text_input("GitHub Token (PAT) (Optional)", type="password", placeholder="ghp_...", help="Optional. Enter a token to automatically push and open a Pull Request. If skipped, files are saved locally.", key="sub_pat")
+                
+                st.divider()
+                st.markdown("**Sampling Site**")
+                s1, s2 = st.columns(2)
+                sub_site = s1.text_input("Site Name *", placeholder="Bandra Reclamation", key="sub_site")
+                sub_env  = s2.selectbox("Environment", ["Urban sewage creek","Hospital effluent zone",
+                                                         "Coastal beach","Domestic canal","Industrial outfall"], key="sub_env")
+                p1, p2 = st.columns(2)
+                sub_lat = p1.number_input("Latitude *", 18.85, 19.35, 19.04, 0.0001, "%.4f", key="sub_lat")
+                sub_lng = p2.number_input("Longitude *", 72.70, 73.15, 72.83, 0.0001, "%.4f", key="sub_lng")
+                st.divider()
+                st.markdown("**Kirby-Bauer Disk Diameters (mm)**")
+                a1,a2,a3,a4 = st.columns(4)
+                val_AMP = a1.number_input("AMP", 6, 50, 18, help="Ampicillin 10µg", key="val_AMP")
+                val_CIP = a2.number_input("CIP", 6, 50, 22, help="Ciprofloxacin 5µg", key="val_CIP")
+                val_TET = a3.number_input("TET", 6, 50, 19, help="Tetracycline 30µg", key="val_TET")
+                val_GEN = a4.number_input("GEN", 6, 50, 15, help="Gentamicin 10µg", key="val_GEN")
+                a5,a6,a7,a8 = st.columns(4)
+                val_CHL = a5.number_input("CHL", 6, 50, 18, help="Chloramphenicol 30µg", key="val_CHL")
+                val_CTX = a6.number_input("CTX", 6, 50, 24, help="Cefotaxime 30µg", key="val_CTX")
+                val_SXT = a7.number_input("SXT", 6, 50, 16, help="Trimethoprim-Sulfa 25µg", key="val_SXT")
+                val_MEM = a8.number_input("MEM", 6, 50, 23, help="Meropenem 10µg", key="val_MEM")
+                sub_notes = st.text_area("Field Notes", key="sub_notes")
+                submitted = st.form_submit_button("🚀 Submit Contribution", use_container_width=True)
+                if submitted:
+                    errors = []
+                    if not sub_name.strip(): errors.append("Researcher name required.")
+                    if not sub_site.strip(): errors.append("Site name required.")
+                    if "@" not in sub_email or "." not in sub_email: errors.append("Valid email required.")
+                    if errors:
+                        for e in errors:
+                            st.error(f"❌ {e}")
+                    else:
+                        # Create the record matching exact validate_contribution.py headers
+                        record = {
+                            "contributor_name": [sub_name],
+                            "institution": [sub_inst],
+                            "email": [sub_email],
+                            "site_name": [sub_site],
+                            "latitude": [sub_lat],
+                            "longitude": [sub_lng],
+                            "collection_date": [datetime.now().strftime("%Y-%m-%d")],
+                            "environment_type": [sub_env],
+                            "AMP": [val_AMP],
+                            "CIP": [val_CIP],
+                            "TET": [val_TET],
+                            "GEN": [val_GEN],
+                            "CHL": [val_CHL],
+                            "CTX": [val_CTX],
+                            "SXT": [val_SXT],
+                            "MEM": [val_MEM]
+                        }
                         
-                        # Save the CSV locally
-                        contributions_dir = os.path.join(os.getcwd(), "data", "contributions")
-                        os.makedirs(contributions_dir, exist_ok=True)
-                        csv_path = os.path.join(contributions_dir, csv_filename)
-                        df.to_csv(csv_path, index=False)
-                        
-                        csv_content = df.to_csv(index=False)
-                        
-                        relative_csv_path = os.path.join("data", "contributions", csv_filename)
-                        
-                        # If no token is provided, skip Git automation and save locally
-                        if not sub_pat.strip():
-                            st.session_state.local_saved = csv_filename
-                            st.session_state.local_csv_data = csv_content
-                            st.rerun()
-                        
-                        # Git automated sequence
-                        git_logs = []
-                        git_ok = True
-                        
-                        # Determine current active branch
-                        original_branch = "mumap-full-stack-build"
                         try:
-                            res = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True, cwd=os.getcwd())
-                            if res.returncode == 0 and res.stdout.strip():
-                                original_branch = res.stdout.strip()
-                        except Exception:
-                            pass
+                            import pandas as pd
+                            df = pd.DataFrame(record)
+                            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                            branch_name = f"contrib-{timestamp}"
+                            csv_filename = f"contribution_{timestamp}.csv"
                             
-                        # 1. Create and checkout new branch
-                        git_logs.append(f"🔄 Creating and checking out branch: {branch_name}")
-                        res1 = subprocess.run(["git", "checkout", "-b", branch_name], capture_output=True, text=True, cwd=os.getcwd())
-                        if res1.returncode != 0:
-                            git_ok = False
-                            git_logs.append(f"❌ Failed checkout: {res1.stderr}")
-                        else:
-                            # 2. Stage the CSV file
-                            git_logs.append(f"🔄 Staging file: {relative_csv_path}")
-                            res2 = subprocess.run(["git", "add", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
-                            if res2.returncode != 0:
+                            # Save the CSV locally
+                            contributions_dir = os.path.join(os.getcwd(), "data", "contributions")
+                            os.makedirs(contributions_dir, exist_ok=True)
+                            csv_path = os.path.join(contributions_dir, csv_filename)
+                            df.to_csv(csv_path, index=False)
+                            
+                            csv_content = df.to_csv(index=False)
+                            
+                            relative_csv_path = os.path.join("data", "contributions", csv_filename)
+                            
+                            # If no token is provided, skip Git automation and save locally
+                            if not sub_pat.strip():
+                                st.session_state.local_saved = csv_filename
+                                st.session_state.local_csv_data = csv_content
+                                st.rerun()
+                            
+                            # Git automated sequence
+                            git_logs = []
+                            git_ok = True
+                            
+                            # Determine current active branch
+                            original_branch = "mumap-full-stack-build"
+                            try:
+                                res = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True, cwd=os.getcwd())
+                                if res.returncode == 0 and res.stdout.strip():
+                                    original_branch = res.stdout.strip()
+                            except Exception:
+                                pass
+                                
+                            # 1. Create and checkout new branch
+                            git_logs.append(f"🔄 Creating and checking out branch: {branch_name}")
+                            res1 = subprocess.run(["git", "checkout", "-b", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                            if res1.returncode != 0:
                                 git_ok = False
-                                git_logs.append(f"❌ Failed staging: {res2.stderr}")
-                                # Clean up checkout
-                                subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
-                                subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                git_logs.append(f"❌ Failed checkout: {res1.stderr}")
                             else:
-                                # 3. Commit
-                                commit_msg = f"Add environmental isolate contribution from {sub_name}"
-                                git_logs.append(f"🔄 Committing: {commit_msg}")
-                                env = os.environ.copy()
-                                env["GIT_AUTHOR_NAME"] = sub_name
-                                env["GIT_AUTHOR_EMAIL"] = sub_email
-                                env["GIT_COMMITTER_NAME"] = sub_name
-                                env["GIT_COMMITTER_EMAIL"] = sub_email
-                                res3 = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True, cwd=os.getcwd(), env=env)
-                                if res3.returncode != 0:
+                                # 2. Stage the CSV file
+                                git_logs.append(f"🔄 Staging file: {relative_csv_path}")
+                                res2 = subprocess.run(["git", "add", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
+                                if res2.returncode != 0:
                                     git_ok = False
-                                    git_logs.append(f"❌ Failed commit: {res3.stderr}")
-                                    # Clean up staging/checkout
-                                    subprocess.run(["git", "restore", "--staged", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
+                                    git_logs.append(f"❌ Failed staging: {res2.stderr}")
+                                    # Clean up checkout
                                     subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
                                     subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
                                 else:
-                                    # 4. Push to remote
-                                    git_logs.append(f"🔄 Pushing branch {branch_name} to remote origin...")
-                                    push_url = f"https://{sub_pat.strip()}@github.com/jabirlab/mumap.git"
-                                    res4 = subprocess.run(["git", "push", push_url, branch_name], capture_output=True, text=True, cwd=os.getcwd())
-                                    
-                                    if res4.returncode != 0:
+                                    # 3. Commit
+                                    commit_msg = f"Add environmental isolate contribution from {sub_name}"
+                                    git_logs.append(f"🔄 Committing: {commit_msg}")
+                                    env = os.environ.copy()
+                                    env["GIT_AUTHOR_NAME"] = sub_name
+                                    env["GIT_AUTHOR_EMAIL"] = sub_email
+                                    env["GIT_COMMITTER_NAME"] = sub_name
+                                    env["GIT_COMMITTER_EMAIL"] = sub_email
+                                    res3 = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True, cwd=os.getcwd(), env=env)
+                                    if res3.returncode != 0:
                                         git_ok = False
-                                        err_msg = res4.stderr
-                                        if sub_pat.strip():
-                                            err_msg = err_msg.replace(sub_pat.strip(), "ghp_REDACTED")
-                                        git_logs.append(f"❌ Failed push: {err_msg}")
-                                        # Clean up commit
-                                        subprocess.run(["git", "reset", "--soft", "HEAD~1"], capture_output=True, text=True, cwd=os.getcwd())
+                                        git_logs.append(f"❌ Failed commit: {res3.stderr}")
+                                        # Clean up staging/checkout
                                         subprocess.run(["git", "restore", "--staged", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
                                         subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
                                         subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
                                     else:
-                                        git_logs.append("✅ Branch pushed successfully!")
+                                        # 4. Push to remote
+                                        git_logs.append(f"🔄 Pushing branch {branch_name} to remote origin...")
+                                        push_url = f"https://{sub_pat.strip()}@github.com/jabirlab/mumap.git"
+                                        res4 = subprocess.run(["git", "push", push_url, branch_name], capture_output=True, text=True, cwd=os.getcwd())
                                         
-                                        # 5. Return local workspace to original branch
-                                        subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
-                                        git_logs.append(f"🔄 Local workspace returned back to active branch '{original_branch}'.")
-                                        
-                        if git_ok:
-                            st.session_state.pr_url = f"https://github.com/jabirlab/mumap/pull/new/{branch_name}"
-                            st.session_state.git_logs = git_logs
-                            st.rerun()
-                        else:
-                            # Push failed (e.g. 403 or other git errors). Instead of failing completely, save locally!
-                            st.session_state.local_saved = csv_filename
-                            st.session_state.local_csv_data = csv_content
-                            st.session_state.git_logs = git_logs
-                            st.rerun()
-                    except Exception as ex:
-                        st.error(f"❌ Error during submission: {str(ex)}")
+                                        if res4.returncode != 0:
+                                            git_ok = False
+                                            err_msg = res4.stderr
+                                            if sub_pat.strip():
+                                                err_msg = err_msg.replace(sub_pat.strip(), "ghp_REDACTED")
+                                            git_logs.append(f"❌ Failed push: {err_msg}")
+                                            # Clean up commit
+                                            subprocess.run(["git", "reset", "--soft", "HEAD~1"], capture_output=True, text=True, cwd=os.getcwd())
+                                            subprocess.run(["git", "restore", "--staged", relative_csv_path], capture_output=True, text=True, cwd=os.getcwd())
+                                            subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
+                                            subprocess.run(["git", "branch", "-D", branch_name], capture_output=True, text=True, cwd=os.getcwd())
+                                        else:
+                                            git_logs.append("✅ Branch pushed successfully!")
+                                            
+                                            # 5. Return local workspace to original branch
+                                            subprocess.run(["git", "checkout", original_branch], capture_output=True, text=True, cwd=os.getcwd())
+                                            git_logs.append(f"🔄 Local workspace returned back to active branch '{original_branch}'.")
+                                            
+                            if git_ok:
+                                st.session_state.pr_url = f"https://github.com/jabirlab/mumap/pull/new/{branch_name}"
+                                st.session_state.git_logs = git_logs
+                                st.rerun()
+                            else:
+                                # Push failed (e.g. 403 or other git errors). Instead of failing completely, save locally!
+                                st.session_state.local_saved = csv_filename
+                                st.session_state.local_csv_data = csv_content
+                                st.session_state.git_logs = git_logs
+                                st.rerun()
+                        except Exception as ex:
+                            st.error(f"❌ Error during submission: {str(ex)}")
 
-    with col2:
-        st.markdown("#### 🌿 GitHub PR Automated Sync Status")
-        
-        # If there is a PR URL in the session state, show the big glowing PR button!
-        if "pr_url" in st.session_state and st.session_state.pr_url:
-            st.success("🎉 Contribution branch pushed to GitHub successfully!")
+        with col2:
+            st.markdown("#### 🌿 GitHub PR Automated Sync Status")
             
-            # Glowing action button
-            st.markdown(f"""
-            <a href="{st.session_state.pr_url}" target="_blank" style="text-decoration:none;">
-                <div style="background:linear-gradient(135deg,#00d4ff,#0099bb);
-                            color:#070d1a; border-radius:10px; font-weight:bold;
-                            padding:1rem; text-align:center; font-size:1.15rem;
-                            box-shadow:0 0 20px rgba(0,212,255,0.4);
-                            margin-bottom:1.5rem; transition:all 0.3s ease;">
-                    🚀 Open Pull Request on GitHub
-                </div>
-            </a>
-            """, unsafe_allow_html=True)
-            
-            st.markdown("""
-            **What happens next?**
-            1. Clicking the button above pre-fills a Pull Request directly on your **`jabirlab/mumap`** repository.
-            2. When the PR is created, the **validate_contribution.yml** GitHub Actions workflow will automatically run.
-            3. The automated test checks the coordinate bounds, email format, collection dates, and zone diameters.
-            4. Once the checks pass, you can click **Merge** on GitHub to integrate it permanently!
-            """)
-            
-            if "git_logs" in st.session_state and st.session_state.git_logs:
-                with st.expander("🛠️ Git Execution Logs", expanded=True):
-                    for log in st.session_state.git_logs:
-                        st.code(log)
-            
-            if st.button("🔄 Submit Another Record", use_container_width=True):
-                del st.session_state.pr_url
-                if "git_logs" in st.session_state:
-                    del st.session_state.git_logs
-                st.rerun()
+            # If there is a PR URL in the session state, show the big glowing PR button!
+            if "pr_url" in st.session_state and st.session_state.pr_url:
+                st.success("🎉 Contribution branch pushed to GitHub successfully!")
                 
-        elif "local_saved" in st.session_state:
-            # Check if there were any push failures
-            if "git_logs" in st.session_state and st.session_state.git_logs:
-                st.warning("⚠️ GitHub Push Failed or Skipped")
+                # Glowing action button
+                st.markdown(f"""
+                <a href="{st.session_state.pr_url}" target="_blank" style="text-decoration:none;">
+                    <div style="background:linear-gradient(135deg,#00d4ff,#0099bb);
+                                color:#070d1a; border-radius:10px; font-weight:bold;
+                                padding:1rem; text-align:center; font-size:1.15rem;
+                                box-shadow:0 0 20px rgba(0,212,255,0.4);
+                                margin-bottom:1.5rem; transition:all 0.3s ease;">
+                        🚀 Open Pull Request on GitHub
+                    </div>
+                </a>
+                """, unsafe_allow_html=True)
+                
+                st.markdown("""
+                **What happens next?**
+                1. Clicking the button above pre-fills a Pull Request directly on your **`jabirlab/mumap`** repository.
+                2. When the PR is created, the **validate_contribution.yml** GitHub Actions workflow will automatically run.
+                3. The automated test checks the coordinate bounds, email format, collection dates, and zone diameters.
+                4. Once the checks pass, you can click **Merge** on GitHub to integrate it permanently!
+                """)
+                
+                if "git_logs" in st.session_state and st.session_state.git_logs:
+                    with st.expander("🛠️ Git Execution Logs", expanded=True):
+                        for log in st.session_state.git_logs:
+                            st.code(log)
+                
+                if st.button("🔄 Submit Another Record", use_container_width=True):
+                    del st.session_state.pr_url
+                    if "git_logs" in st.session_state:
+                        del st.session_state.git_logs
+                    st.rerun()
+                    
+            elif "local_saved" in st.session_state:
+                # Check if there were any push failures
+                if "git_logs" in st.session_state and st.session_state.git_logs:
+                    st.warning("⚠️ GitHub Push Failed or Skipped")
+                else:
+                    st.info("💾 Saved Locally")
+                    
+                st.success(f"Isolate data successfully saved in the repository under: `data/contributions/{st.session_state.local_saved}`")
+                
+                # Offer download button
+                st.download_button(
+                    label="📥 Download Staged CSV File",
+                    data=st.session_state.local_csv_data,
+                    file_name=st.session_state.local_saved,
+                    mime="text/csv",
+                    use_container_width=True
+                )
+                
+                st.markdown("""
+                **What to do next?**
+                * **How to open a direct Pull Request on GitHub**:
+                  1. Download your staged CSV file using the **📥 Download Staged CSV File** button above.
+                  2. Go to the project's GitHub repository at [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap).
+                  3. Fork the repository and upload your downloaded CSV file under the `data/contributions/` directory.
+                  4. Open a Pull Request from your fork back to the main repository to submit your data!
+                * **Or Submit via Email**:
+                  * Email the downloaded CSV directly to **imjabirhussain@gmail.com** for direct manual integration.
+                
+                *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
+                """)
+                
+                if "git_logs" in st.session_state and st.session_state.git_logs:
+                    with st.expander("🛠️ Git Execution Logs", expanded=True):
+                        for log in st.session_state.git_logs:
+                            st.code(log)
+                            
+                if st.button("🔄 Submit Another Record", use_container_width=True):
+                    del st.session_state.local_saved
+                    if "local_csv_data" in st.session_state:
+                        del st.session_state.local_csv_data
+                    if "git_logs" in st.session_state:
+                        del st.session_state.git_logs
+                    st.rerun()
             else:
-                st.info("💾 Saved Locally")
+                st.info("💡 Staged submissions are now integrated directly with Git. "
+                        "When you submit a record on the left, the app automatically writes the CSV data locally, "
+                        "creates a new git branch, commits it, and pushes it to your GitHub repository (**jabirlab/mumap**). "
+                        "It will then surface a direct 1-click button to open a Pull Request!")
+                st.markdown("""
+                **Benefits of this integration:**
+                - **No local admin passwords** needed anymore!
+                - Automatically triggers your **automated testing workflows** on GitHub.
+                - Allows transparent tracking of contributions via pull requests.
+                - **Anyone can submit** locally without credentials—data is stored as a CSV in your workspace.
                 
-            st.success(f"Isolate data successfully saved in the repository under: `data/contributions/{st.session_state.local_saved}`")
-            
-            # Offer download button
-            st.download_button(
-                label="📥 Download Staged CSV File",
-                data=st.session_state.local_csv_data,
-                file_name=st.session_state.local_saved,
-                mime="text/csv",
-                use_container_width=True
-            )
-            
-            st.markdown("""
-            **What to do next?**
-            * **How to open a direct Pull Request on GitHub**:
-              1. Download your staged CSV file using the **📥 Download Staged CSV File** button above.
-              2. Go to the project's GitHub repository at [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap).
-              3. Fork the repository and upload your downloaded CSV file under the `data/contributions/` directory.
-              4. Open a Pull Request from your fork back to the main repository to submit your data!
-            * **Or Submit via Email**:
-              * Email the downloaded CSV directly to **imjabirhussain@gmail.com** for direct manual integration.
-            
-            *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
-            """)
-            
-            if "git_logs" in st.session_state and st.session_state.git_logs:
-                with st.expander("🛠️ Git Execution Logs", expanded=True):
-                    for log in st.session_state.git_logs:
-                        st.code(log)
-                        
-            if st.button("🔄 Submit Another Record", use_container_width=True):
-                del st.session_state.local_saved
-                if "local_csv_data" in st.session_state:
-                    del st.session_state.local_csv_data
-                if "git_logs" in st.session_state:
-                    del st.session_state.git_logs
-                st.rerun()
-        else:
-            st.info("💡 Staged submissions are now integrated directly with Git. "
-                    "When you submit a record on the left, the app automatically writes the CSV data locally, "
-                    "creates a new git branch, commits it, and pushes it to your GitHub repository (**jabirlab/mumap**). "
-                    "It will then surface a direct 1-click button to open a Pull Request!")
-            st.markdown("""
-            **Benefits of this integration:**
-            - **No local admin passwords** needed anymore!
-            - Automatically triggers your **automated testing workflows** on GitHub.
-            - Allows transparent tracking of contributions via pull requests.
-            - **Anyone can submit** locally without credentials—data is stored as a CSV in your workspace.
-            
-            **How anyone can Pull Request directly:**
-            1. Submit the form on the left to save the CSV data locally.
-            2. If you don't have write access to push directly, click **Download Staged CSV File**.
-            3. Go to [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap) to upload it to the `data/contributions/` folder in a Fork and open a **Pull Request**.
-            4. Alternatively, email the CSV file to **imjabirhussain@gmail.com**!
-            
-            *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
-            """)
-    st.markdown('</div>', unsafe_allow_html=True)
+                **How anyone can Pull Request directly:**
+                1. Submit the form on the left to save the CSV data locally.
+                2. If you don't have write access to push directly, click **Download Staged CSV File**.
+                3. Go to [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap) to upload it to the `data/contributions/` folder in a Fork and open a **Pull Request**.
+                4. Alternatively, email the CSV file to **imjabirhussain@gmail.com**!
+                
+                *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
+                """)
