@@ -52,7 +52,7 @@ DARK = dict(
 PLOTLY_CONFIG = dict(responsive=True, displayModeBar=False)
 PAGES = [
     "🏠 Home", "🗺️ Map Atlas", "📊 Resistance",
-    "📈 Dose-Response", "💻 In Silico", "📥 Contribute",
+    "📈 Dose-Response", "💻 In Silico", "📥 Contribute", "ℹ️ About",
 ]
 
 # Mapping clean URL values back to exact state variables
@@ -1545,3 +1545,81 @@ elif current_page == "📥 Contribute":
                 
                 *For any questions, support, or direct help, contact **imjabirhussain@gmail.com**.*
                 """)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PAGE: ABOUT
+# ═══════════════════════════════════════════════════════════════════════════════
+elif current_page == "ℹ️ About":
+    st.markdown('<div class="section-head"><h2>ℹ️ About MUMAP</h2>'
+                '<p>Mumbai Urban Microbiome Atlas Project · Science Honors Program 2026</p></div>',
+                unsafe_allow_html=True)
+
+    with st.container(key="page_body_about"):
+        st.markdown("""
+<div style="background:linear-gradient(135deg,rgba(13,22,39,0.98),rgba(7,13,26,0.99));
+            border:1px solid #1a2840; border-left:4px solid #00d4ff;
+            border-radius:14px; padding:1.5rem 1.75rem; margin-bottom:1.25rem;">
+  <h3 style="margin:0 0 0.5rem; color:#e2e8f0; font-size:1.15rem;">
+    🦠 Project Overview
+  </h3>
+  <p style="margin:0; color:#94a3b8; font-size:0.9rem; line-height:1.65;">
+    <strong style="color:#e2e8f0;">MUMAP (Mumbai Urban Microbiome Atlas Project)</strong> is an open-source
+    environmental antimicrobial resistance (AMR) surveillance platform mapping resistance hotspots across
+    <strong style="color:#2db88a;">7 sampling sites</strong> in Mumbai (Mahim Creek, Nair Hospital effluent zones,
+    and Girgaon Beach) spanning <strong style="color:#00d4ff;">140 bacterial isolates</strong> tested against
+    <strong style="color:#a78bfa;">8 antibiotics</strong> (AMP, CIP, TET, GEN, CHL, CTX, SXT, MEM).
+  </p>
+</div>
+""", unsafe_allow_html=True)
+
+        c1, c2 = st.columns(2, gap="large")
+        with c1:
+            st.markdown("#### 🧪 Phenotypic & Statistical Methods")
+            st.markdown("""
+- **Kirby-Bauer Disk Diffusion:** Zone diameters interpreted into **Susceptible (S)**, **Intermediate (I)**, and **Resistant (R)** categories using CLSI M100 breakpoints.
+- **MAR Index (Krumperman, 1983):** Computed as resistant antibiotics divided by total antibiotics tested (8). Values **> 0.2** indicate high-risk selective-pressure environments; **≥ 0.5** flags multi-drug resistance (MDR).
+- **Statistical Testing:** Non-parametric **Kruskal-Wallis** tests compare MAR distributions across sampling sites, alongside per-drug **Chi-Square** independence tests.
+            """)
+
+        with c2:
+            st.markdown("#### 📈 Pharmacodynamic & In Silico Analysis")
+            st.markdown("""
+- **4PL Sigmoidal Dose-Response:** Broth microdilution OD₆₀₀ readings across antibiotic dilution series are normalized to % inhibition and fitted using non-linear least squares (`scipy.optimize.curve_fit`) to derive **IC₅₀**, **MIC₉₀**, Hill slope, and **R²**.
+- **In Silico Concordance:** Predicted resistance genes are cross-referenced against wet-lab Kirby-Bauer phenotypes to highlight **matches**, **false predictions**, and **novel unexplained resistances**.
+- **Community Contributions:** Researchers can submit validated isolate records (with Mumbai GPS bounds and CLSI zone inputs) via the **Contribute** page.
+            """)
+
+        st.divider()
+
+        a1, a2 = st.columns(2, gap="large")
+        with a1:
+            st.markdown("#### 👨‍🔬 Investigator & Affiliation")
+            st.markdown("""
+- **Program:** Science Honors Program (2026)
+- **Investigator:** **Jabir Hussain**
+- **Degree:** BSc Microbiology
+- **College:** KC College, Churchgate
+- **University:** HSNC University, Mumbai
+            """)
+
+        with a2:
+            st.markdown("#### 🌐 Open Source & Contact")
+            st.markdown("""
+- **Repository:** [github.com/jabirlab/mumap](https://github.com/jabirlab/mumap)
+- **License:** MIT Open Source
+- **Contact / Support:** [imjabirhussain@gmail.com](mailto:imjabirhussain@gmail.com)
+- **Stack:** Python · Streamlit · Plotly · Folium · Esri Dark Gray Canvas
+            """)
+
+        st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
+        b1, b2, b3 = st.columns(3)
+        with b1:
+            if st.button("🏠 Back to Home", use_container_width=True):
+                nav_to("🏠 Home")
+        with b2:
+            if st.button("🗺️ Open Map Atlas", use_container_width=True):
+                nav_to("🗺️ Map Atlas")
+        with b3:
+            if st.button("📥 Contribute Data", use_container_width=True):
+                nav_to("📥 Contribute")
