@@ -586,7 +586,7 @@ if current_page == "🏠 Home":
     Antimicrobial Resistance Surveillance Platform
   </p>
   <p style="margin:0 0 1.8rem; font-size:0.78rem; color:#334155;">
-    Science Honours Program &nbsp;·&nbsp;
+    Science Honors Program &nbsp;·&nbsp;
     <strong style="color:#475569;">Jabir Hussain</strong> &nbsp;·&nbsp;
     KC College, Churchgate &nbsp;·&nbsp; BSc Microbiology &nbsp;·&nbsp; HSNC University
   </p>
