@@ -148,7 +148,7 @@ div[data-testid="stElementContainer"]:has(.mobile-nav-panel) {
 
 @media (max-width: 768px) {
     /* Hide the overflowing desktop link cluster */
-    .nav-links, .nav-badge {
+    .nav-links {
         display: none !important;
     }
     /* Show the mobile nav panel on mobile */
@@ -297,12 +297,6 @@ html, body, [data-testid="stAppViewContainer"] {
 }
 .nav-link:hover { color:#ffffff; background:rgba(255,255,255,0.04); text-decoration:none !important; }
 .nav-link.active { color:#00d4ff; background:rgba(0,212,255,0.1); font-weight:600; text-decoration:none !important; }
-.nav-badge {
-    margin-left:auto; background:rgba(45,184,138,0.1);
-    border:1px solid rgba(45,184,138,0.25);
-    color:#2db88a; padding:0.22rem 0.7rem; border-radius:16px;
-    font-size:0.7rem; font-weight:600; letter-spacing:0.04em; flex-shrink:0;
-}
 
 /* Streamlit widget overrides */
 div[data-testid="metric-container"] {
@@ -491,7 +485,6 @@ st.markdown(f"""
 <div class="mumap-nav desktop-only-nav">
   <a href="?nav=home" target="_self" class="nav-logo" style="text-decoration:none; cursor:pointer; color:inherit;">{logo_img_html}<span class="nav-brand" style="cursor:pointer;">MUMAP</span></a>
   <div class="nav-links">{nav_links_html}</div>
-  <span class="nav-badge">🦠 Mumbai AMR Atlas</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -917,8 +910,23 @@ elif current_page == "🗺️ Map Atlas":
                     m = folium.Map(
                         location=[center_lat, center_lon],
                         zoom_start=14 if len(sel_sites) == 1 else 12,
-                        tiles="CartoDB dark_matter",
+                        tiles=None,
                     )
+                    folium.TileLayer(
+                        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                        attr="Esri, HERE, Garmin, © OpenStreetMap contributors",
+                        name="Dark Gray Canvas",
+                        max_zoom=16,
+                        control=False,
+                    ).add_to(m)
+                    folium.TileLayer(
+                        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+                        attr="Esri",
+                        name="Place Labels",
+                        overlay=True,
+                        max_zoom=16,
+                        control=False,
+                    ).add_to(m)
                     for code in sel_sites:
                         s = amr_results["site_stats"][code]
                         mv = s["mean_mar"]
@@ -956,20 +964,37 @@ elif current_page == "🗺️ Map Atlas":
                            "Isolates": amr_results["site_stats"][c]["n_isolates"]}
                           for c in sel_sites]
                     mdf = pd.DataFrame(md)
+                    esri_layers = [
+                        {
+                            "below": "traces",
+                            "sourcetype": "raster",
+                            "source": [
+                                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+                            ],
+                        },
+                        {
+                            "below": "traces",
+                            "sourcetype": "raster",
+                            "source": [
+                                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+                            ],
+                        },
+                    ]
                     if hasattr(px, "scatter_map"):
                         fig = px.scatter_map(mdf, lat="Lat", lon="Lon", hover_name="Site",
                                              color="MAR Index",
                                              color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
                                              center=dict(lat=center_lat, lon=center_lon),
                                              size="Isolates", size_max=40, zoom=11.5, height=500,
-                                             map_style="carto-darkmatter")
+                                             map_style="white-bg")
+                        fig.update_layout(map_layers=esri_layers)
                     else:
                         fig = px.scatter_mapbox(mdf, lat="Lat", lon="Lon", hover_name="Site",
                                                 color="MAR Index",
                                                 color_continuous_scale=["#00ff9d","#ffb347","#ff4d6d"],
                                                 center=dict(lat=center_lat, lon=center_lon),
                                                 size="Isolates", size_max=40, zoom=11.5, height=500)
-                        fig.update_layout(mapbox_style="carto-darkmatter")
+                        fig.update_layout(mapbox_style="white-bg", mapbox_layers=esri_layers)
                     fig.update_layout(**DARK,
                                       coloraxis_colorbar=dict(
                                           len=0.6, thickness=15,
