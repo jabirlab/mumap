@@ -588,7 +588,7 @@ if current_page == "🏠 Home":
   <p style="margin:0 0 1.8rem; font-size:0.78rem; color:#334155;">
     Science Honors Program &nbsp;·&nbsp;
     <strong style="color:#475569;">Jabir Hussain</strong> &nbsp;·&nbsp;
-    KC College, Churchgate &nbsp;·&nbsp; BSc Microbiology &nbsp;·&nbsp; HSNC University
+    BSc Microbiology &nbsp;·&nbsp; KC College, Churchgate &nbsp;·&nbsp; HSNC University
   </p>
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
     <span style="background:rgba(45,184,138,0.12);border:1px solid rgba(45,184,138,0.3);
